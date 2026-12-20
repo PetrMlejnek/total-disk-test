@@ -1,0 +1,1267 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+
+namespace TotalDiskTest
+{
+    internal sealed class MainForm : Form
+    {
+        const int MapCells = 2500;
+
+        readonly Options opt;
+        readonly bool isAdmin;
+        float k = 1f;
+
+        ComboBox cbDisk, cbLang;
+        string startPath;                    // disk, který se má vybrat po znovuotevření okna
+        public SessionState RestartState;    // vyplněno, když se okno zavírá kvůli přepnutí jazyka
+        Button btnRefresh, btnReport;
+        Label lblInfo, banner;
+        Tile tileHealth, tileTemp, tileCycles, tileHours, tileLife;
+        TableLayoutPanel tilePanel;
+        bool tilesForSsd;
+        Label lblTempHdr, lblLoadHdr, lblSpeedHdr;
+        ChartControl chTemp, chLoad, chSpeed;
+        TabControl tabs;
+        RadioButton rbQuick, rbFull, rbMapRead, rbMapWrite;
+        Button btnRead, btnWrite, btnBoth, btnStop;
+        Label lblNote, lblStatus;
+        ProgressBar progress;
+        BlockMapControl map;
+        LegendControl legend;
+        BufferedListView lvSmart;
+        Label lblSmartHdr;
+        TextBox txtLog;
+        System.Windows.Forms.Timer uiTimer;
+        Font statusFont, statusBoldFont;
+
+        List<DiskInfo> disks = new List<DiskInfo>();
+        DiskInfo current;
+        bool suppressSelect;
+        volatile int monGeneration;
+        volatile bool closing;
+        bool forceClose;
+        SmartData smart;
+        DateTime monStart;
+        readonly List<PointF> tempPts = new List<PointF>();
+        readonly List<float> loadHist = new List<float>();
+        int tempMin = int.MaxValue, tempMax = int.MinValue;
+        string lastTitle = "";
+
+        SurfaceTester tester;
+        TestResult readResult, writeResult;
+        readonly List<TestResult> runResults = new List<TestResult>();
+        bool writePending, runQuick;
+        int tick;
+
+        public MainForm(Options options, bool admin, SessionState restored)
+        {
+            opt = options;
+            isAdmin = admin;
+            Text = App.Title;
+            Font = new Font("Segoe UI", 9f);
+            AutoScaleMode = AutoScaleMode.None;
+            using (Graphics g = CreateGraphics()) k = g.DpiX / 96f;
+            BackColor = Theme.Back;
+            ForeColor = Theme.Text;
+            StartPosition = FormStartPosition.CenterScreen;
+            Rectangle wa = Screen.PrimaryScreen.WorkingArea;
+            Size = new Size(Math.Min(S(1220), wa.Width), Math.Min(S(920), wa.Height));
+            MinimumSize = new Size(Math.Min(S(1000), wa.Width), Math.Min(S(720), wa.Height));
+            statusFont = new Font("Segoe UI", 9f);
+            statusBoldFont = new Font("Segoe UI Semibold", 9.75f);
+            BuildUi();
+
+            uiTimer = new System.Windows.Forms.Timer();
+            uiTimer.Interval = 250;
+            uiTimer.Tick += delegate { OnUiTick(); };
+            if (restored != null)
+            {
+                // Okno se znovu otevírá po přepnutí jazyka: na stejném místě a ve stejné velikosti.
+                StartPosition = FormStartPosition.Manual;
+                Bounds = restored.Bounds;
+                WindowState = restored.WindowState;
+                startPath = restored.DiskPath;
+            }
+            Load += delegate
+            {
+                RefreshDisks();
+                if (restored != null)
+                {
+                    Restore(restored);
+                    opt.AutoStart = null;      // automatické spuštění testu se po přepnutí jazyka neopakuje
+                }
+                uiTimer.Start();
+                StartAutomation();
+            };
+            FormClosing += OnClosing;
+        }
+
+        int S(int px) { return (int)Math.Round(px * k); }
+
+        // ------------------------------------------------------------------ sestavení okna
+
+        TableLayoutPanel NewTable(int cols, int rows)
+        {
+            TableLayoutPanel t = new TableLayoutPanel();
+            t.ColumnCount = cols;
+            t.RowCount = rows;
+            t.Margin = Padding.Empty;
+            t.Dock = DockStyle.Fill;
+            return t;
+        }
+
+        Label NewLabel(string text)
+        {
+            Label l = new Label();
+            l.Text = text;
+            l.AutoSize = true;
+            l.Anchor = AnchorStyles.Left;
+            l.Margin = new Padding(0, 0, S(6), 0);
+            return l;
+        }
+
+        Button NewButton(string text)
+        {
+            Button b = new Button();
+            b.Text = text;
+            b.AutoSize = true;
+            b.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            b.Padding = new Padding(S(8), S(2), S(8), S(2));
+            b.Margin = new Padding(0, 0, S(6), 0);
+            b.Anchor = AnchorStyles.Left;
+            b.UseVisualStyleBackColor = true;
+            return b;
+        }
+
+        RadioButton NewRadio(string text)
+        {
+            RadioButton r = new RadioButton();
+            r.Text = text;
+            r.AutoSize = true;
+            r.Anchor = AnchorStyles.Left;
+            r.Margin = new Padding(0, 0, S(12), 0);
+            return r;
+        }
+
+        FlowLayoutPanel NewFlow()
+        {
+            FlowLayoutPanel f = new FlowLayoutPanel();
+            f.Dock = DockStyle.Fill;
+            f.WrapContents = false;
+            f.Margin = Padding.Empty;
+            return f;
+        }
+
+        void BuildUi()
+        {
+            TableLayoutPanel root = NewTable(1, 6);
+            root.Padding = new Padding(S(10), S(8), S(10), S(8));
+            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(34)));
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(96)));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(150)));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            Controls.Add(root);
+
+            // --- výběr disku
+            TableLayoutPanel bar = NewTable(5, 1);
+            bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            bar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            bar.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            bar.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            cbDisk = new ComboBox();
+            cbDisk.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbDisk.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            cbDisk.Margin = new Padding(0, 0, S(8), 0);
+            cbDisk.SelectedIndexChanged += delegate
+            {
+                if (suppressSelect) return;
+                int i = cbDisk.SelectedIndex;
+                SelectDisk(i >= 0 && i < disks.Count ? disks[i] : null);
+            };
+            btnRefresh = NewButton(L.T("Načíst disky znovu", "Reload disks"));
+            btnRefresh.Click += delegate { RefreshDisks(); };
+            btnReport = NewButton(L.T("Uložit zprávu…", "Save report…"));
+            btnReport.Click += delegate { SaveReport(); };
+            cbLang = new ComboBox();
+            cbLang.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbLang.Items.Add("Čeština");       // názvy jazyků se nepřekládají
+            cbLang.Items.Add("English");
+            cbLang.SelectedIndex = L.Czech ? 0 : 1;
+            cbLang.Width = S(92);
+            cbLang.Anchor = AnchorStyles.Left;
+            cbLang.Margin = Padding.Empty;
+            cbLang.SelectedIndexChanged += delegate { ChangeLanguage(cbLang.SelectedIndex == 0); };
+            bar.Controls.Add(NewLabel("Disk:"), 0, 0);
+            bar.Controls.Add(cbDisk, 1, 0);
+            bar.Controls.Add(btnRefresh, 2, 0);
+            bar.Controls.Add(btnReport, 3, 0);
+            bar.Controls.Add(cbLang, 4, 0);
+            root.Controls.Add(bar, 0, 0);
+
+            // --- podrobnosti o disku a upozornění
+            lblInfo = new Label();
+            lblInfo.AutoSize = true;
+            lblInfo.Dock = DockStyle.Fill;
+            lblInfo.ForeColor = Theme.Muted;
+            lblInfo.Margin = new Padding(0, S(2), 0, S(6));
+            root.Controls.Add(lblInfo, 0, 1);
+
+            banner = new Label();
+            banner.AutoSize = true;
+            banner.Dock = DockStyle.Fill;
+            banner.BackColor = Color.FromArgb(255, 243, 205);
+            banner.ForeColor = Color.FromArgb(102, 77, 3);
+            banner.Padding = new Padding(S(8), S(6), S(8), S(6));
+            banner.Margin = new Padding(0, 0, 0, S(8));
+            banner.Visible = false;
+            root.Controls.Add(banner, 0, 2);
+
+            // --- dlaždice
+            // Pátá dlaždice (životnost) se ukazuje jen u SSD, u plotnových disků má její sloupec nulovou šířku.
+            TableLayoutPanel tiles = NewTable(5, 1);
+            for (int i = 0; i < 5; i++) tiles.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, i < 4 ? 25f : 0f));
+            tiles.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            tileHealth = new Tile(); tileTemp = new Tile(); tileCycles = new Tile(); tileHours = new Tile(); tileLife = new Tile();
+            Tile[] all = { tileHealth, tileTemp, tileCycles, tileHours, tileLife };
+            for (int i = 0; i < 5; i++)
+            {
+                all[i].Dock = DockStyle.Fill;
+                all[i].Margin = new Padding(i == 0 ? 0 : S(4), 0, i >= 3 ? 0 : S(4), S(8));
+                tiles.Controls.Add(all[i], i, 0);
+            }
+            tileLife.Visible = false;
+            tilePanel = tiles;
+            root.Controls.Add(tiles, 0, 3);
+
+            // --- grafy teploty a vytížení
+            TableLayoutPanel charts = NewTable(2, 1);
+            charts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
+            charts.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50f));
+            charts.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            chTemp = new ChartControl();
+            chTemp.AutoY = true; chTemp.AutoYMinSpan = 10; chTemp.LineColor = Color.FromArgb(232, 89, 12);
+            chTemp.EmptyText = L.T("teplota není k dispozici", "temperature not available");
+            chLoad = new ChartControl();
+            chLoad.YMin = 0; chLoad.YMax = 100; chLoad.XMin = 0; chLoad.XMax = 59; chLoad.LineColor = Theme.Good;
+            lblTempHdr = new Label();
+            lblLoadHdr = new Label();
+            charts.Controls.Add(ChartPanel(lblTempHdr, chTemp, new Padding(0, 0, S(4), S(6))), 0, 0);
+            charts.Controls.Add(ChartPanel(lblLoadHdr, chLoad, new Padding(S(4), 0, 0, S(6))), 1, 0);
+            root.Controls.Add(charts, 0, 4);
+
+            // --- záložky
+            tabs = new TabControl();
+            tabs.Dock = DockStyle.Fill;
+            tabs.Margin = Padding.Empty;
+            TabPage tpTest = new TabPage(L.T("Test povrchu", "Surface test"));
+            TabPage tpSmart = new TabPage("SMART");
+            TabPage tpLog = new TabPage(L.T("Protokol", "Log"));
+            foreach (TabPage tp in new TabPage[] { tpTest, tpSmart, tpLog })
+            {
+                tp.UseVisualStyleBackColor = false;
+                tp.BackColor = Theme.Card;
+                tp.Padding = new Padding(S(8));
+                tabs.TabPages.Add(tp);
+            }
+            root.Controls.Add(tabs, 0, 5);
+            BuildTestTab(tpTest);
+            BuildSmartTab(tpSmart);
+
+            txtLog = new TextBox();
+            txtLog.Multiline = true;
+            txtLog.ReadOnly = true;
+            txtLog.ScrollBars = ScrollBars.Vertical;
+            txtLog.Dock = DockStyle.Fill;
+            txtLog.BackColor = Theme.Card;
+            txtLog.BorderStyle = BorderStyle.None;
+            txtLog.Font = new Font("Consolas", 9f);
+            tpLog.Controls.Add(txtLog);
+        }
+
+        Panel ChartPanel(Label header, ChartControl chart, Padding margin)
+        {
+            Panel p = new Panel();
+            p.Dock = DockStyle.Fill;
+            p.Margin = margin;
+            chart.Dock = DockStyle.Fill;
+            header.Dock = DockStyle.Top;
+            header.Height = S(20);
+            header.AutoEllipsis = true;
+            p.Controls.Add(chart);     // vyplní zbytek
+            p.Controls.Add(header);    // přidaný později = ukotvený dřív (nahoře)
+            return p;
+        }
+
+        void BuildTestTab(TabPage page)
+        {
+            TableLayoutPanel t = NewTable(1, 8);
+            t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(28)));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(38)));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(18)));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(28)));
+            t.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(26)));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(20)));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(100)));
+            page.Controls.Add(t);
+
+            FlowLayoutPanel scope = NewFlow();
+            rbQuick = NewRadio(L.T("Rychlý – vzorky rozložené po celém disku (minuty)", "Quick – samples spread across the whole disk (minutes)"));
+            rbFull = NewRadio(L.T("Úplný – celý povrch (hodiny)", "Full – entire surface (hours)"));
+            rbQuick.Checked = true;
+            scope.Controls.Add(NewLabel(L.T("Rozsah testu:", "Test scope:")));
+            scope.Controls.Add(rbQuick);
+            scope.Controls.Add(rbFull);
+            t.Controls.Add(scope, 0, 0);
+
+            FlowLayoutPanel buttons = NewFlow();
+            btnRead = NewButton(L.T("▶  Test čtení", "▶  Read test"));
+            btnWrite = NewButton(L.T("▶  Test zápisu", "▶  Write test"));
+            btnBoth = NewButton(L.T("▶  Oba testy po sobě (čtení, pak zápis)", "▶  Both tests in sequence (read, then write)"));
+            btnStop = NewButton(L.T("■  Zastavit", "■  Stop"));
+            btnRead.Click += delegate { StartTest(TestKind.Read, false, false); };
+            btnWrite.Click += delegate { StartTest(TestKind.Write, false, false); };
+            btnBoth.Click += delegate { StartTest(TestKind.Read, true, false); };
+            btnStop.Click += delegate { StopTest(); };
+            Label mapLabel = NewLabel(L.T("Zobrazit mapu:", "Show map:"));
+            mapLabel.Margin = new Padding(S(18), 0, S(6), 0);
+            FlowLayoutPanel mapSel = new FlowLayoutPanel();
+            mapSel.AutoSize = true;
+            mapSel.WrapContents = false;
+            mapSel.Anchor = AnchorStyles.Left;
+            mapSel.Margin = Padding.Empty;
+            rbMapRead = NewRadio(L.T("čtení", "read"));
+            rbMapWrite = NewRadio(L.T("zápisu", "write"));
+            rbMapRead.Checked = true;
+            mapSel.Controls.Add(rbMapRead);
+            mapSel.Controls.Add(rbMapWrite);
+            lblNote = NewLabel("");
+            lblNote.ForeColor = Theme.Muted;
+            buttons.Controls.Add(btnRead);
+            buttons.Controls.Add(btnWrite);
+            buttons.Controls.Add(btnBoth);
+            buttons.Controls.Add(btnStop);
+            buttons.Controls.Add(mapLabel);
+            buttons.Controls.Add(mapSel);
+            buttons.Controls.Add(lblNote);
+            t.Controls.Add(buttons, 0, 1);
+
+            progress = new ProgressBar();
+            progress.Minimum = 0; progress.Maximum = 1000;
+            progress.Dock = DockStyle.Fill;
+            progress.Margin = new Padding(0, S(2), 0, S(2));
+            t.Controls.Add(progress, 0, 2);
+
+            lblStatus = new Label();
+            lblStatus.Dock = DockStyle.Fill;
+            lblStatus.TextAlign = ContentAlignment.MiddleLeft;
+            lblStatus.AutoEllipsis = true;
+            lblStatus.Margin = Padding.Empty;
+            t.Controls.Add(lblStatus, 0, 3);
+
+            map = new BlockMapControl();
+            map.PlaceholderCells = MapCells;
+            map.Dock = DockStyle.Fill;
+            map.Margin = new Padding(0, S(4), 0, 0);
+            map.HoverChanged += OnMapHover;
+            t.Controls.Add(map, 0, 4);
+
+            legend = new LegendControl();
+            legend.Dock = DockStyle.Fill;
+            legend.Margin = Padding.Empty;
+            t.Controls.Add(legend, 0, 5);
+
+            lblSpeedHdr = new Label();
+            lblSpeedHdr.Dock = DockStyle.Fill;
+            lblSpeedHdr.TextAlign = ContentAlignment.BottomLeft;
+            lblSpeedHdr.ForeColor = Theme.Muted;
+            lblSpeedHdr.Margin = Padding.Empty;
+            t.Controls.Add(lblSpeedHdr, 0, 6);
+
+            chSpeed = new ChartControl();
+            chSpeed.Dock = DockStyle.Fill;
+            chSpeed.Margin = Padding.Empty;
+            chSpeed.XMin = 0; chSpeed.XMax = 100;
+            chSpeed.AutoY = true; chSpeed.AutoYFromZero = true; chSpeed.AutoYMinSpan = 10;
+            chSpeed.EmptyText = L.T("graf se vykreslí během testu", "the chart is drawn during the test");
+            t.Controls.Add(chSpeed, 0, 7);
+        }
+
+        void BuildSmartTab(TabPage page)
+        {
+            TableLayoutPanel t = NewTable(1, 3);
+            t.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(24)));
+            t.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            t.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            page.Controls.Add(t);
+
+            lblSmartHdr = new Label();
+            lblSmartHdr.Dock = DockStyle.Fill;
+            lblSmartHdr.TextAlign = ContentAlignment.MiddleLeft;
+            lblSmartHdr.AutoEllipsis = true;
+            lblSmartHdr.Margin = Padding.Empty;
+            t.Controls.Add(lblSmartHdr, 0, 0);
+
+            lvSmart = new BufferedListView();
+            lvSmart.View = View.Details;
+            lvSmart.FullRowSelect = true;
+            lvSmart.HideSelection = true;
+            lvSmart.HeaderStyle = ColumnHeaderStyle.Nonclickable;
+            lvSmart.Dock = DockStyle.Fill;
+            lvSmart.Margin = Padding.Empty;
+            lvSmart.Columns.Add("ID", S(44));
+            lvSmart.Columns.Add(L.T("Atribut", "Attribute"), S(460));
+            lvSmart.Columns.Add(L.T("Hodnota", "Value"), S(76), HorizontalAlignment.Right);
+            lvSmart.Columns.Add(L.T("Nejhorší", "Worst"), S(76), HorizontalAlignment.Right);
+            lvSmart.Columns.Add(L.T("Práh", "Thresh."), S(64), HorizontalAlignment.Right);
+            lvSmart.Columns.Add(L.T("Naměřený údaj", "Raw value"), S(170), HorizontalAlignment.Right);
+            lvSmart.Columns.Add(L.T("Stav", "Status"), S(120));
+            t.Controls.Add(lvSmart, 0, 1);
+
+            Label help = new Label();
+            help.AutoSize = true;
+            help.Dock = DockStyle.Fill;
+            help.ForeColor = Theme.Muted;
+            help.Margin = new Padding(0, S(6), 0, 0);
+            help.Text = L.T("Hodnota a Nejhorší jsou přepočtené body výrobce – čím vyšší, tím lépe. Klesne-li Hodnota na Práh, disk sám hlásí selhání. ", "Value and Worst are the manufacturer's normalized scores – the higher, the better. When Value drops to Threshold, the disk itself reports a failure. ") +
+                        L.T("U plotnových disků jsou nejdůležitější atributy 05, C5 a C6: jejich naměřený údaj má být 0.", "For hard disks the most important attributes are 05, C5 and C6: their raw value should be 0.");
+            t.Controls.Add(help, 0, 2);
+        }
+
+        // ------------------------------------------------------------------ disky
+
+        void RefreshDisks()
+        {
+            string prevPath = current != null ? current.DevicePath : startPath;
+            disks = DiskEnumerator.Enumerate();
+            if (opt.FakeUsb2)
+                foreach (DiskInfo d in disks)
+                    if (d.Usb != null) d.Usb.Speed = 2;      // vývojová pomůcka: předstírat pomalé USB 2.0
+            if (opt.Image != null)
+            {
+                DiskInfo img = DiskInfo.FromImage(opt.Image);
+                if (img != null)
+                {
+                    if (opt.FakeSsd) img.Rotational = false;     // vývojová pomůcka: zacházet se souborem jako s SSD
+                    disks.Add(img);
+                }
+            }
+            int sel = -1;
+            for (int i = 0; i < disks.Count; i++)
+                if (disks[i].DevicePath == prevPath) sel = i;
+            if (sel < 0 && opt.Image != null && disks.Count > 0 && disks[disks.Count - 1].IsImageFile) sel = disks.Count - 1;
+            if (sel < 0 && opt.Disk >= 0)
+                for (int i = 0; i < disks.Count; i++)
+                    if (disks[i].Number == opt.Disk) sel = i;
+            if (sel < 0 && disks.Count > 0) sel = 0;
+
+            suppressSelect = true;
+            cbDisk.BeginUpdate();
+            cbDisk.Items.Clear();
+            foreach (DiskInfo d in disks) cbDisk.Items.Add(d.Title);
+            cbDisk.EndUpdate();
+            cbDisk.SelectedIndex = sel;
+            suppressSelect = false;
+            SelectDisk(sel >= 0 ? disks[sel] : null);
+        }
+
+        void RefreshComboText()
+        {
+            if (current == null) return;
+            int i = disks.IndexOf(current);
+            if (i < 0 || i >= cbDisk.Items.Count) return;
+            string title = current.Title;
+            if ((string)cbDisk.Items[i] == title) return;
+            suppressSelect = true;
+            cbDisk.Items[i] = title;
+            cbDisk.SelectedIndex = i;
+            suppressSelect = false;
+        }
+
+        void SelectDisk(DiskInfo d)
+        {
+            current = d;
+            smart = null;
+            tempPts.Clear();
+            loadHist.Clear();
+            tempMin = int.MaxValue; tempMax = int.MinValue;
+            chTemp.SetPoints(null);
+            chLoad.SetPoints(null);
+            readResult = null; writeResult = null;
+            runResults.Clear();
+            map.Result = null; map.ActiveCell = -1; map.Invalidate();
+            UpdateSpeedChart(null);
+            progress.Value = 0;
+            lblTempHdr.Text = L.T("Teplota disku", "Disk temperature");
+            lblLoadHdr.Text = L.T("Vytížení disku", "Disk load");
+            lastTitle = d != null ? d.Signature : "";
+            UpdateInfo();
+            UpdateTiles();
+            UpdateSmartList();
+            UpdateButtons();
+            SetStatus(d == null ? L.T("Nebyl nalezen žádný disk.", "No disk was found.") : L.T("Zvolte rozsah a spusťte test.", "Choose the scope and start a test."), Theme.Muted, false);
+
+            monStart = DateTime.Now;
+            int gen = ++monGeneration;
+            if (d != null)
+            {
+                Thread t = new Thread(delegate() { MonitorLoop(d, gen); });
+                t.IsBackground = true;
+                t.Name = "Sledování disku";
+                t.Start();
+            }
+        }
+
+        void UpdateInfo()
+        {
+            DiskInfo d = current;
+            if (d == null) { lblInfo.Text = ""; banner.Visible = false; return; }
+            List<string> p = new List<string>();
+            if (d.IsImageFile)
+            {
+                p.Add(L.T("Zkušební soubor: ", "Test file: ") + d.DevicePath);
+                p.Add(L.T("velikost ", "size ") + Fmt.Bytes(d.Size));
+            }
+            else
+            {
+                p.Add(L.T("Typ: ", "Type: ") + d.KindName);
+                p.Add(L.T("rozhraní: ", "interface: ") + d.InterfaceName);
+                p.Add(L.T("kapacita: ", "capacity: ") + Fmt.Bytes(d.Size));
+                if (d.Serial.Length > 0) p.Add(L.T("sériové číslo: ", "serial number: ") + d.Serial);
+                if (d.Firmware.Length > 0) p.Add("firmware: " + d.Firmware);
+                p.Add(L.T("sektor: ", "sector: ") + d.LogicalSector + " B" + (d.PhysicalSector != d.LogicalSector ? L.T(" (fyzicky ", " (physical ") + d.PhysicalSector + " B)" : ""));
+                if (d.IsSsd && d.TrimSupported.HasValue) p.Add("TRIM: " + (d.TrimSupported.Value ? L.T("ano", "yes") : L.T("ne", "no")));
+                p.Add(L.T("svazky: ", "volumes: ") + d.VolumeList);
+            }
+            lblInfo.Text = string.Join("   ·   ", p.ToArray());
+
+            List<string> warn = new List<string>();
+            if (!isAdmin && !d.IsImageFile)
+                warn.Add(L.T("⚠  Program neběží jako správce, proto nemůže spouštět testy povrchu a u většiny disků ani číst SMART data. ", "⚠  The program is not running as administrator, so it cannot run surface tests or, for most disks, read SMART data. ") +
+                         L.T("Zavřete jej, spusťte znovu a potvrďte dotaz Windows na oprávnění.", "Close it, start it again and confirm the Windows permission prompt."));
+            string usb = UsbWarning(d);
+            if (usb != null) warn.Add("⚠  " + usb);
+            banner.Text = string.Join("\r\n", warn.ToArray());
+            banner.Visible = warn.Count > 0;
+        }
+
+        static string HoursText(double hours)
+        {
+            if (hours < 1) return Math.Max(1, Math.Round(hours * 60)).ToString("0") + " min";
+            if (hours < 72) return Math.Round(hours).ToString("0") + " h";
+            return Math.Round(hours).ToString("0") + " h (" + (hours / 24).ToString("0.0") + L.T(" dne)", " days)");
+        }
+
+        static string UsbWarning(DiskInfo d)
+        {
+            UsbLink u = d.Usb;
+            if (u == null || !u.IsSlow) return null;
+            double sp = u.PracticalSpeed;
+            StringBuilder s = new StringBuilder();
+            s.Append(L.T("Disk je připojen přes pomalé rozhraní ", "The disk is connected through the slow interface ") + u.Name + L.T(", které v praxi přenese nejvýše asi ", ", which in practice transfers at most about ") + Fmt.Speed(sp) +
+                     L.T(". Samotný disk je několikanásobně rychlejší, testy proto potrvají zbytečně dlouho", ". The disk itself is several times faster, so the tests will take needlessly long"));
+            if (sp > 0) s.Append(L.T(" – úplný test čtení přibližně ", " – a full read test about ") + HoursText(d.Size / sp / 3600.0));
+            s.Append(". ");
+            if (u.CapabilityKnown && u.SuperSpeedCapable)
+                s.Append(L.T("Rámeček nebo adaptér přitom USB 3 umí: zapojte jej do portu USB 3 (obvykle modrý) kabelem pro USB 3.", "The enclosure or adapter does support USB 3: plug it into a USB 3 port (usually blue) with a USB 3 cable."));
+            else
+                s.Append(L.T("Doporučujeme připojení přes USB 3 (modrý port, rámeček i kabel pro USB 3) nebo přímo přes SATA.", "We recommend connecting through USB 3 (blue port, USB 3 enclosure and cable) or directly through SATA."));
+            return s.ToString();
+        }
+
+        // ------------------------------------------------------------------ sledování (SMART, teplota, vytížení)
+
+        void Post(MethodInvoker a)
+        {
+            if (closing) return;
+            try { if (IsHandleCreated) BeginInvoke(a); }
+            catch (InvalidOperationException) { }
+        }
+
+        void MonitorLoop(DiskInfo d, int gen)
+        {
+            SmartReader reader = new SmartReader(d);
+            LoadSampler load = new LoadSampler(d);
+            try
+            {
+                int i = 0;
+                while (gen == monGeneration && !closing)
+                {
+                    if (i % 5 == 0)
+                    {
+                        SmartData s = reader.Read();
+                        Post(delegate { OnSmart(gen, s); });
+                    }
+                    bool ok = load.Sample();
+                    float pct = load.ActivePercent;
+                    double rb = load.ReadBps, wb = load.WriteBps;
+                    Post(delegate { OnLoad(gen, ok, pct, rb, wb); });
+                    i++;
+                    for (int w = 0; w < 10 && gen == monGeneration && !closing; w++) Thread.Sleep(100);
+                }
+            }
+            catch (Exception) { }
+            finally { load.Dispose(); }
+        }
+
+        void OnSmart(int gen, SmartData s)
+        {
+            if (gen != monGeneration || current == null) return;
+            // Přechodný výpadek čtení nesmí smazat už zobrazená data.
+            if (s.Available || smart == null || !smart.Available) smart = s;
+            else if (s.HasTemperature) smart.Temperature = s.Temperature;
+
+            SmartData cur = smart;
+            if (cur.HasTemperature)
+            {
+                int t = cur.Temperature;
+                if (t < tempMin) tempMin = t;
+                if (t > tempMax) tempMax = t;
+                float minutes = (float)(DateTime.Now - monStart).TotalMinutes;
+                tempPts.Add(new PointF(minutes, t));
+                if (tempPts.Count > 4000)
+                    for (int i = tempPts.Count - 2; i > 0; i -= 2) tempPts.RemoveAt(i);
+                chTemp.XMin = 0;
+                chTemp.XMax = Math.Max(1f, minutes);
+                chTemp.SetPoints(tempPts.ToArray());
+                lblTempHdr.Text = L.T("Teplota disku: ", "Disk temperature: ") + t + " °C   (min " + tempMin + " °C, max " + tempMax + L.T(" °C za ", " °C over ") +
+                                  Fmt.Duration(DateTime.Now - monStart) + ")";
+            }
+            else lblTempHdr.Text = L.T("Teplota disku: není k dispozici", "Disk temperature: not available");
+
+            UpdateTiles();
+            UpdateSmartList();
+            if (current.Signature != lastTitle)
+            {
+                lastTitle = current.Signature;
+                RefreshComboText();
+                UpdateInfo();
+            }
+        }
+
+        void OnLoad(int gen, bool ok, float pct, double readBps, double writeBps)
+        {
+            if (gen != monGeneration || current == null) return;
+            if (!ok)
+            {
+                if (loadHist.Count == 0) lblLoadHdr.Text = current.IsImageFile ? L.T("Vytížení disku: u souboru se neměří", "Disk load: not measured for a file") : L.T("Vytížení disku: měřím…", "Disk load: measuring…");
+                return;
+            }
+            loadHist.Add(pct);
+            while (loadHist.Count > 60) loadHist.RemoveAt(0);
+            PointF[] pts = new PointF[loadHist.Count];
+            for (int i = 0; i < pts.Length; i++) pts[i] = new PointF(60 - pts.Length + i, loadHist[i]);
+            chLoad.SetPoints(pts);
+            lblLoadHdr.Text = L.T("Vytížení disku: ", "Disk load: ") + pct.ToString("0") + L.T(" %   (čtení ", " %   (read ") + Fmt.Speed(readBps) + L.T(", zápis ", ", write ") + Fmt.Speed(writeBps) + ")";
+        }
+
+        /// <summary>Čtyři dlaždice u plotnového disku, pět (navíc životnost) u SSD.</summary>
+        void LayoutTiles(bool ssd)
+        {
+            if (tilesForSsd == ssd) return;
+            tilesForSsd = ssd;
+            tilePanel.SuspendLayout();
+            for (int i = 0; i < 5; i++) tilePanel.ColumnStyles[i].Width = ssd ? 20f : (i < 4 ? 25f : 0f);
+            tileHours.Margin = new Padding(S(4), 0, ssd ? S(4) : 0, S(8));
+            tileLife.Margin = new Padding(S(4), 0, 0, S(8));
+            tileLife.Visible = ssd;
+            tilePanel.ResumeLayout();
+        }
+
+        void UpdateLifeTile(SmartData s)
+        {
+            string title = L.T("Zbývající životnost SSD", "SSD life remaining");
+            if (s == null) { tileLife.Set(title, "…", L.T("načítám…", "loading…"), Theme.Gray, Theme.Muted); return; }
+            string sub = s.BytesWritten >= 0 ? L.T("zapsáno celkem ", "total written ") + Fmt.Bytes(s.BytesWritten)
+                       : s.LifePercent >= 0 ? L.T("podle údajů disku", "as reported by the disk") : L.T("disk tento údaj neposkytuje", "the disk does not report this");
+            if (s.LifePercent >= 0)
+            {
+                Color c = s.LifePercent > 20 ? Theme.Good : s.LifePercent > 10 ? Theme.Warn : Theme.Bad;
+                tileLife.Set(title, s.LifePercent + " %", sub, c, Theme.Text);
+            }
+            else tileLife.Set(title, "—", sub, Theme.Gray, Theme.Muted);
+        }
+
+        void UpdateTiles()
+        {
+            SmartData s = smart;
+            bool ssd = current != null && current.IsSsd;
+            LayoutTiles(ssd);
+            if (ssd) UpdateLifeTile(s);
+            if (current == null || s == null)
+            {
+                string wait = current == null ? "" : L.T("načítám…", "loading…");
+                tileHealth.Set(L.T("Stav disku (SMART)", "Disk status (SMART)"), "…", wait, Theme.Gray, Theme.Muted);
+                tileTemp.Set(L.T("Teplota", "Temperature"), "…", wait, Theme.Gray, Theme.Muted);
+                tileCycles.Set(L.T("Počet zapnutí", "Power-on count"), "…", wait, Theme.Gray, Theme.Muted);
+                tileHours.Set(L.T("Hodiny provozu", "Power-on hours"), "…", wait, Theme.Gray, Theme.Muted);
+                return;
+            }
+
+            Color hc = s.Health == Health.Good ? Theme.Good : s.Health == Health.Caution ? Theme.Warn : s.Health == Health.Bad ? Theme.Bad : Theme.Gray;
+            string hs;
+            if (!s.Available) hs = s.Error ?? L.T("SMART není k dispozici", "SMART is not available");
+            else if (s.Notes.Count > 0) hs = string.Join("; ", s.Notes.ToArray());
+            else hs = L.T("SMART nehlásí žádný problém", "SMART reports no problem");
+            tileHealth.Set(L.T("Stav disku (SMART)", "Disk status (SMART)"), SmartData.HealthText(s.Health), hs, hc, hc);
+
+            if (s.HasTemperature)
+            {
+                int t = s.Temperature;
+                bool hdd = current.Rotational != false;
+                int warm = hdd ? 50 : 60, hot = hdd ? 60 : 70;
+                Color tc = t >= hot ? Theme.Bad : t >= warm ? Theme.Warn : Theme.Good;
+                string ts = t >= hot ? L.T("příliš vysoká – zajistěte chlazení", "too high – provide cooling") : t >= warm ? L.T("zvýšená", "elevated") : L.T("v normě", "normal");
+                tileTemp.Set(L.T("Teplota", "Temperature"), t + " °C", ts, tc, Theme.Text);
+            }
+            else tileTemp.Set(L.T("Teplota", "Temperature"), "—", L.T("není k dispozici", "not available"), Theme.Gray, Theme.Muted);
+
+            if (s.PowerCycles >= 0) tileCycles.Set(L.T("Počet zapnutí", "Power-on count"), s.PowerCycles.ToString("N0"), L.T("kolikrát byl disk zapnut", "number of power-ups"), Theme.Accent, Theme.Text);
+            else tileCycles.Set(L.T("Počet zapnutí", "Power-on count"), "—", L.T("není k dispozici", "not available"), Theme.Gray, Theme.Muted);
+
+            if (s.PowerOnHours >= 0)
+            {
+                double days = s.PowerOnHours / 24.0;
+                string sub = days >= 365 ? "≈ " + (days / 365.0).ToString("0.0") + L.T(" roku nepřetržitého provozu", " years of continuous use") : "≈ " + days.ToString("0") + L.T(" dní nepřetržitého provozu", " days of continuous use");
+                tileHours.Set(L.T("Hodiny provozu", "Power-on hours"), s.PowerOnHours.ToString("N0") + " h", sub, Theme.Accent, Theme.Text);
+            }
+            else tileHours.Set(L.T("Hodiny provozu", "Power-on hours"), "—", L.T("není k dispozici", "not available"), Theme.Gray, Theme.Muted);
+        }
+
+        void UpdateSmartList()
+        {
+            SmartData s = smart;
+            List<string[]> rows = new List<string[]>();
+            List<Health> states = new List<Health>();
+            if (s != null && s.Available)
+            {
+                foreach (SmartAttr a in s.Attrs)
+                {
+                    rows.Add(new string[]
+                    {
+                        a.Id >= 0 ? a.Id.ToString("X2") : "",
+                        a.Name,
+                        a.Value >= 0 ? a.Value.ToString() : "",
+                        a.Worst >= 0 ? a.Worst.ToString() : "",
+                        a.Threshold >= 0 ? a.Threshold.ToString() : "",
+                        a.RawText,
+                        a.Status == Health.Good ? L.T("v pořádku", "OK") : a.Status == Health.Caution ? L.T("pozor", "caution") : L.T("špatný", "bad")
+                    });
+                    states.Add(a.Status);
+                }
+            }
+
+            lvSmart.BeginUpdate();
+            if (lvSmart.Items.Count != rows.Count)
+            {
+                lvSmart.Items.Clear();
+                foreach (string[] r in rows) lvSmart.Items.Add(new ListViewItem(r));
+            }
+            for (int i = 0; i < rows.Count; i++)
+            {
+                ListViewItem it = lvSmart.Items[i];
+                for (int c = 0; c < rows[i].Length; c++)
+                    if (it.SubItems[c].Text != rows[i][c]) it.SubItems[c].Text = rows[i][c];
+                Color back = states[i] == Health.Bad ? Theme.RowBad : states[i] == Health.Caution ? Theme.RowWarn : Theme.Card;
+                if (it.BackColor != back) it.BackColor = back;
+            }
+            lvSmart.EndUpdate();
+
+            if (s == null) lblSmartHdr.Text = current == null ? "" : L.T("Načítám SMART data…", "Loading SMART data…");
+            else if (!s.Available) lblSmartHdr.Text = L.T("SMART data nejsou k dispozici: ", "SMART data is not available: ") + (s.Error ?? L.T("neznámý důvod", "unknown reason"));
+            else lblSmartHdr.Text = L.T("Celkový stav: ", "Overall status: ") + SmartData.HealthText(s.Health) + L.T("   ·   zdroj dat: ", "   ·   data source: ") + s.Source + L.T("   ·   obnovuje se každých 5 s", "   ·   refreshed every 5 s");
+        }
+
+        // ------------------------------------------------------------------ testy
+
+        void UpdateButtons()
+        {
+            bool running = tester != null;
+            bool can = current != null && (isAdmin || current.IsImageFile);
+            bool writable = can && !current.IsSystem && !current.HostsProgram;
+            btnRead.Enabled = can && !running;
+            btnWrite.Enabled = writable && !running;
+            btnBoth.Enabled = writable && !running;
+            btnStop.Enabled = running;
+            rbQuick.Enabled = !running;
+            rbFull.Enabled = !running;
+            cbDisk.Enabled = !running;
+            btnRefresh.Enabled = !running;
+            cbLang.Enabled = !running;
+            string note = "";
+            if (current != null && can)
+            {
+                if (current.IsSystem) note = L.T("Na disku je systém Windows – lze jej testovat jen čtením.", "This disk holds Windows – it can only be tested by reading.");
+                else if (current.HostsProgram) note = L.T("Z tohoto disku běží program – lze jej testovat jen čtením.", "The program runs from this disk – it can only be tested by reading.");
+            }
+            lblNote.Text = note;
+        }
+
+        void SetStatus(string text, Color color, bool bold)
+        {
+            Font f = bold ? statusBoldFont : statusFont;
+            if (lblStatus.Font != f) lblStatus.Font = f;
+            if (lblStatus.ForeColor != color) lblStatus.ForeColor = color;
+            if (lblStatus.Text != text) lblStatus.Text = text;
+        }
+
+        void Log(string text)
+        {
+            txtLog.AppendText(DateTime.Now.ToString("HH:mm:ss") + "  " + text + "\r\n");
+        }
+
+        string SmartSummary()
+        {
+            SmartData s = smart;
+            if (s == null || !s.Available) return L.T("SMART není k dispozici", "SMART is not available");
+            List<string> p = new List<string>();
+            p.Add(L.T("stav ", "status ") + SmartData.HealthText(s.Health));
+            if (s.HasTemperature) p.Add(L.T("teplota ", "temperature ") + s.Temperature + " °C");
+            int[] ids = { 0x05, 0xC5, 0xC6 };
+            string[] names = { L.T("přemapované sektory", "reallocated sectors"), L.T("sektory čekající na přemapování", "pending sectors"), L.T("neopravitelné sektory", "uncorrectable sectors") };
+            for (int i = 0; i < ids.Length; i++)
+            {
+                SmartAttr a = s.Find(ids[i]);
+                if (a != null) p.Add(names[i] + " " + (a.Raw & 0xFFFFFFFF));
+            }
+            return string.Join(", ", p.ToArray());
+        }
+
+        void StartTest(TestKind first, bool thenWrite, bool automatic)
+        {
+            if (current == null || tester != null) return;
+            bool quick = rbQuick.Checked;
+            bool willWrite = first == TestKind.Write || thenWrite;
+
+            if (!automatic && !quick && current.Usb != null && current.Usb.IsSlow)
+            {
+                string msg = UsbWarning(current) + L.T("\r\n\r\nChcete úplný test přesto spustit?", "\r\n\r\nDo you want to start the full test anyway?");
+                if (MessageBox.Show(this, msg, L.T("Pomalé připojení disku", "Slow disk connection"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                        MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            }
+            if (willWrite)
+            {
+                if (current.IsSystem || current.HostsProgram) return;
+                if (!automatic)   // automatické spuštění má vlastní pojistku (zkušební soubor, nebo shoda sériového čísla)
+                {
+                    using (WriteConfirmDialog dlg = new WriteConfirmDialog(current, quick, thenWrite, k))
+                        if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                }
+            }
+
+            runQuick = quick;
+            writePending = thenWrite;
+            runResults.Clear();
+            if (first == TestKind.Read) readResult = null;
+            if (willWrite) writeResult = null;
+            Log("――― " + current.Title);
+            Log(L.T("SMART před testem: ", "SMART before the test: ") + SmartSummary());
+            BeginPhase(first);
+        }
+
+        void BeginPhase(TestKind kind)
+        {
+            TestResult r = new TestResult(kind, runQuick, current.Size, MapCells, current.LogicalSector, current.IsSsd);
+            if (kind == TestKind.Read) readResult = r; else writeResult = r;
+            runResults.Add(r);
+            SurfaceTester t = new SurfaceTester(current, r);
+            t.Simulate = opt.Simulate;
+            t.ThrottleMs = opt.ThrottleMs;
+            tester = t;
+            if (kind == TestKind.Read) rbMapRead.Checked = true; else rbMapWrite.Checked = true;
+            tabs.SelectedIndex = opt.Tab >= 0 ? opt.Tab : 0;
+            string scope = r.Quick
+                ? r.TitleLower + " – " + MapCells + L.T(" vzorků po ", " samples of ") + Fmt.Bytes(r.SampleBytes) + L.T(" (celkem ", " (total ") + Fmt.Bytes(r.WorkBytes) + ")"
+                : r.TitleLower + L.T(" – celý povrch, ", " – entire surface, ") + Fmt.Bytes(r.WorkBytes);
+            if (r.Verify) scope += L.T("; zapisují se náhodná data, která se poté přečtou a porovnají", "; random data is written, then read back and compared");
+            Log(L.T("Spuštěn ", "Started ") + scope);
+            UpdateButtons();
+            t.Start();
+        }
+
+        void StopTest()
+        {
+            SurfaceTester t = tester;
+            if (t == null) return;
+            writePending = false;
+            t.Stop();
+            SetStatus(L.T("Zastavuji test…", "Stopping the test…"), Theme.Muted, false);
+        }
+
+        string StatusLine(TestResult r)
+        {
+            string name = r.Title;
+            if (r.Phase != null) return name + ": " + r.Phase;
+            double pct = 100.0 * r.DoneBytes / Math.Max(1, r.WorkBytes);
+            StringBuilder s = new StringBuilder();
+            s.Append(name + ":  " + pct.ToString("0.0") + " %");
+            s.Append(L.T("   ·   pozice ", "   ·   position ") + Fmt.Bytes(r.Position) + L.T(" z ", " of ") + Fmt.Bytes(r.TotalBytes));
+            s.Append("   ·   " + Fmt.Speed(r.CurrentSpeed));
+            s.Append(L.T("   ·   uplynulo ", "   ·   elapsed ") + Fmt.Duration(r.Elapsed));
+            if (r.AverageSpeed > 0 && r.DoneBytes > 0)
+            {
+                double left = (r.WorkBytes - r.DoneBytes) / r.AverageSpeed;
+                s.Append(L.T("   ·   zbývá asi ", "   ·   remaining about ") + Fmt.Duration(TimeSpan.FromSeconds(left)));
+            }
+            if (r.Verify) s.Append(L.T(" + ověření čtením", " + read-back check"));
+            s.Append(L.T("   ·   chybné bloky: ", "   ·   bad blocks: ") + r.BadChunks + L.T("   ·   pomalé: ", "   ·   slow: ") + r.SlowChunks);
+            return s.ToString();
+        }
+
+        void OnUiTick()
+        {
+            tick++;
+            TestResult shown = rbMapWrite.Checked ? writeResult : readResult;
+            if (map.Result != shown)
+            {
+                map.Result = shown;
+                map.ActiveCell = -1;
+                map.Invalidate();
+                UpdateSpeedChart(shown);
+            }
+            SurfaceTester t = tester;
+            if (t == null) return;
+            TestResult r = t.Result;
+            int pv = (int)(r.Progress * 1000);
+            progress.Value = Math.Max(0, Math.Min(1000, pv));
+            if (!r.Finished) SetStatus(StatusLine(r), Theme.Text, false);
+            if (shown == r)
+            {
+                map.ActiveCell = r.Finished ? -1 : r.CurrentCell;
+                map.Invalidate();
+                if (tick % 4 == 0) UpdateSpeedChart(r);
+            }
+            if (r.Finished) PhaseFinished(t);
+        }
+
+        void UpdateSpeedChart(TestResult r)
+        {
+            if (r == null)
+            {
+                chSpeed.SetPoints(null);
+                lblSpeedHdr.Text = L.T("Rychlost podél disku (MB/s) – vlevo začátek disku, vpravo konec", "Speed along the disk (MB/s) – start of the disk on the left, end on the right");
+                return;
+            }
+            List<PointF> pts = new List<PointF>();
+            for (int i = 0; i < r.CellCount; i++)
+            {
+                float sp = r.CellSpeed[i];
+                if (!float.IsNaN(sp)) pts.Add(new PointF((i + 0.5f) * 100f / r.CellCount, sp));
+            }
+            chSpeed.SetPoints(pts.ToArray());
+            lblSpeedHdr.Text = (r.Kind == TestKind.Read ? L.T("Rychlost čtení", "Read speed") : L.T("Rychlost zápisu", "Write speed")) +
+                               L.T(" podél disku (MB/s) – vlevo začátek disku, vpravo konec", " along the disk (MB/s) – start of the disk on the left, end on the right") +
+                               (r.AverageSpeed > 0 ? L.T("   ·   průměr ", "   ·   average ") + Fmt.Speed(r.AverageSpeed) : "");
+        }
+
+        void OnMapHover(int idx)
+        {
+            if (idx < 0 || current == null) { legend.HoverText = ""; return; }
+            TestResult r = map.Result;
+            int cells = r != null ? r.CellCount : map.PlaceholderCells;
+            long total = r != null ? r.TotalBytes : current.Size;
+            long from = total / cells * idx;
+            long to = idx == cells - 1 ? total : total / cells * (idx + 1);
+            string s = L.T("Blok ", "Block ") + (idx + 1) + L.T(" z ", " of ") + cells + ":  " + Fmt.Bytes(from) + " – " + Fmt.Bytes(to);
+            if (r != null)
+            {
+                switch (r.Cells[idx])
+                {
+                    case BlockState.Ok: s += L.T(", v pořádku", ", OK"); break;
+                    case BlockState.Slow: s += L.T(", pomalá odezva", ", slow response"); break;
+                    case BlockState.Bad: s += L.T(", CHYBA", ", ERROR"); break;
+                    default: s += L.T(", netestováno", ", not tested"); break;
+                }
+                float sp = r.CellSpeed[idx];
+                if (!float.IsNaN(sp)) s += ", " + sp.ToString("0") + " MB/s";
+            }
+            legend.HoverText = s;
+        }
+
+        void PhaseFinished(SurfaceTester t)
+        {
+            TestResult r = t.Result;
+            tester = null;
+            map.ActiveCell = -1;
+            map.Invalidate();
+            if (map.Result == r) UpdateSpeedChart(r);
+
+            int sector = Math.Max(1, current.LogicalSector);
+            string errName = r.Kind == TestKind.Read ? L.T("  chyba čtení", "  read error") : L.T("  chyba zápisu", "  write error");
+            lock (r.Errors)
+            {
+                foreach (TestError e in r.Errors)
+                {
+                    string where = L.T(" na pozici ", " at position ") + Fmt.Bytes(e.Offset) + " (LBA " + (e.Offset / sector) + L.T(", délka ", ", length ") + (e.Length / 1024) + " kB): ";
+                    if (!e.Verify) Log(errName + where + Native.ErrorText(e.Code));
+                    else if (e.Code == 0) Log(L.T("  chyba ověření", "  verification error") + where + L.T("přečtená data nesouhlasí se zapsanými", "the data read back does not match the data written"));
+                    else Log(L.T("  chyba ověření", "  verification error") + where + L.T("zapsaná data nejdou přečíst – ", "the written data cannot be read – ") + Native.ErrorText(e.Code));
+                }
+                if (r.BadChunks > r.Errors.Count) Log(L.T("  … a dalších ", "  … and ") + (r.BadChunks - r.Errors.Count) + L.T(" chyb", " more errors"));
+            }
+            string what = r.Title;
+            string head;
+            if (r.FatalError != null) head = what + L.T(" selhal: ", " failed: ") + r.FatalError;
+            else if (r.Aborted) head = what + L.T(" přerušen po ", " aborted at ") + (100.0 * r.DoneBytes / Math.Max(1, r.WorkBytes)).ToString("0.0") + " %";
+            else head = what + L.T(" dokončen", " finished");
+            Log(head + L.T(" – chybné bloky: ", " – bad blocks: ") + r.BadChunks + L.T(", pomalé bloky: ", ", slow blocks: ") + r.SlowChunks + L.T(", průměrná rychlost ", ", average speed ") +
+                Fmt.Speed(r.AverageSpeed) + L.T(", čas ", ", time ") + Fmt.Duration(r.Elapsed));
+            if (r.Verify && r.VerifyBytes > 0)
+                Log(L.T("Ověření zpětným čtením: porovnáno ", "Read-back check: compared ") + Fmt.Bytes(r.VerifyBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
+                    L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors + L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.VerifySpeed));
+            if (r.Note != null) Log(r.Note);
+            Log(L.T("SMART po testu: ", "SMART after the test: ") + SmartSummary());
+
+            if (r.Kind == TestKind.Write && !current.IsImageFile)
+            {
+                DiskEnumerator.AssignVolumes(disks);
+                lastTitle = current.Signature;
+                RefreshComboText();
+                UpdateInfo();
+            }
+
+            bool ok = r.FatalError == null && !r.Aborted;
+            if (ok && writePending)
+            {
+                writePending = false;
+                BeginPhase(TestKind.Write);
+                return;
+            }
+            writePending = false;
+            ShowVerdict(r);
+            UpdateButtons();
+            if (opt.DoneShot != null)
+            {
+                // Vývojová pomůcka: po dokončení uložit snímek okna a zprávu.
+                Refresh();
+                SaveShot(opt.DoneShot);
+                try { File.WriteAllText(opt.DoneShot + ".txt", Report.BuildOne(current, smart, readResult, writeResult, txtLog.Text), new UTF8Encoding(true)); }
+                catch (Exception) { }
+            }
+            if (opt.ExitWhenDone) { forceClose = true; Close(); }
+        }
+
+        void SaveShot(string path)
+        {
+            try
+            {
+                using (Bitmap bmp = new Bitmap(Width, Height))
+                {
+                    DrawToBitmap(bmp, new Rectangle(0, 0, Width, Height));
+                    bmp.Save(path, ImageFormat.Png);
+                }
+            }
+            catch (Exception) { }
+        }
+
+        void ShowVerdict(TestResult last)
+        {
+            if (last.FatalError != null)
+            {
+                SetStatus("✖  " + last.Title + L.T(" selhal: ", " failed: ") + last.FatalError, Theme.Bad, true);
+                return;
+            }
+            int bad = 0, slow = 0;
+            foreach (TestResult r in runResults) { bad += r.BadChunks; slow += r.SlowChunks; }
+            string tail = L.T("   (chybné bloky: ", "   (bad blocks: ") + bad + L.T(", pomalé: ", ", slow: ") + slow + ")";
+            if (last.Aborted)
+            {
+                SetStatus(L.T("Test byl přerušen.", "The test was aborted.") + tail, bad > 0 ? Theme.Bad : Theme.Muted, true);
+                return;
+            }
+            string quickNote = last.Quick ? L.T(" Rychlý test prošel jen vzorky – pro jistotu spusťte i úplný test.", " The quick test only checked samples – to be sure, run the full test as well.") : "";
+            if (bad > 0)
+                SetStatus(L.T("✖  Test našel chyby – chybné bloky: ", "✖  The test found errors – bad blocks: ") + bad + L.T(", pomalé: ", ", slow: ") + slow + L.T(". Disk není spolehlivý.", ". The disk is not reliable."), Theme.Bad, true);
+            else if (slow > 0)
+                SetStatus(L.T("⚠  Bez chyb, ale s pomalou odezvou (pomalé bloky: ", "⚠  No errors, but slow response (slow blocks: ") + slow + L.T("). Sledujte SMART a test zopakujte.", "). Keep an eye on SMART and repeat the test.") + quickNote, Theme.Warn, true);
+            else
+            {
+                bool verified = last.Verify && last.VerifyBytes >= last.WorkBytes;
+                SetStatus(L.T("✔  Test dokončen bez chyb", "✔  Test finished without errors") + (verified ? L.T(", zapsaná data se přečetla správně.", ", the written data was read back correctly.") : ".") + quickNote, Theme.Good, true);
+            }
+        }
+
+        // ------------------------------------------------------------------ zpráva, zavření, vývojové pomůcky
+
+        void SaveReport()
+        {
+            if (current == null) return;
+            using (SaveFileDialog dlg = new SaveFileDialog())
+            {
+                dlg.Filter = L.T("Textový soubor (*.txt)|*.txt", "Text file (*.txt)|*.txt");
+                string name = current.IsImageFile ? L.T("soubor", "file") : current.Model;
+                foreach (char c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '_');
+                dlg.FileName = App.Name + " - " + name + " - " + DateTime.Now.ToString("yyyy-MM-dd") + ".txt";
+                if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                try
+                {
+                    string text = Report.BuildOne(current, smart, readResult, writeResult, txtLog.Text);
+                    File.WriteAllText(dlg.FileName, text, new UTF8Encoding(true));
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(this, L.T("Zprávu se nepodařilo uložit: ", "The report could not be saved: ") + ex.Message, App.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        void OnClosing(object sender, FormClosingEventArgs e)
+        {
+            if (tester != null && !forceClose)
+            {
+                DialogResult dr = MessageBox.Show(this, L.T("Probíhá test disku. Opravdu jej chcete ukončit a zavřít program?", "A disk test is running. Do you really want to stop it and close the program?"),
+                    App.Name, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+                if (dr != DialogResult.Yes) { e.Cancel = true; return; }
+            }
+            closing = true;
+            monGeneration++;
+            if (tester != null) tester.Stop();
+        }
+
+        /// <summary>
+        /// Přepnutí jazyka: okno se zavře a hned otevře znovu v novém jazyce. Vybraný disk,
+        /// výsledky testů i protokol se předají dál, takže se o ně nepřijde.
+        /// </summary>
+        void ChangeLanguage(bool czech)
+        {
+            if (czech == L.Czech || tester != null) return;
+            L.Set(czech);
+            L.Save();
+            SessionState st = new SessionState();
+            st.DiskPath = current != null ? current.DevicePath : null;
+            st.Log = txtLog.Text;
+            st.Read = readResult;
+            st.Write = writeResult;
+            st.Run = new List<TestResult>(runResults);
+            st.WindowState = WindowState;
+            st.Bounds = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+            st.Quick = rbQuick.Checked;
+            st.MapWrite = rbMapWrite.Checked;
+            st.Tab = tabs.SelectedIndex;
+            RestartState = st;
+            forceClose = true;
+            Close();
+        }
+
+        void Restore(SessionState st)
+        {
+            txtLog.Text = st.Log ?? "";
+            if (st.Quick) rbQuick.Checked = true; else rbFull.Checked = true;
+            if (st.Tab >= 0 && st.Tab < tabs.TabCount) tabs.SelectedIndex = st.Tab;
+            if (current == null || current.DevicePath != st.DiskPath) return;     // disk mezitím zmizel
+            readResult = st.Read;
+            writeResult = st.Write;
+            runResults.AddRange(st.Run);
+            if (st.MapWrite) rbMapWrite.Checked = true; else rbMapRead.Checked = true;
+            if (runResults.Count > 0)
+            {
+                TestResult last = runResults[runResults.Count - 1];
+                progress.Value = Math.Max(0, Math.Min(1000, (int)(last.Progress * 1000)));
+                ShowVerdict(last);
+            }
+        }
+
+        void AutomationFailed(string reason)
+        {
+            Log(reason);
+            SetStatus(reason, Theme.Bad, true);
+            if (opt.DoneShot != null)
+            {
+                try { File.WriteAllText(opt.DoneShot + ".txt", L.T("AUTOMATICKÉ SPUŠTĚNÍ ZRUŠENO: ", "AUTOMATIC START CANCELLED: ") + reason + "\r\n", new UTF8Encoding(true)); }
+                catch (Exception) { }
+            }
+            if (opt.ExitWhenDone) { forceClose = true; Close(); }
+        }
+
+        void StartAutomation()
+        {
+            if (opt.Tab >= 0 && opt.Tab < tabs.TabCount) tabs.SelectedIndex = opt.Tab;
+            if (opt.AutoStart != null)
+            {
+                System.Windows.Forms.Timer t = new System.Windows.Forms.Timer();
+                t.Interval = 700;
+                int tries = 0;
+                t.Tick += delegate
+                {
+                    string a = opt.AutoStart.ToLowerInvariant();
+                    bool wantsWrite = a == "write" || a == "both";
+                    if (current == null) { t.Stop(); AutomationFailed(L.T("Nebyl nalezen žádný disk.", "No disk was found.")); return; }
+                    if (wantsWrite && !current.IsImageFile)
+                    {
+                        // Automatický zápis na skutečný disk jen tehdy, když sériové číslo přečtené přímo z disku
+                        // souhlasí se zadaným (--erase-serial). Chrání to před záměnou disku při změně číslování.
+                        if (string.IsNullOrEmpty(opt.EraseSerial))
+                        {
+                            t.Stop();
+                            AutomationFailed(L.T("Automatický zápis na skutečný disk vyžaduje parametr --erase-serial.", "Automatic writing to a real disk requires the --erase-serial parameter."));
+                            return;
+                        }
+                        if (smart == null || !smart.Available)
+                        {
+                            if (++tries > 40) { t.Stop(); AutomationFailed(L.T("SMART data disku se nepodařilo načíst, sériové číslo nelze ověřit.", "The disk's SMART data could not be read, so the serial number cannot be verified.")); }
+                            return;
+                        }
+                        if (!string.Equals(current.Serial, opt.EraseSerial, StringComparison.Ordinal))
+                        {
+                            t.Stop();
+                            AutomationFailed(L.T("Sériové číslo vybraného disku (", "The serial number of the selected disk (") + current.Serial + L.T(") nesouhlasí se zadaným (", ") does not match the one given (") + opt.EraseSerial + L.T("). Nic nebylo zapsáno.", "). Nothing was written."));
+                            return;
+                        }
+                    }
+                    t.Stop();
+                    if (opt.Full) rbFull.Checked = true; else rbQuick.Checked = true;
+                    if (a == "read") StartTest(TestKind.Read, false, true);
+                    else if (a == "write") StartTest(TestKind.Write, false, true);
+                    else if (a == "both") StartTest(TestKind.Read, true, true);
+                    if (tester == null) AutomationFailed(L.T("Test se nepodařilo spustit.", "The test could not be started."));
+                };
+                t.Start();
+            }
+            if (opt.Shot != null)
+            {
+                System.Windows.Forms.Timer t = new System.Windows.Forms.Timer();
+                t.Interval = Math.Max(500, opt.ShotDelayMs);
+                t.Tick += delegate
+                {
+                    t.Stop();
+                    if (opt.SwitchLang)
+                    {
+                        // Vývojová pomůcka: místo snímku přepnout jazyk; snímek pořídí až znovu otevřené okno.
+                        opt.SwitchLang = false;
+                        ChangeLanguage(!L.Czech);
+                        return;
+                    }
+                    SaveShot(opt.Shot);
+                    if (opt.ExitAfterShot) { forceClose = true; Close(); }
+                };
+                t.Start();
+            }
+        }
+    }
+
+    /// <summary>Co se přenáší do znovu otevřeného okna při přepnutí jazyka.</summary>
+    internal sealed class SessionState
+    {
+        public string DiskPath;
+        public string Log;
+        public TestResult Read, Write;
+        public List<TestResult> Run;
+        public Rectangle Bounds;
+        public FormWindowState WindowState;
+        public bool Quick, MapWrite;
+        public int Tab;
+    }
+}

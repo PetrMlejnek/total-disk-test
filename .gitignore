@@ -1,0 +1,7 @@
+# Build output
+*.exe
+*.pdb
+
+# Test image files and saved reports
+*.img
+*.report.txt

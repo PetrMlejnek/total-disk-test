@@ -1,0 +1,143 @@
+# Total Disk Test
+
+A small Windows tool that tells you in plain language whether a hard disk or SSD is still healthy and safe to use.
+
+**English** · [Česky](README.cs.md)
+
+![Total Disk Test after a quick read test of an NVMe SSD](docs/screenshot-surface-test.png)
+
+Total Disk Test reads the disk's own health data (SMART), watches its temperature and load, and tests the surface by reading or writing it. It is a single small program with nothing to install. The interface is in English and Czech.
+
+> **The write test erases the disk.** Reading is always safe. The write test removes all partitions and overwrites data, so use it only on a disk whose contents you no longer need. Details are under [Write test](#write-test).
+
+## What it shows
+
+- **Disk status**: Good, Caution or Bad, worked out from SMART data. Works with SATA, USB and NVMe disks.
+- **Temperature**: the current value and a chart that keeps updating, so you can watch the disk warm up during a test.
+- **Disk load**: a chart with a percentage and the read and write speed, like Windows Task Manager.
+- **Power-on count** and **power-on hours**.
+- **SSD life remaining** and **total data written** (SSDs only).
+- **All SMART attributes** with values, thresholds and a status for each one.
+- **A warning about a slow USB port**: when a USB disk is connected through USB 2.0, the program says so and recommends a faster port, because the test would take needlessly long.
+
+## Surface tests
+
+| | Quick test | Full test |
+|---|---|---|
+| What it checks | 2,500 samples spread evenly over the whole disk | Every sector |
+| How long it takes | Seconds to minutes | Hours |
+| When to use it | First look: a badly damaged disk shows up at once | Before you trust the disk with data |
+
+Either scope can run as a **read test**, a **write test**, or **both in sequence** (read first, then write). A test can be stopped at any time.
+
+Progress is drawn as a map of 2,500 blocks:
+
+| Colour | Meaning |
+|---|---|
+| Green | Read or written without a problem |
+| Orange | Worked, but slowly (one piece of up to 1 MB took more than 500 ms) |
+| Red | Error |
+| Blue | Being tested now |
+| Grey | Not tested yet |
+
+Under the map is a chart of the speed along the disk, from its start to its end.
+
+### Read test
+
+Reads the data and reports places that cannot be read or that respond slowly. It changes nothing on the disk and also works on the disk Windows runs from.
+
+### Write test
+
+**The write test destroys all data on the disk.** Even the quick write test, which overwrites only samples, removes all partitions and the file system.
+
+- On a hard disk it writes zeros.
+- On an SSD it writes random data, then reads the data back and compares it, and finally releases the whole disk with the TRIM command. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take.
+- After the test the disk is empty. Initialize and format it in Windows Disk Management before using it again.
+
+Safeguards:
+
+- The write test is not offered for the disk that holds Windows or for the disk the program runs from.
+- Before it starts, a dialog shows the disk's model, capacity, serial number and volumes, and you have to tick a box confirming that the data will be erased.
+
+## Download and run
+
+1. Download `TotalDiskTest.exe` from the [Releases](https://github.com/PetrMlejnek/total-disk-test/releases) page. If no release has been published yet, build it yourself, see [Building from source](#building-from-source).
+2. Run it. Windows asks for administrator rights, which the program needs to read SMART data and to access the disk directly. If you decline, it still starts, but it cannot run surface tests and for most disks cannot read SMART data.
+3. Pick a disk at the top.
+
+Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, which is part of Windows, so there is nothing to install.
+
+## How to check a disk
+
+1. Select the disk and look at **Disk status**. Bad means the disk should not be used for anything you care about.
+2. Run the **quick read test**. Red blocks or many orange ones mean the disk is damaged.
+3. If the quick test is clean and you want to be sure, run the **full read test**.
+4. For an empty disk, or one you are about to wipe anyway, the **write test** is the most thorough check.
+
+**Save report…** writes a text report with the disk's details, SMART attributes and test results.
+
+## Understanding the result
+
+**Disk status**
+
+- **Good**: SMART reports no problem.
+- **Caution**: the disk still works, but shows signs of wear or damage. Examples: reallocated or pending sectors on a hard disk, uncorrectable errors, an SSD with 10 % of its life or less remaining, media errors on an NVMe disk. Back up your data and plan a replacement.
+- **Bad**: a critical attribute has reached the limit set by the manufacturer, or an NVMe disk reports a critical warning. Stop relying on the disk.
+- **Unknown**: the disk or its USB adapter does not provide SMART data.
+
+**Things worth knowing**
+
+- A clean quick test covers only samples. Run the full test before you trust the disk.
+- On an SSD, a read test truly checks only the areas that hold data. Empty areas are answered by the disk's controller without reading the memory cells. The write test, which compares what it reads back, covers the whole SSD.
+- No test can promise that a disk will not fail tomorrow. Keep backups.
+
+## Language
+
+The language selector is in the top right corner. On first start the program follows the Windows display language: Czech for Czech and Slovak, English otherwise. Your choice is saved in `%APPDATA%\TotalDiskTest\settings.ini`.
+
+## Command line
+
+| Option | What it does |
+|---|---|
+| `--report <file>` | Writes a text overview of all disks to the file and exits without opening a window. |
+| `--lang en` or `--lang cs` | Uses the given language for this run. |
+
+Other options exist for development and testing. They are listed in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Building from source
+
+No development tools are needed. The build uses the C# compiler that ships with Windows.
+
+```
+build.cmd
+```
+
+This produces `TotalDiskTest.exe` next to the script.
+
+## Project status
+
+This is an early version. What has been checked so far, and what has not:
+
+| Area | Status |
+|---|---|
+| SMART, temperature, load on NVMe SSDs and on a SATA hard disk in a USB 3 dock | Checked on real disks |
+| Quick read test on an NVMe SSD and on a hard disk | Checked on real disks |
+| Quick write test on a hard disk | Checked on a real disk |
+| Write test with read-back comparison (SSD mode) | Checked on a test image file, including detection of deliberately corrupted data |
+| Write test on a real SSD, including TRIM | Not checked yet |
+| Full tests over a whole real disk | Not checked yet |
+| SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked only against made-up data, not real SATA SSDs |
+| USB 2.0 warning on a real slow port | Not checked yet, only simulated |
+| Windows 10, display scaling other than 100 % | Not checked yet |
+
+Reports from other hardware are very welcome, see below.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The project is maintained by [Petr Mlejnek](https://github.com/PetrMlejnek), who decides what gets merged.
+
+The tool was inspired by CrystalDiskInfo, HD Tune and HDDScan, and aims to be simpler to use.
+
+## License
+
+[MIT](LICENSE). The software is provided without warranty of any kind. You use it at your own risk, in particular the write test.

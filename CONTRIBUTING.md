@@ -1,0 +1,98 @@
+# Contributing to Total Disk Test
+
+Thank you for your interest. Bug reports, test results from your hardware, ideas and pull requests are all welcome. The project is maintained by Petr Mlejnek, who reviews contributions and decides what gets merged.
+
+Issues and pull requests can be written in English or Czech.
+
+## Reporting a problem
+
+Open an issue and include:
+
+- what you did and what happened, and what you expected instead
+- the report from **Save report…** for the disk in question (remove the serial number if you prefer)
+- how the disk is connected (SATA, NVMe, USB dock or enclosure and which one)
+- your Windows version
+
+Reports from hardware listed as "not checked yet" in the [README](README.md#project-status) are especially useful, also when everything works.
+
+## Proposing a change
+
+1. For anything larger than a small fix, open an issue first and describe the idea, so nobody builds something that will not be merged.
+2. Fork the repository, make the change on a branch, and open a pull request against `main`.
+3. In the pull request say what you changed, why, and how you tested it (which disks, or a test image file).
+
+By submitting a contribution you agree that it is licensed under the project's [MIT license](LICENSE).
+
+## Building
+
+No development tools are needed. `build.cmd` uses the C# compiler that ships with Windows (`%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`) and produces `TotalDiskTest.exe`.
+
+That compiler only understands **C# 5**. These newer features do not compile: string interpolation (`$"..."`), `?.`, `nameof`, expression-bodied members, `out var`, auto-property initializers. Please keep it that way, so that anyone can build the tool on a plain Windows installation.
+
+Other ground rules:
+
+- **One exe, no dependencies.** No NuGet packages, no extra DLLs, no installer.
+- **x64 only**, .NET Framework 4.x, Windows Forms.
+- The build must finish without errors and without new warnings.
+
+## Source layout
+
+| File | Contents |
+|---|---|
+| `src/Program.cs` | Entry point, command-line options, text report |
+| `src/MainForm.cs` | Main window and its logic |
+| `src/Controls.cs` | Tiles, charts, block map, write-test confirmation dialog |
+| `src/Disks.cs` | Finding disks and reading their properties |
+| `src/Smart.cs` | Reading SMART (ATA, USB bridges, NVMe) and working out the disk status |
+| `src/SurfaceTest.cs` | Read and write test engine |
+| `src/Usb.cs` | Detecting the speed of the USB connection |
+| `src/Native.cs` | Windows API declarations, number formatting, colours |
+| `src/Lang.cs` | Program name and language handling |
+
+## Texts and languages
+
+- Every text the user sees is written as a pair: `L.T("česky", "English")`. Always provide both.
+- SMART attribute names are written as `Český název (English Name)`. In English only the part in parentheses is shown.
+- The program name lives in one place: `App.Name` in `src/Lang.cs`.
+- Existing code comments are in Czech. New comments may be in English or Czech.
+- Adding a third language would need a change to how `L.T` works. Please open an issue to discuss it first.
+
+## Testing safely
+
+**Never try out write-test changes on a disk that holds data.** Use a test image file instead. The program treats it like a disk, and no administrator rights are needed:
+
+```powershell
+$f = [IO.File]::Create("$PWD\test.img"); $f.SetLength(512MB); $f.Close()
+```
+
+```powershell
+.\TotalDiskTest.exe --noelevate --image test.img
+```
+
+Development options:
+
+| Option | What it does |
+|---|---|
+| `--noelevate` | Does not ask for administrator rights |
+| `--image <file>` | Adds a file as a test "disk" |
+| `--ssd` | Treats the test image as an SSD (random data, read-back comparison) |
+| `--simulate` | Injects artificial errors and slow blocks, to see how they are displayed |
+| `--fakeusb2` | Pretends that USB disks run at USB 2.0 speed, to see the warning |
+| `--throttle <ms>` | Slows the test down |
+| `--disk <N>` | Preselects disk N |
+| `--tab <N>` | Opens tab N (0 = surface test, 1 = SMART, 2 = log) |
+| `--autostart read\|write\|both` | Starts a test right after launch |
+| `--full` | Uses the full test instead of the quick one with `--autostart` |
+| `--erase-serial <S/N>` | Allows an automatically started write test on a real disk, only if its serial number matches. Without it, `--autostart write` refuses to touch a real disk. |
+| `--shot <file.png>` | Saves a screenshot of the window after `--shotdelay <ms>` (default 4000) |
+| `--doneshot <file.png>` | Saves a screenshot and a report when the test finishes |
+| `--exit`, `--exitdone` | Closes the program after the screenshot, or when the test finishes |
+| `--switchlang` | Switches the language after the delay, to test switching while running |
+
+## Checklist for a pull request
+
+- [ ] `build.cmd` finishes without errors or new warnings
+- [ ] All new texts are in both languages and fit in the window in both
+- [ ] The change was tried out, and the description says how and on what
+- [ ] No write test was run on a disk with data
+- [ ] The README is updated if behaviour visible to users changed

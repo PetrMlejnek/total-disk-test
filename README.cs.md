@@ -1,0 +1,145 @@
+# Total Disk Test
+
+Malý nástroj pro Windows, který srozumitelně řekne, jestli je pevný disk nebo SSD ještě v pořádku a dá se na něj spolehnout.
+
+[English](README.md) · **Česky**
+
+![Total Disk Test po rychlém testu čtení NVMe SSD](docs/screenshot-surface-test.png)
+
+*Snímek je z anglického rozhraní, program umí i češtinu.*
+
+Total Disk Test čte údaje o stavu, které si disk vede sám (SMART), sleduje jeho teplotu a vytížení a testuje povrch čtením nebo zápisem. Je to jeden malý program, nic se neinstaluje. Rozhraní je česky a anglicky.
+
+> **Test zápisu smaže disk.** Čtení je vždy bezpečné. Test zápisu zruší všechny oddíly a přepíše data, proto ho pouštějte jen na disk, jehož obsah už nepotřebujete. Podrobnosti jsou v části [Test zápisu](#test-zápisu).
+
+## Co ukazuje
+
+- **Stav disku**: Dobrý, Pozor nebo Špatný, vyhodnocený z dat SMART. Funguje s disky SATA, USB i NVMe.
+- **Teplota**: aktuální hodnota a průběžně aktualizovaný graf, takže vidíte, jak se disk během testu zahřívá.
+- **Vytížení disku**: graf s procenty a rychlostí čtení a zápisu, podobně jako ve Správci úloh.
+- **Počet zapnutí** a **hodiny provozu**.
+- **Zbývající životnost SSD** a **celkem zapsaná data** (jen u SSD).
+- **Všechny atributy SMART** s hodnotami, prahy a stavem každého z nich.
+- **Upozornění na pomalý port USB**: když je disk připojen přes USB 2.0, program to oznámí a doporučí rychlejší port, protože test by trval zbytečně dlouho.
+
+## Testy povrchu
+
+| | Rychlý test | Úplný test |
+|---|---|---|
+| Co kontroluje | 2 500 vzorků rozložených rovnoměrně po celém disku | Každý sektor |
+| Jak dlouho trvá | Sekundy až minuty | Hodiny |
+| Kdy ho použít | První pohled: hodně poškozený disk se ukáže hned | Než disku svěříte data |
+
+Oba rozsahy lze spustit jako **test čtení**, **test zápisu**, nebo **oba testy po sobě** (nejdřív čtení, pak zápis). Test jde kdykoli zastavit.
+
+Průběh se kreslí jako mapa 2 500 bloků:
+
+| Barva | Význam |
+|---|---|
+| Zelená | Přečteno nebo zapsáno bez problému |
+| Oranžová | Povedlo se, ale pomalu (jeden kus dat do 1 MB trval déle než 500 ms) |
+| Červená | Chyba |
+| Modrá | Právě se testuje |
+| Šedá | Zatím netestováno |
+
+Pod mapou je graf rychlosti podél disku, od začátku po konec.
+
+### Test čtení
+
+Čte data a hlásí místa, která nejdou přečíst nebo odpovídají pomalu. Na disku nic nemění a funguje i na disku, ze kterého běží Windows.
+
+### Test zápisu
+
+**Test zápisu zničí všechna data na disku.** I rychlý test zápisu, který přepisuje jen vzorky, zruší všechny oddíly a souborový systém.
+
+- Na pevný disk zapisuje nuly.
+- Na SSD zapisuje náhodná data, pak je přečte zpět a porovná a nakonec celý disk uvolní příkazem TRIM. Úplný zápis spotřebuje jeden přepisovací cyklus SSD z několika set až tisíců, které disk vydrží.
+- Po testu je disk prázdný. Před dalším použitím ho inicializujte a naformátujte ve Správě disků.
+
+Pojistky:
+
+- Test zápisu se nenabízí pro disk, na kterém jsou Windows, ani pro disk, ze kterého program běží.
+- Před spuštěním se zobrazí okno s modelem, kapacitou, sériovým číslem a svazky disku a musíte zaškrtnout, že rozumíte smazání dat.
+
+## Stažení a spuštění
+
+1. Stáhněte `TotalDiskTest.exe` ze stránky [Releases](https://github.com/PetrMlejnek/total-disk-test/releases). Pokud tam zatím žádné vydání není, sestavte si program sami, viz [Sestavení ze zdrojového kódu](#sestavení-ze-zdrojového-kódu).
+2. Spusťte ho. Windows se zeptají na oprávnění správce, která program potřebuje ke čtení dat SMART a k přímému přístupu na disk. Když je odmítnete, program se spustí, ale nemůže pouštět testy povrchu a u většiny disků ani číst data SMART.
+3. Nahoře vyberte disk.
+
+Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x, který je součástí Windows, takže se nic neinstaluje.
+
+## Jak disk zkontrolovat
+
+1. Vyberte disk a podívejte se na **Stav disku**. Špatný znamená, že disk nemáte používat na nic, na čem vám záleží.
+2. Spusťte **rychlý test čtení**. Červené bloky nebo hodně oranžových znamenají poškozený disk.
+3. Když je rychlý test čistý a chcete mít jistotu, spusťte **úplný test čtení**.
+4. U prázdného disku, nebo disku, který stejně budete mazat, je nejdůkladnější kontrolou **test zápisu**.
+
+**Uložit zprávu…** zapíše textovou zprávu s údaji o disku, atributy SMART a výsledky testů.
+
+## Jak číst výsledek
+
+**Stav disku**
+
+- **Dobrý**: SMART nehlásí žádný problém.
+- **Pozor**: disk ještě funguje, ale jeví známky opotřebení nebo poškození. Příklady: přemístěné nebo čekající sektory na pevném disku, neopravitelné chyby, SSD se zbývající životností 10 % nebo méně, chyby média u disku NVMe. Zálohujte data a počítejte s výměnou.
+- **Špatný**: kritický atribut dosáhl meze stanovené výrobcem, nebo disk NVMe hlásí kritické varování. Na disk se přestaňte spoléhat.
+- **Neznámý**: disk nebo jeho adaptér USB data SMART neposkytuje.
+
+**Co je dobré vědět**
+
+- Čistý rychlý test prošel jen vzorky. Než disku začnete věřit, pusťte úplný test.
+- U SSD test čtení doopravdy prověří jen místa, kde jsou data. Na prázdná místa odpovídá řadič disku, aniž by paměťové buňky četl. Celé SSD prověří test zápisu, který přečtená data porovnává se zapsanými.
+- Žádný test nezaručí, že disk zítra neselže. Zálohujte.
+
+## Jazyk
+
+Přepínač jazyka je vpravo nahoře. Při prvním spuštění se program řídí jazykem Windows: čeština pro češtinu a slovenštinu, jinak angličtina. Volba se ukládá do `%APPDATA%\TotalDiskTest\settings.ini`.
+
+## Příkazová řádka
+
+| Parametr | Co dělá |
+|---|---|
+| `--report <soubor>` | Zapíše do souboru textový přehled všech disků a skončí, aniž by otevřel okno. |
+| `--lang en` nebo `--lang cs` | Použije pro toto spuštění daný jazyk. |
+
+Další parametry slouží k vývoji a zkoušení. Jsou popsány v [CONTRIBUTING.md](CONTRIBUTING.md) (anglicky).
+
+## Sestavení ze zdrojového kódu
+
+Nejsou potřeba žádné vývojové nástroje. Sestavení používá kompilátor C#, který je součástí Windows.
+
+```
+build.cmd
+```
+
+Vedle skriptu vznikne `TotalDiskTest.exe`.
+
+## Stav projektu
+
+Jde o ranou verzi. Co je zatím ověřeno a co ne:
+
+| Oblast | Stav |
+|---|---|
+| SMART, teplota a vytížení u SSD NVMe a u pevného disku SATA v doku USB 3 | Ověřeno na skutečných discích |
+| Rychlý test čtení na SSD NVMe a na pevném disku | Ověřeno na skutečných discích |
+| Rychlý test zápisu na pevném disku | Ověřeno na skutečném disku |
+| Test zápisu s ověřením zpětným čtením (režim SSD) | Ověřeno na zkušebním souboru, včetně odhalení záměrně poškozených dat |
+| Test zápisu na skutečném SSD včetně příkazu TRIM | Zatím neověřeno |
+| Úplné testy přes celý skutečný disk | Zatím neověřeno |
+| Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno jen na vymyšlených datech, ne na skutečných SSD SATA |
+| Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
+| Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |
+
+Zprávy z jiného hardwaru jsou velmi vítané, viz níže.
+
+## Jak přispět
+
+Hlášení chyb, nápady i pull requesty jsou vítané. Nejdřív si prosím přečtěte [CONTRIBUTING.md](CONTRIBUTING.md) (anglicky). Projekt spravuje [Petr Mlejnek](https://github.com/PetrMlejnek), který rozhoduje, co se začlení.
+
+Nástroj je inspirován programy CrystalDiskInfo, HD Tune a HDDScan a snaží se být jednodušší na používání.
+
+## Licence
+
+[MIT](LICENSE). Program je poskytován bez jakékoli záruky. Používáte ho na vlastní riziko, zejména test zápisu.
