@@ -313,6 +313,7 @@ namespace TotalDiskTest
             if (serial.Length > 0) disk.Serial = serial;
             string firmware = AtaString(id, 46, 8);
             if (firmware.Length > 0) disk.Firmware = firmware;
+            disk.AtaIdentified = true;
         }
 
         /// <summary>Text z odpovědi IDENTIFY DEVICE (znaky jsou po dvojicích prohozené).</summary>
@@ -529,8 +530,11 @@ namespace TotalDiskTest
             else
             {
                 w = sd.Find(0xF1);
-                // Počet sektorů. U neznámé značky jen když je číslo tak velké, že nemůže jít o gigabajty.
-                unit = (w != null && w.Raw > SectorsForSure) ? 512 : 0;
+                // Počet sektorů, když je číslo tak velké, že nemůže jít o gigabajty. Jinak jen u disků s blokem
+                // počtů přemazání, kde jednotku známe z měření a opotřebení jí neodporuje.
+                if (w == null) unit = 0;
+                else if (w.Raw > SectorsForSure) unit = 512;
+                else unit = EraseCountWrittenUnit(sd, w.Raw);
             }
             if (w != null && unit > 0)
             {
@@ -559,6 +563,28 @@ namespace TotalDiskTest
             const double Tolerance = 3;                                      // procentní body na zaokrouhlení
             if (life.Raw < lowestLife - Tolerance || life.Raw > highestLife + Tolerance) return -1;
             return (int)life.Raw;
+        }
+
+        /// <summary>
+        /// Jednotka atributu F1 u disků neznámé značky s blokem počtů přemazání (viz LifeFromEraseCounts).
+        /// Na disku 2-Power SSD2042B (SSDSW256GBS33QIRTH) je změřeno, že F1 počítá gibibajty: při zápisu celé
+        /// kapacity (238,5 GiB) úplným testem zápisu vzrostl o 238. U jiného disku se stejným rozložením
+        /// atributů se jednotka převezme jen tehdy, když jí neodporuje opotřebení:
+        ///  – všechny buňky už byly aspoň jednou přemazány (jinak by malé číslo mohlo být i počet sektorů),
+        ///  – disk nemá zapsáno víckrát svou kapacitu, než kolikrát byly přemazány jeho nejvíc opotřebené buňky
+        ///    (s rezervou na skryté náhradní místo); to vyloučí disky, které počítají v menších jednotkách.
+        /// Vrací 0, když se jednotka nedá určit; údaj se pak raději neuvede.
+        /// </summary>
+        double EraseCountWrittenUnit(SmartData sd, ulong raw)
+        {
+            const double GiB = 1073741824.0;
+            if (raw == 0 || disk.Size <= 0) return 0;
+            if (LifeFromEraseCounts(sd) < 0) return 0;
+            SmartAttr reached = sd.Find(0xA4), lowest = sd.Find(0xA6);
+            if (reached == null || lowest == null || lowest.Raw < 1) return 0;
+            double fills = raw * GiB / disk.Size;                    // kolikrát by se tím zapsala celá kapacita
+            if (fills > reached.Raw * 1.25 + 1) return 0;
+            return GiB;
         }
 
         /// <summary>Číslo tak velké, že nemůže jít o gigabajty (byly by to 2 PB), takže jde o počet sektorů.</summary>

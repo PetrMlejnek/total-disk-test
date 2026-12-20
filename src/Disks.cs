@@ -27,6 +27,11 @@ namespace TotalDiskTest
         public string Model = "";
         public string Serial = "";
         public string Firmware = "";
+        // Jak disk popisují samy Windows (za disk v USB rámečku odpovídá můstek rámečku). Na rozdíl od Model a Serial
+        // se tyto dva údaje po načtení SMART nemění, takže podle nich jde disk znovu najít po odpojení a připojení.
+        public string DescModel = "";
+        public string DescSerial = "";
+        public bool AtaIdentified;        // Model a Serial pocházejí přímo z disku (příkaz IDENTIFY DEVICE), ne od rámečku
         public int BusType;
         public long Size;
         public int LogicalSector = 512;
@@ -160,6 +165,24 @@ namespace TotalDiskTest
             return list;
         }
 
+        /// <summary>Jen základní údaje o připojených discích, bez rychlosti USB a bez svazků. Slouží k hledání disku po jeho odpojení.</summary>
+        public static List<DiskInfo> ProbeAll()
+        {
+            List<DiskInfo> list = new List<DiskInfo>();
+            for (int n = 0; n < 64; n++)
+            {
+                DiskInfo d = Probe(n);
+                if (d != null) list.Add(d);
+            }
+            return list;
+        }
+
+        /// <summary>Základní údaje o disku s daným číslem; null, když tam žádný disk není.</summary>
+        public static DiskInfo ProbeNumber(int n)
+        {
+            return n < 0 ? null : Probe(n);
+        }
+
         static string Str(byte[] b, int off, int limit)
         {
             if (off <= 0 || off >= limit) return "";
@@ -199,6 +222,8 @@ namespace TotalDiskTest
                     // Přes USB hlásí verzi firmwaru můstek v rámečku, ne disk. Skutečnou verzi doplní až čtení SMART.
                     if (d.BusType == 7) d.Firmware = "";
                 }
+                d.DescModel = d.Model;
+                d.DescSerial = d.Serial;
                 if (d.Model.Length == 0) d.Model = L.T("Neznámý disk", "Unknown disk");
 
                 // Velikost
@@ -316,6 +341,80 @@ namespace TotalDiskTest
         }
     }
 
+    /// <summary>
+    /// Pozná tentýž fyzický disk i poté, co se odpojil a znovu připojil. Windows mu při tom mohou dát jiné číslo
+    /// a jeho původní číslo může dostat jiný disk, proto se disk nikdy nehledá podle čísla.
+    /// </summary>
+    internal static class DiskIdentity
+    {
+        /// <summary>Shoduje se to, co o disku hlásí Windows: model, sériové číslo, kapacita, velikost sektoru a sběrnice.</summary>
+        static bool SameDescriptor(DiskInfo d, DiskInfo c)
+        {
+            return c.Size == d.Size && c.LogicalSector == d.LogicalSector && c.BusType == d.BusType &&
+                   c.DescModel == d.DescModel && c.DescSerial == d.DescSerial;
+        }
+
+        /// <summary>Shoduje se i to, co o sobě říká přímo disk (model a sériové číslo z příkazu IDENTIFY DEVICE).</summary>
+        static bool SameAta(DiskInfo d, DiskInfo c)
+        {
+            if (!c.AtaIdentified) new SmartReader(c).Read();
+            return c.AtaIdentified && c.Model == d.Model && c.Serial == d.Serial;
+        }
+
+        /// <summary>Je <paramref name="c"/> (čerstvě zjištěný disk) tímtéž diskem jako <paramref name="d"/>?</summary>
+        public static bool Same(DiskInfo d, DiskInfo c)
+        {
+            if (!SameDescriptor(d, c)) return false;
+            return !d.AtaIdentified || SameAta(d, c);
+        }
+
+        /// <summary>
+        /// Najde mezi připojenými disky ten, který je tímtéž diskem jako <paramref name="d"/>. Vrací null, když
+        /// připojený není. Když by vyhovovalo víc disků, vrací také null a nastaví <paramref name="ambiguous"/>.
+        /// </summary>
+        public static DiskInfo Find(DiskInfo d, out bool ambiguous)
+        {
+            ambiguous = false;
+            DiskInfo found = null;
+            foreach (DiskInfo c in DiskEnumerator.ProbeAll())
+            {
+                if (!Same(d, c)) continue;
+                if (found != null) { ambiguous = true; return null; }
+                found = c;
+            }
+            if (found != null) found.Usb = UsbProbe.Query(found);
+            return found;
+        }
+
+        /// <summary>Je disk pořád tam, kde ho program naposledy viděl?</summary>
+        public static bool StillThere(DiskInfo d)
+        {
+            if (d.IsImageFile) return File.Exists(d.DevicePath);
+            DiskInfo c = DiskEnumerator.ProbeNumber(d.Number);
+            return c != null && Same(d, c);
+        }
+
+        /// <summary>Jde disk poznat podle sériového čísla? Bez něj se po odpojení nepokračuje v zápisu.</summary>
+        public static bool HasSerial(DiskInfo d)
+        {
+            return d.AtaIdentified ? d.Serial.Length > 0 : d.DescSerial.Length > 0;
+        }
+
+        /// <summary>Převezme adresu (číslo a cestu), kterou disku daly Windows po opětovném připojení.</summary>
+        public static void Adopt(DiskInfo d, DiskInfo found)
+        {
+            d.Number = found.Number;
+            d.DevicePath = found.DevicePath;
+            d.Usb = found.Usb;
+        }
+
+        /// <summary>Chyby, kterými Windows hlásí, že zařízení zmizelo.</summary>
+        public static bool GoneCode(int code)
+        {
+            return code == 2 || code == 3 || code == 6 || code == 21 || code == 55 || code == 433 || code == 1006 || code == 1167;
+        }
+    }
+
     /// <summary>Drží odpojené svazky po dobu testu zápisu.</summary>
     internal sealed class DiskLock : IDisposable
     {
@@ -391,24 +490,54 @@ namespace TotalDiskTest
     /// <summary>Měří vytížení disku (aktivní čas v %) stejně jako Správce úloh.</summary>
     internal sealed class LoadSampler : IDisposable
     {
-        readonly SafeFileHandle handle;
+        readonly DiskInfo disk;
+        SafeFileHandle handle;
+        string openedPath;
         long lastIdle, lastQuery, lastRead, lastWritten;
         bool hasLast;
 
         public float ActivePercent = -1;
         public double ReadBps, WriteBps;
+        /// <summary>Poslední měření se nepovedlo, protože disk není připojen (nebo se právě připojuje znovu).</summary>
+        public bool Lost;
 
         public LoadSampler(DiskInfo d)
         {
-            if (!d.IsImageFile) handle = Native.Open(d.DevicePath, 0, 0);
+            disk = d;
+        }
+
+        void Close()
+        {
+            if (handle != null) { handle.Dispose(); handle = null; }
+            hasLast = false;
         }
 
         public bool Sample()
         {
-            if (handle == null || handle.IsInvalid) return false;
+            if (disk.IsImageFile) return false;
+            // Po odpojení disku je starý popisovač k ničemu a disk může mít jiné číslo, proto se otevírá znovu.
+            string path = disk.DevicePath;
+            if (handle == null || path != openedPath)
+            {
+                Close();
+                openedPath = path;
+                handle = Native.Open(path, 0, 0);
+                if (handle.IsInvalid)
+                {
+                    Lost = DiskIdentity.GoneCode(Marshal.GetLastWin32Error());
+                    Close();
+                    return false;
+                }
+            }
             byte[] o = new byte[96];
             int ret;
-            if (!Native.Ioctl(handle, Native.IOCTL_DISK_PERFORMANCE, null, o, out ret) || ret < 64) return false;
+            if (!Native.Ioctl(handle, Native.IOCTL_DISK_PERFORMANCE, null, o, out ret) || ret < 64)
+            {
+                Lost = DiskIdentity.GoneCode(Marshal.GetLastWin32Error());
+                if (Lost) Close();
+                return false;
+            }
+            Lost = false;
             long read = BitConverter.ToInt64(o, 0);
             long written = BitConverter.ToInt64(o, 8);
             long idle = BitConverter.ToInt64(o, 32);
@@ -433,7 +562,7 @@ namespace TotalDiskTest
 
         public void Dispose()
         {
-            if (handle != null) handle.Dispose();
+            Close();
         }
     }
 }

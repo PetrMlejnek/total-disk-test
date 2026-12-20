@@ -53,6 +53,17 @@ A failing disk can take many seconds to answer a single request, so a test that 
 
 Before and after each test the program also notes the SMART error counters (reallocated, pending and uncorrectable sectors, uncorrectable errors, NVMe media errors). If any of them rose during the test, the result says so.
 
+### When the disk disconnects during a test
+
+A disk on a USB cable, in an enclosure or in a dock can drop out for a moment and come back: a loose cable, a weak power supply, or trouble with another disk in the same enclosure. The test does not end at that point:
+
+- It waits up to 60 seconds for the disk to return. The status line counts the seconds down, and the log records where the disk dropped out.
+- When the disk is back, the program makes sure that it is the same disk. Its model, serial number, size and connection have to match, and so does a piece of data the test remembers from it (data read before the dropout, or data the write test had already written). Windows may give the returned disk a different number; the program follows it. If the program cannot be sure, the test ends. A write test never continues on a disk it cannot identify, and it does not continue at all on a disk that reports no serial number.
+- The place where the disk dropped out is tried once more. If it passes, the test goes on. If the disk drops out again at the same place, the place is marked as bad and the test moves on.
+- If the disk does not come back within 60 seconds, or drops out more than 10 times in one test, the test ends and says where.
+
+A test during which the disk disconnected never counts as clean, even when every place passed in the end. The result says how many times the disk dropped out and where. The cause may be the disk, but just as well its connection, so repeat the test with another cable, enclosure or port.
+
 ### Read test
 
 Reads the data and reports places that cannot be read or that respond slowly. It changes nothing on the disk and also works on the disk Windows runs from.
@@ -150,10 +161,11 @@ This is an early version. What has been checked so far, and what has not:
 | Quick write test on a hard disk | Checked on a real disk |
 | Write test with read-back comparison (SSD mode) | Checked on a test image file, including detection of deliberately corrupted data |
 | Quick write test on a real SSD, with read-back comparison and TRIM | Checked on a real SATA SSD: 31.5 GB written and compared without a mismatch. The disk accepted the TRIM command; that it really released the blocks was not checked separately. |
-| Full write test on a real SSD | Not checked yet |
-| Full read test over a whole real disk | Checked on a real 160 GB hard disk |
+| Full write test on a real SSD | Checked on a real 256 GB SATA SSD in a USB 3 enclosure: the whole surface was written and compared in 2 h 54 min without a mismatch or a bad block. 3 blocks answered slowly, and the result said so. |
+| Full read test over a whole real disk | Checked on a real 160 GB hard disk and on a real 256 GB SATA SSD |
 | Full write test over a whole real disk | Checked on a real 160 GB hard disk: the whole surface was written in 1 h 42 min without an error (hard disk mode, so without read-back comparison) |
-| SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks). On a third one (2-Power) life remaining is worked out indirectly, see below. Other manufacturers only against made-up data |
+| SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks). On a third one (2-Power) life remaining is worked out indirectly and the unit of total written was measured with a full write test, see below. Other manufacturers only against made-up data |
+| Continuing a test after the disk disconnects and returns | Checked with simulated disconnections only: on test image files (read test, write test, write test with read-back comparison, a disk that does not return, a disk that returns with different contents) and in quick read tests of two real internal disks (an NVMe SSD and a SATA hard disk), where finding the disk again and checking its contents ran against real hardware. A real disconnection of a USB disk has not been seen with this version yet. |
 | Links in the bottom line of the window (updates, project page, support) | Appearance checked. Opening them in a browser has not been tried yet. |
 | USB 2.0 warning on a real slow port | Not checked yet, only simulated |
 | Windows 10, display scaling other than 100 % | Not checked yet |
@@ -171,11 +183,13 @@ This is an early version. What has been checked so far, and what has not:
 | Seagate ST8000NE001 (8 TB hard disk) | USB 3 | SMART data, temperature, power-on count and hours |
 | Samsung MZ7LN128HAHQ (128 GB SATA SSD) | USB 3 | SMART data, life remaining and total written; quick read test; quick write test with read-back comparison and TRIM |
 | Kingston SUV400S37120G (120 GB SATA SSD, worn out) | USB 3 | SMART data, life remaining and total written; early end of the quick read test |
-| 2-Power SSD2042B (256 GB SATA SSD; reports itself as SSDSW256GBS33QIRTH) | USB 3 | SMART data, temperature, power-on count and hours; life remaining, see the note below. Total written is not shown, because the unit this disk counts it in is not known |
+| 2-Power SSD2042B (256 GB SATA SSD; reports itself as SSDSW256GBS33QIRTH) | USB 3 | SMART data, temperature, power-on count and hours; life remaining and total written, see the note below; full read test; full write test with read-back comparison |
 
 "Checked" here means that the values the program showed were plausible and consistent with each other and with the disk's type and age. They were not compared with another diagnostic tool.
 
 The 2-Power disk is a special case. Its maker publishes no description of its SMART attributes, and the smartmontools drive database does not know the disk either. The program takes its life remaining from attribute A9, but only because that value agrees with the erase counts the disk reports in attributes A3, A4 and A6. For any disk of an unknown make where these do not agree, life remaining is not shown.
+
+Total written comes from attribute F1. That this disk counts it in gibibytes was measured: a full write test wrote the whole capacity (238.5 GiB) and the counter rose by 238. For another disk of an unknown make with the same set of attributes, total written is shown only if it does not contradict the wear the disk reports; otherwise it is left out.
 
 Reports from other hardware are very welcome, see below.
 

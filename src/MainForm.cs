@@ -661,24 +661,43 @@ namespace TotalDiskTest
             catch (InvalidOperationException) { }
         }
 
+        /// <summary>Najde disk, který se odpojil a znovu připojil, a převezme jeho novou adresu. False = připojený není.</summary>
+        static bool FindAgain(DiskInfo d)
+        {
+            bool ambiguous;
+            DiskInfo found = DiskIdentity.Find(d, out ambiguous);
+            if (found == null) return false;
+            DiskIdentity.Adopt(d, found);
+            return true;
+        }
+
         void MonitorLoop(DiskInfo d, int gen)
         {
             SmartReader reader = new SmartReader(d);
             LoadSampler load = new LoadSampler(d);
+            bool missing = false;       // disk se odpojil a zatím není znovu připojený
             try
             {
                 int i = 0;
                 while (gen == monGeneration && !closing)
                 {
-                    if (i % 5 == 0)
+                    // Dokud je disk pryč, nic se z jeho adresy nečte: jeho číslo mezitím mohl dostat jiný disk.
+                    if (missing && i % 3 == 0) missing = !FindAgain(d);
+                    bool ok = false;
+                    if (!missing)
+                    {
+                        ok = load.Sample();
+                        if (load.Lost && !DiskIdentity.StillThere(d)) missing = !FindAgain(d);
+                    }
+                    if (!missing && i % 5 == 0)
                     {
                         SmartData s = reader.Read();
                         Post(delegate { OnSmart(gen, s); });
                     }
-                    bool ok = load.Sample();
+                    bool lost = missing || load.Lost;
                     float pct = load.ActivePercent;
                     double rb = load.ReadBps, wb = load.WriteBps;
-                    Post(delegate { OnLoad(gen, ok, pct, rb, wb); });
+                    Post(delegate { OnLoad(gen, ok, lost, pct, rb, wb); });
                     i++;
                     for (int w = 0; w < 10 && gen == monGeneration && !closing; w++) Thread.Sleep(100);
                 }
@@ -722,12 +741,14 @@ namespace TotalDiskTest
             }
         }
 
-        void OnLoad(int gen, bool ok, float pct, double readBps, double writeBps)
+        void OnLoad(int gen, bool ok, bool lost, float pct, double readBps, double writeBps)
         {
             if (gen != monGeneration || current == null) return;
             if (!ok)
             {
-                if (loadHist.Count == 0) lblLoadHdr.Text = current.IsImageFile ? L.T("Vytížení disku: u souboru se neměří", "Disk load: not measured for a file") : L.T("Vytížení disku: měřím…", "Disk load: measuring…");
+                // Bez tohoto by po odpojení disku zůstal viset poslední změřený údaj.
+                if (lost && !current.IsImageFile) lblLoadHdr.Text = L.T("Vytížení disku: disk teď není připojen", "Disk load: the disk is not connected right now");
+                else if (loadHist.Count == 0) lblLoadHdr.Text = current.IsImageFile ? L.T("Vytížení disku: u souboru se neměří", "Disk load: not measured for a file") : L.T("Vytížení disku: měřím…", "Disk load: measuring…");
                 return;
             }
             loadHist.Add(pct);
@@ -972,11 +993,40 @@ namespace TotalDiskTest
             return p.Count > 0 ? string.Join(", ", p.ToArray()) : null;
         }
 
+        /// <summary>
+        /// Ověří těsně před testem, že vybraný disk je pořád tam, kde ho program naposledy viděl. Po odpojení a připojení
+        /// disku mohou Windows čísla disků přidělit jinak; bez této kontroly by pak test mohl běžet – nebo zapisovat –
+        /// na jiný disk, než jaký je v okně vybraný.
+        /// </summary>
+        bool DiskStillInPlace()
+        {
+            if (current == null) return false;
+            if (current.IsImageFile) return true;
+            for (int i = 0; i < 3; i++)
+            {
+                if (i > 0) Thread.Sleep(300);       // čtení údajů z disku se občas napoprvé nepovede
+                if (DiskIdentity.StillThere(current)) return true;
+            }
+            return false;
+        }
+
         void StartTest(TestKind first, bool thenWrite, bool automatic)
         {
             if (current == null || tester != null) return;
             bool quick = rbQuick.Checked;
             bool willWrite = first == TestKind.Write || thenWrite;
+
+            if (!DiskStillInPlace())
+            {
+                string moved = L.T("Vybraný disk už není tam, kde ho program naposledy viděl. Nejspíš se odpojil a znovu připojil a Windows mu daly jiné číslo. Test se proto nespustil.",
+                                   "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started.");
+                if (automatic) { AutomationFailed(moved); return; }
+                MessageBox.Show(this, moved + L.T("\r\n\r\nSeznam disků se teď načte znovu. Zkontrolujte, že je vybraný správný disk, a test spusťte ještě jednou.",
+                                                  "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."),
+                                App.Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                RefreshDisks();
+                return;
+            }
 
             if (!automatic && !quick && current.Usb != null && current.Usb.IsSlow)
             {
@@ -1014,6 +1064,16 @@ namespace TotalDiskTest
             t.Simulate = opt.Simulate;
             t.ThrottleMs = opt.ThrottleMs;
             if (opt.SlowMs >= 0) t.SlowMs = opt.SlowMs;
+            if (opt.SimDrop != null)
+            {
+                // Vývojová pomůcka: předstírat odpojení disku na zadaných místech (v procentech kapacity).
+                List<long> at = new List<long>();
+                foreach (double pct in opt.SimDrop) at.Add((long)(current.Size * Math.Max(0, Math.Min(99.9, pct)) / 100.0));
+                t.SimDropAt = at.ToArray();
+                t.SimDropTwice = opt.SimDropTwice;
+                t.SimDropGone = opt.SimDropGone;
+            }
+            if (opt.ReturnWait > 0) t.ReturnWaitSeconds = opt.ReturnWait;
             tester = t;
             if (kind == TestKind.Read) rbMapRead.Checked = true; else rbMapWrite.Checked = true;
             tabs.SelectedIndex = opt.Tab >= 0 ? opt.Tab : 0;
@@ -1053,6 +1113,7 @@ namespace TotalDiskTest
             }
             if (r.Verify) s.Append(L.T(" + ověření čtením", " + read-back check"));
             s.Append(L.T("   ·   chybné bloky: ", "   ·   bad blocks: ") + r.BadChunks + L.T("   ·   pomalé: ", "   ·   slow: ") + r.SlowChunks);
+            if (r.DropoutCount > 0) s.Append(L.T("   ·   odpojení disku: ", "   ·   disconnections: ") + r.DropoutCount);
             if (r.Hopeless) s.Append(L.T("   ·   ⚠ disk je zjevně poškozený, test můžete zastavit", "   ·   ⚠ the disk is clearly damaged, you can stop the test"));
             return s.ToString();
         }
@@ -1073,6 +1134,7 @@ namespace TotalDiskTest
             TestResult r = t.Result;
             int pv = (int)(r.Progress * 1000);
             progress.Value = Math.Max(0, Math.Min(1000, pv));
+            LogMessages(r);
             if (!r.Finished) SetStatus(StatusLine(r), r.Hopeless ? Theme.Bad : Theme.Text, false);
             if (r.Hopeless && !r.HopelessLogged)
             {
@@ -1133,10 +1195,27 @@ namespace TotalDiskTest
             legend.HoverText = s;
         }
 
+        /// <summary>Přepíše do protokolu, co test mezitím ohlásil (odpojení disku a jeho návrat).</summary>
+        void LogMessages(TestResult r)
+        {
+            string[] msgs = r.TakeMessages();
+            if (msgs == null) return;
+            foreach (string m in msgs) Log(m);
+        }
+
+        /// <summary>Věta do verdiktu o tom, kolikrát se disk během testu odpojil; prázdná, když se neodpojil.</summary>
+        static string DropNote(int drops)
+        {
+            if (drops <= 0) return "";
+            return L.T(" Disk se navíc během testu ", " In addition, the disk was disconnected and reconnected ") + drops +
+                   L.T("× odpojil a znovu připojil.", drops == 1 ? " time during the test." : " times during the test.");
+        }
+
         void PhaseFinished(SurfaceTester t)
         {
             TestResult r = t.Result;
             tester = null;
+            LogMessages(r);
             map.ActiveCell = -1;
             map.Invalidate();
             if (map.Result == r) UpdateSpeedChart(r);
@@ -1161,8 +1240,9 @@ namespace TotalDiskTest
             else if (r.GaveUp) head = what + L.T(" ukončen předčasně po ", " ended early at ") + doneAt + L.T(", protože disk je zjevně vadný", " because the disk is clearly faulty");
             else if (r.Aborted) head = what + L.T(" přerušen po ", " aborted at ") + doneAt;
             else head = what + L.T(" dokončen", " finished");
-            Log(head + L.T(" – chybné bloky: ", " – bad blocks: ") + r.BadChunks + L.T(", pomalé bloky: ", ", slow blocks: ") + r.SlowChunks + L.T(", průměrná rychlost ", ", average speed ") +
-                Fmt.Speed(r.AverageSpeed) + L.T(", čas ", ", time ") + Fmt.Duration(r.Elapsed));
+            Log(head + L.T(" – chybné bloky: ", " – bad blocks: ") + r.BadChunks + L.T(", pomalé bloky: ", ", slow blocks: ") + r.SlowChunks +
+                (r.DropoutCount > 0 ? L.T(", odpojení disku: ", ", disconnections: ") + r.DropoutCount + L.T(" (pozice: ", " (positions: ") + r.DropoutPlaces + ")" : "") +
+                L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.AverageSpeed) + L.T(", čas ", ", time ") + Fmt.Duration(r.Elapsed));
             if (r.Verify && r.VerifyBytes > 0)
                 Log(L.T("Ověření zpětným čtením: porovnáno ", "Read-back check: compared ") + Fmt.Bytes(r.VerifyBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
                     L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors + L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.VerifySpeed));
@@ -1185,8 +1265,12 @@ namespace TotalDiskTest
             if (ok && writePending)
             {
                 writePending = false;
-                BeginPhase(TestKind.Write);
-                return;
+                if (DiskStillInPlace())
+                {
+                    BeginPhase(TestKind.Write);
+                    return;
+                }
+                Log(L.T("Test zápisu se nespustil: disk už není tam, kde ho program naposledy viděl.", "The write test was not started: the disk is no longer where the program last saw it."));
             }
             writePending = false;
             ShowVerdict(r);
@@ -1222,10 +1306,11 @@ namespace TotalDiskTest
                 SetStatus("✖  " + last.Title + L.T(" selhal: ", " failed: ") + last.FatalError, Theme.Bad, true);
                 return;
             }
-            int bad = 0, slow = 0;
+            int bad = 0, slow = 0, drops = 0;
             bool heavy = false;     // aspoň desetina prošlých bloků je pomalá nebo chybná
-            foreach (TestResult r in runResults) { bad += r.BadChunks; slow += r.SlowChunks; if (r.HeavilyDamaged) heavy = true; }
+            foreach (TestResult r in runResults) { bad += r.BadChunks; slow += r.SlowChunks; drops += r.DropoutCount; if (r.HeavilyDamaged) heavy = true; }
             string counts = L.T("chybné bloky: ", "bad blocks: ") + bad + L.T(", pomalé: ", ", slow: ") + slow;
+            string dropNote = DropNote(drops);
             string worse = runResults.Count > 0 ? SmartChange(runResults[0].SmartBefore, last.SmartAfter) : null;
             string smartNote = worse != null ? L.T(" Během testu se navíc zhoršily údaje SMART: ", " In addition, SMART data got worse during the test: ") + worse + "." : "";
             string cause = L.T(" Disk je vadný, nebo je špatně připojený (kabel, rámeček, port).", " The disk is faulty or badly connected (cable, enclosure, port).");
@@ -1235,27 +1320,35 @@ namespace TotalDiskTest
                 string why = last.BadCells >= TestResult.GiveUpBadCells
                     ? L.T("✖  Disk má příliš mnoho nečitelných míst", "✖  The disk has too many unreadable places")
                     : L.T("✖  Disk odpovídá extrémně pomalu", "✖  The disk responds extremely slowly");
-                SetStatus(why + " (" + counts + L.T("), test proto skončil předčasně.", "), so the test ended early.") + cause + smartNote, Theme.Bad, true);
+                SetStatus(why + " (" + counts + L.T("), test proto skončil předčasně.", "), so the test ended early.") + cause + dropNote + smartNote, Theme.Bad, true);
                 return;
             }
             if (last.Aborted)
             {
                 string head = L.T("Test byl přerušen.", "The test was aborted.");
                 if (bad > 0)
-                    SetStatus("✖  " + head + L.T(" Do té doby našel chyby (", " Until then it found errors (") + counts + L.T("). Disk není spolehlivý.", "). The disk is not reliable.") + smartNote, Theme.Bad, true);
+                    SetStatus("✖  " + head + L.T(" Do té doby našel chyby (", " Until then it found errors (") + counts + L.T("). Disk není spolehlivý.", "). The disk is not reliable.") + dropNote + smartNote, Theme.Bad, true);
                 else if (heavy)
-                    SetStatus("✖  " + head + L.T(" Do té doby disk odpovídal velmi pomalu (", " Until then the disk responded very slowly (") + counts + ")." + cause + smartNote, Theme.Bad, true);
-                else if (slow > 0 || worse != null)
-                    SetStatus("⚠  " + head + "   (" + counts + ")" + smartNote, Theme.Warn, true);
+                    SetStatus("✖  " + head + L.T(" Do té doby disk odpovídal velmi pomalu (", " Until then the disk responded very slowly (") + counts + ")." + cause + dropNote + smartNote, Theme.Bad, true);
+                else if (slow > 0 || worse != null || drops > 0)
+                    SetStatus("⚠  " + head + "   (" + counts + ")" + dropNote + smartNote, Theme.Warn, true);
                 else
                     SetStatus(head + "   (" + counts + ")", Theme.Muted, true);
                 return;
             }
             string quickNote = last.Quick ? L.T(" Rychlý test prošel jen vzorky – pro jistotu spusťte i úplný test.", " The quick test only checked samples – to be sure, run the full test as well.") : "";
             if (bad > 0)
-                SetStatus(L.T("✖  Test našel chyby – ", "✖  The test found errors – ") + counts + L.T(". Disk není spolehlivý.", ". The disk is not reliable.") + smartNote, Theme.Bad, true);
+                SetStatus(L.T("✖  Test našel chyby – ", "✖  The test found errors – ") + counts + L.T(". Disk není spolehlivý.", ". The disk is not reliable.") + dropNote + smartNote, Theme.Bad, true);
             else if (slow > 0 && heavy)
-                SetStatus(L.T("✖  Bez chyb, ale disk odpovídá velmi pomalu (pomalé bloky: ", "✖  No errors, but the disk responds very slowly (slow blocks: ") + slow + ")." + cause + smartNote, Theme.Bad, true);
+                SetStatus(L.T("✖  Bez chyb, ale disk odpovídá velmi pomalu (pomalé bloky: ", "✖  No errors, but the disk responds very slowly (slow blocks: ") + slow + ")." + cause + dropNote + smartNote, Theme.Bad, true);
+            else if (drops > 0)
+                // Odpojení nejde přičíst jen disku: stejně se projeví kabel, rámeček, port i jiný disk ve stejném rámečku.
+                SetStatus(L.T("⚠  Disk se během testu ", "⚠  The disk was disconnected and reconnected ") + drops +
+                          L.T("× odpojil a znovu připojil. Všechna místa nakonec prošla bez chyby", drops == 1 ? " time during the test. Every place passed without an error in the end" : " times during the test. Every place passed without an error in the end") +
+                          (slow > 0 ? L.T(" (pomalé bloky: ", " (slow blocks: ") + slow + ")" : "") +
+                          L.T(", za bezchybný ale takový test brát nejde. Příčinou může být disk, ale i jeho připojení: kabel, rámeček, port nebo jiný disk ve stejném rámečku. Zopakujte test s jiným připojením.",
+                              ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection.") +
+                          smartNote, Theme.Warn, true);
             else if (slow > 0)
                 SetStatus(L.T("⚠  Bez chyb, ale s pomalou odezvou (pomalé bloky: ", "⚠  No errors, but slow response (slow blocks: ") + slow + L.T("). Sledujte SMART a test zopakujte.", "). Keep an eye on SMART and repeat the test.") + smartNote + quickNote, Theme.Warn, true);
             else if (worse != null)

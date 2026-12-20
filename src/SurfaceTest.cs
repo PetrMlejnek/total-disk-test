@@ -23,6 +23,15 @@ namespace TotalDiskTest
         public bool Verify;     // chyba nalezená při ověřování zapsaných dat; Code 0 = data nesouhlasí
     }
 
+    /// <summary>Jedno odpojení disku během testu (například když se USB rámeček na okamžik odmlčí).</summary>
+    internal sealed class Dropout
+    {
+        public long Offset;         // místo na disku, kde test v tu chvíli byl
+        public int Code;            // chyba, kterou odpojení ohlásily Windows
+        public bool Returned;       // disk se vrátil a test pokračoval
+        public double Seconds;      // jak dlouho byl disk pryč
+    }
+
     /// <summary>Průběh a výsledek jednoho testu povrchu. Zapisuje pracovní vlákno, čte okno programu.</summary>
     internal sealed class TestResult
     {
@@ -64,6 +73,44 @@ namespace TotalDiskTest
         public volatile bool Hopeless;         // úplný test: disk je zjevně vadný, test ale běží dál (uživatel chtěl celý povrch)
         public bool HopelessLogged;            // okno už na to upozornilo v protokolu
         public Dictionary<int, long> SmartBefore, SmartAfter;   // počitadla chyb ze SMART na začátku a na konci testu (vyplňuje okno)
+
+        // Odpojení disku během testu. Seznam plní pracovní vlákno, okno ho čte pod zámkem.
+        public readonly List<Dropout> Dropouts = new List<Dropout>();
+        public volatile int DropoutCount;
+        readonly List<string> messages = new List<string>();    // zprávy pracovního vlákna pro protokol v okně
+
+        /// <summary>Předá oknu zprávu do protokolu (okno si ji vyzvedne při nejbližším překreslení).</summary>
+        public void Say(string text)
+        {
+            lock (messages) messages.Add(text);
+        }
+
+        /// <summary>Vrátí zprávy, které okno ještě nevidělo; null, když žádné nejsou.</summary>
+        public string[] TakeMessages()
+        {
+            lock (messages)
+            {
+                if (messages.Count == 0) return null;
+                string[] all = messages.ToArray();
+                messages.Clear();
+                return all;
+            }
+        }
+
+        /// <summary>Pozice, na kterých se disk odpojil, například „452,0 GB a 455,1 GB“.</summary>
+        public string DropoutPlaces
+        {
+            get
+            {
+                List<string> p = new List<string>();
+                lock (Dropouts)
+                    foreach (Dropout d in Dropouts) p.Add(Fmt.Bytes(d.Offset));
+                if (p.Count <= 1) return p.Count == 1 ? p[0] : "";
+                string last = p[p.Count - 1];
+                p.RemoveAt(p.Count - 1);
+                return string.Join(", ", p.ToArray()) + L.T(" a ", " and ") + last;
+            }
+        }
 
         /// <summary>Rychlý test se vzdá, když je vadná aspoň polovina z nejméně tolika prošlých bloků…</summary>
         public const int GiveUpMinCells = 20;
@@ -108,7 +155,7 @@ namespace TotalDiskTest
 
         public string KindName { get { return Kind == TestKind.Read ? "čtení" : "zápisu"; } }
         public string ScopeName { get { return Quick ? L.T("Rychlý", "Quick") : L.T("Úplný", "Full"); } }
-        public bool Clean { get { return Finished && !Aborted && !GaveUp && FatalError == null && BadChunks == 0; } }
+        public bool Clean { get { return Finished && !Aborted && !GaveUp && FatalError == null && BadChunks == 0 && DropoutCount == 0; } }
 
         /// <summary>Podíl hotové části právě probíhajícího průchodu (zápis nebo čtení) 0–1, včetně přeskočených úseků.</summary>
         public double PassFraction
@@ -160,6 +207,23 @@ namespace TotalDiskTest
         public bool Simulate;        // vývojový režim: uměle vkládá chyby
         public int ThrottleMs;       // vývojový režim: zpomalení
 
+        // Odpojení disku během testu: test počká, až se disk vrátí, a pokračuje.
+        public int ReturnWaitSeconds = 60;   // jak dlouho se na návrat disku čeká
+        public int MaxDropouts = 10;         // po tolika odpojeních test skončí, další čekání už nemá smysl
+        // Vývojový režim: předstírat odpojení disku.
+        public long[] SimDropAt;             // pozice, na kterých se disk „odpojí“ při čtení nebo zápisu
+        public long[] SimDropVerifyAt;       // totéž při ověřovacím čtení zapsaných dat
+        public bool SimDropTwice;            // „odpojí“ se i při opakovaném pokusu na stejném místě
+        public bool SimDropGone;             // a už se nevrátí
+        public Action SimOnDrop;             // zavolá se ve chvíli, kdy je disk „odpojený“
+
+        DiskLock volumes;            // svazky odpojené po dobu testu zápisu
+        // Otisk jednoho už prošlého úseku. Po návratu odpojeného disku se podle něj ověří, že jde o tentýž disk.
+        long fpPos = -1;
+        int fpLen;
+        ulong fpHash;
+        const int FpHashBytes = 64 * 1024;
+
         volatile bool stop;
         volatile bool giveUp;        // rychlý test: disk je zjevně vadný, dál se netestuje
         bool Halted { get { return stop || giveUp; } }
@@ -200,7 +264,6 @@ namespace TotalDiskTest
         {
             TestResult r = Result;
             r.Started = DateTime.Now;
-            DiskLock volumes = null;
             Native.SetThreadExecutionState(Native.ES_CONTINUOUS | Native.ES_SYSTEM_REQUIRED);
             try
             {
@@ -273,7 +336,8 @@ namespace TotalDiskTest
                 double passSeconds = total.Elapsed.TotalSeconds - verifyWatch.Elapsed.TotalSeconds;
                 if (r.AverageSpeed <= 0 && r.DoneBytes > 0 && passSeconds > 0) r.AverageSpeed = r.DoneBytes / passSeconds;
 
-                if (r.Kind == TestKind.Write && r.FatalError == null)
+                // handle == null: test byl zastaven ve chvíli, kdy byl disk odpojený, a není tedy na čem uklízet
+                if (r.Kind == TestKind.Write && r.FatalError == null && handle != null)
                 {
                     if (r.Verify) FinishSsd();
                     r.Phase = L.T("dokončuji zápis…", "finishing the write…");
@@ -458,20 +522,15 @@ namespace TotalDiskTest
                 Marshal.WriteInt64(buffer, 0, pos);
             }
 
-            op.Restart();
-            long newPos;
-            int got = 0, err = 0;
-            bool ok = Native.SetFilePointerEx(handle, pos, out newPos, 0);
-            if (ok)
+            bool ok;
+            int err;
+            double sec;
+            // Při zápisu na plotnový disk obsahuje buffer nuly.
+            if (!Transfer(pos, n, r.Kind == TestKind.Write, out ok, out err, out sec))
             {
-                ok = r.Kind == TestKind.Read
-                    ? Native.ReadFile(handle, buffer, n, out got, IntPtr.Zero)
-                    : Native.WriteFile(handle, buffer, n, out got, IntPtr.Zero);   // plotnový disk: buffer obsahuje nuly
+                Mark(firstCell, lastCell, BlockState.Bad);      // tady test skončil, na mapě je to vidět
+                return false;
             }
-            if (!ok) err = Marshal.GetLastWin32Error();
-            else if (got != n) { ok = false; err = 38; }      // neúplný přenos
-            op.Stop();
-            double sec = op.Elapsed.TotalSeconds;
 
             if (Simulate)
             {
@@ -493,18 +552,22 @@ namespace TotalDiskTest
                     e.Offset = pos; e.Length = n; e.Code = err;
                     lock (r.Errors) r.Errors.Add(e);
                 }
-                if (IsFatal(err))
+                // Chyba odpojení se sem dostane jen tehdy, když se disk odpojil i při opakovaném pokusu a pak se vrátil.
+                // Úsek zůstane chybný a test jde dál.
+                bool dropped = IsDropout(err);
+                if (IsFatal(err) && !dropped)
                 {
                     r.FatalError = FatalText(err);
                     Mark(firstCell, lastCell, state);
                     return false;
                 }
                 // Skutečně vadný sektor disk zkouší číst i několik sekund. Dlouhá řada okamžitých chyb znamená, že disk přestal odpovídat.
-                if (sec < 0.05)
+                if (sec < 0.05 && !dropped)
                 {
                     if (++fastFailures >= 64)
                     {
-                        r.FatalError = L.T("Disk přestal odpovídat (dlouhá řada okamžitých chyb). Poslední chyba: ", "The disk stopped responding (a long run of instant errors). Last error: ") + Native.ErrorText(err);
+                        r.FatalError = L.T("Disk přestal odpovídat (dlouhá řada okamžitých chyb) na pozici ", "The disk stopped responding (a long run of instant errors) at position ") + Fmt.Bytes(pos) +
+                                       L.T(". Poslední chyba: ", ". Last error: ") + Native.ErrorText(err);
                         Mark(firstCell, lastCell, state);
                         return false;
                     }
@@ -514,6 +577,7 @@ namespace TotalDiskTest
             else
             {
                 fastFailures = 0;
+                if (fpPos < 0) TakeFingerprint(pos, n);
                 if (sec * 1000.0 > SlowMs) { state = BlockState.Slow; r.SlowChunks++; }
                 else state = BlockState.Ok;
                 if (r.Kind == TestKind.Write && !firstWriteDone)
@@ -570,15 +634,14 @@ namespace TotalDiskTest
 
             if (!failedWrites.Contains(pos))      // úsek, který se nepodařilo zapsat, je už započten jako chyba zápisu
             {
-                op.Restart();
-                long newPos;
-                int got = 0, err = 0;
-                bool ok = Native.SetFilePointerEx(handle, pos, out newPos, 0) &&
-                          Native.ReadFile(handle, buffer, n, out got, IntPtr.Zero);
-                if (!ok) err = Marshal.GetLastWin32Error();
-                else if (got != n) { ok = false; err = 38; }
-                op.Stop();
-                double sec = op.Elapsed.TotalSeconds;
+                bool ok;
+                int err;
+                double sec;
+                if (!Transfer(pos, n, false, out ok, out err, out sec))
+                {
+                    Mark(firstCell, lastCell, BlockState.Bad);
+                    return false;
+                }
 
                 bool same = ok;
                 if (ok)
@@ -609,11 +672,13 @@ namespace TotalDiskTest
                     Mark(firstCell, lastCell, BlockState.Bad);
                     if (!ok)
                     {
-                        if (IsFatal(err)) { r.FatalError = FatalText(err); return false; }
-                        if (sec >= 0.05) fastFailures = 0;
+                        bool dropped = IsDropout(err);      // odpojil se i při opakovaném pokusu; úsek zůstane chybný
+                        if (IsFatal(err) && !dropped) { r.FatalError = FatalText(err); return false; }
+                        if (dropped || sec >= 0.05) fastFailures = 0;
                         else if (++fastFailures >= 64)
                         {
-                            r.FatalError = L.T("Disk přestal odpovídat (dlouhá řada okamžitých chyb). Poslední chyba: ", "The disk stopped responding (a long run of instant errors). Last error: ") + Native.ErrorText(err);
+                            r.FatalError = L.T("Disk přestal odpovídat (dlouhá řada okamžitých chyb) na pozici ", "The disk stopped responding (a long run of instant errors) at position ") + Fmt.Bytes(pos) +
+                                           L.T(". Poslední chyba: ", ". Last error: ") + Native.ErrorText(err);
                             return false;
                         }
                     }
@@ -635,6 +700,257 @@ namespace TotalDiskTest
             r.Elapsed = total.Elapsed;
             if (ThrottleMs > 0) Thread.Sleep(ThrottleMs);
             return true;
+        }
+
+        // ------------------------------------------------------------------ odpojení disku během testu
+
+        /// <summary>Chyby, kterými Windows při čtení nebo zápisu hlásí, že disk zmizel.</summary>
+        static bool IsDropout(int code)
+        {
+            return code == 21 || code == 55 || code == 433 || code == 1167;
+        }
+
+        bool SimDropHere(long pos, int n)
+        {
+            long[] at = verifying ? SimDropVerifyAt : SimDropAt;
+            if (at == null) return false;
+            foreach (long p in at)
+                if (p >= pos && p < pos + n) return true;
+            return false;
+        }
+
+        /// <summary>
+        /// Provede jednu operaci čtení nebo zápisu. Když se při ní disk odpojí, počká na jeho návrat a operaci jednou
+        /// zopakuje. Úsek, na kterém se disk odpojil, tak dostane druhou šanci a nezůstane zbytečně označený jako chybný.
+        /// Vrací false, jen když test nemůže pokračovat (příčina je v FatalError, nebo test zastavil uživatel).
+        /// </summary>
+        bool Transfer(long pos, int n, bool write, out bool ok, out int err, out double sec)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                op.Restart();
+                long newPos;
+                int got = 0;
+                err = 0;
+                ok = Native.SetFilePointerEx(handle, pos, out newPos, 0);
+                if (ok)
+                    ok = write ? Native.WriteFile(handle, buffer, n, out got, IntPtr.Zero)
+                               : Native.ReadFile(handle, buffer, n, out got, IntPtr.Zero);
+                if (!ok) err = Marshal.GetLastWin32Error();
+                else if (got != n) { ok = false; err = 38; }      // neúplný přenos
+                op.Stop();
+                sec = op.Elapsed.TotalSeconds;
+                if ((attempt == 0 || SimDropTwice) && SimDropHere(pos, n)) { ok = false; err = 55; }
+
+                if (ok || !IsDropout(err))
+                {
+                    if (attempt > 0 && ok)
+                        Result.Say(L.T("Místo, na kterém se disk odpojil (", "The place where the disk was disconnected (") + Fmt.Bytes(pos) +
+                                   (write ? L.T("), se po jeho návratu podařilo zapsat.", ") was written successfully after the disk returned.")
+                                          : L.T("), se po jeho návratu podařilo přečíst.", ") was read successfully after the disk returned.")));
+                    return true;
+                }
+                if (!Reconnect(pos, err)) return false;
+                if (attempt > 0) return true;     // odpojil se i při opakování: úsek zůstane chybný a test jde dál
+            }
+        }
+
+        /// <summary>
+        /// Disk se během testu odpojil. Počká, až se vrátí, ověří, že jde o tentýž disk, a znovu ho otevře.
+        /// Vrací false, když test pokračovat nemůže: disk se nevrátil, nejde ho bezpečně poznat nebo se odpojuje
+        /// příliš často (důvod je pak v FatalError), anebo test mezitím zastavil uživatel.
+        /// </summary>
+        bool Reconnect(long pos, int err)
+        {
+            TestResult r = Result;
+            string where = Fmt.Bytes(pos) + " (" + (100.0 * pos / Math.Max(1, r.TotalBytes)).ToString("0.0") + " %)";
+            Dropout d = new Dropout();
+            d.Offset = pos;
+            d.Code = err;
+            int count;
+            lock (r.Dropouts) { r.Dropouts.Add(d); count = r.Dropouts.Count; }
+            r.DropoutCount = count;
+            Detach();
+            if (SimOnDrop != null) SimOnDrop();
+
+            string hint = L.T(" Disk je vadný, nebo je špatně připojený (kabel, rámeček, port).", " The disk is faulty or badly connected (cable, enclosure, port).");
+            if (count > MaxDropouts)
+            {
+                r.FatalError = L.T("Disk se během testu odpojil už ", "The disk was disconnected ") + count + L.T("×, naposledy na pozici ", " times during the test, most recently at position ") + where +
+                               L.T(". Test proto skončil.", ". The test therefore ended.") + hint;
+                return false;
+            }
+            r.Say(L.T("Disk se odpojil na pozici ", "The disk was disconnected at position ") + where + ": " + Native.ErrorText(err) +
+                  L.T(". Čekám na jeho návrat, nejdéle ", ". Waiting for it to return, at most ") + ReturnWaitSeconds + " s.");
+
+            string before = Disk.DevicePath;
+            string oldPhase = r.Phase;
+            Stopwatch wait = Stopwatch.StartNew();
+            try
+            {
+                while (!stop)
+                {
+                    int left = ReturnWaitSeconds - (int)wait.Elapsed.TotalSeconds;
+                    if (left <= 0)
+                    {
+                        r.FatalError = L.T("Disk se odpojil na pozici ", "The disk was disconnected at position ") + where + L.T(" a do ", " and did not return within ") + ReturnWaitSeconds +
+                                       L.T(" s se nevrátil (", " s (") + Native.ErrorText(err) + ")." + hint;
+                        return false;
+                    }
+                    r.Phase = L.T("disk se odpojil, čekám na jeho návrat (ještě ", "the disk was disconnected, waiting for it to return (") + left + L.T(" s)…", " s left)…");
+                    string fail;
+                    int res = TryReattach(out fail);
+                    if (res > 0)
+                    {
+                        d.Seconds = wait.Elapsed.TotalSeconds;
+                        d.Returned = true;
+                        string moved = !Disk.IsImageFile && Disk.DevicePath != before ? L.T(" (teď jako Disk ", " (now as Disk ") + Disk.Number + ")" : "";
+                        r.Say(L.T("Disk se po ", "The disk returned after ") + Math.Max(1, (int)Math.Round(d.Seconds)) + L.T(" s vrátil", " s") + moved + L.T("; test pokračuje.", "; the test continues."));
+                        return true;
+                    }
+                    if (res < 0)
+                    {
+                        r.FatalError = L.T("Disk se odpojil na pozici ", "The disk was disconnected at position ") + where + ". " + fail;
+                        return false;
+                    }
+                    for (int i = 0; i < 4 && !stop; i++) Thread.Sleep(250);
+                }
+                return false;       // test zastavil uživatel
+            }
+            finally { r.Phase = oldPhase; }
+        }
+
+        /// <summary>Jeden pokus najít odpojený disk a znovu ho otevřít. 1 = povedlo se, 0 = disk tu ještě není, -1 = pokračovat nejde.</summary>
+        int TryReattach(out string fail)
+        {
+            fail = null;
+            TestResult r = Result;
+            if (SimDropGone) return 0;
+            DiskInfo target = Disk;
+            if (Disk.IsImageFile)
+            {
+                if (!System.IO.File.Exists(Disk.DevicePath)) return 0;
+            }
+            else
+            {
+                // Disk se hledá podle modelu, sériového čísla a kapacity, ne podle čísla: to mu Windows mohly dát jiné.
+                bool ambiguous;
+                DiskInfo found = DiskIdentity.Find(Disk, out ambiguous);
+                if (ambiguous)
+                {
+                    fail = L.T("Teď je připojeno víc disků se stejným označením, takže nejde bezpečně poznat, který z nich je ten testovaný. Test proto nepokračuje.",
+                               "Several disks with the same identification are connected now, so the tested one cannot be told apart safely. The test therefore does not continue.");
+                    return -1;
+                }
+                if (found == null) return 0;
+                if (r.Kind == TestKind.Write && !DiskIdentity.HasSerial(Disk))
+                {
+                    fail = L.T("Disk nehlásí sériové číslo, podle kterého by ho šlo po návratu bezpečně poznat. Test zápisu proto nepokračuje.",
+                               "The disk reports no serial number by which it could be recognised safely after it returns. The write test therefore does not continue.");
+                    return -1;
+                }
+                target = found;
+            }
+
+            // Nejdřív jen pro čtení: je na disku to, co na něm bylo před odpojením?
+            const uint flags = Native.FILE_FLAG_NO_BUFFERING | Native.FILE_FLAG_SEQUENTIAL_SCAN;
+            SafeFileHandle h = Native.Open(target.DevicePath, Native.GENERIC_READ, flags);
+            if (h.IsInvalid) { h.Dispose(); return 0; }
+            int same = CheckFingerprint(h);
+            if (same <= 0)
+            {
+                h.Dispose();
+                if (same == 0) return 0;      // disk ještě neodpovídá
+                fail = L.T("Po návratu na něm program nenašel data, která tam byla před odpojením, takže si nemůže být jistý, že jde o tentýž disk. Test proto nepokračuje.",
+                           "After it returned, the program did not find the data that was on it before the disconnection, so it cannot be sure this is the same disk. The test therefore does not continue.");
+                return -1;
+            }
+
+            if (r.Kind == TestKind.Read) handle = h;
+            else
+            {
+                h.Dispose();
+                if (!Disk.IsImageFile)
+                {
+                    string err;
+                    volumes = DiskPrep.PrepareForWrite(target, out err);
+                    if (volumes == null)
+                    {
+                        fail = L.T("Po návratu se ho nepodařilo znovu připravit k zápisu: ", "After it returned, it could not be prepared for writing again: ") + err;
+                        return -1;
+                    }
+                }
+                SafeFileHandle hw = Native.Open(target.DevicePath, Native.GENERIC_READ | Native.GENERIC_WRITE, flags);
+                if (hw.IsInvalid)
+                {
+                    hw.Dispose();
+                    if (volumes != null) { volumes.Dispose(); volumes = null; }
+                    return 0;
+                }
+                handle = hw;
+            }
+            if (target != Disk) DiskIdentity.Adopt(Disk, target);
+            return 1;
+        }
+
+        /// <summary>Zapamatuje si první úsek, který prošel bez chyby, aby šlo po odpojení poznat tentýž disk.</summary>
+        void TakeFingerprint(long pos, int n)
+        {
+            fpPos = pos;
+            fpLen = n;
+            if (Result.Kind == TestKind.Read) fpHash = Hash(buffer, Math.Min(n, FpHashBytes));
+        }
+
+        /// <summary>
+        /// Porovná zapamatovaný úsek s tím, co na něm bylo před odpojením disku: u testu čtení otisk přečtených dat,
+        /// u testu zápisu přímo zapsaná data. 1 = souhlasí (nebo ještě není s čím porovnat), 0 = disk zatím nejde číst, -1 = nesouhlasí.
+        /// </summary>
+        int CheckFingerprint(SafeFileHandle h)
+        {
+            if (fpPos < 0) return 1;
+            IntPtr tmp = Native.VirtualAlloc(IntPtr.Zero, (UIntPtr)(uint)fpLen, Native.MEM_COMMIT | Native.MEM_RESERVE, Native.PAGE_READWRITE);
+            if (tmp == IntPtr.Zero) return 0;
+            try
+            {
+                long np;
+                int got;
+                if (!Native.SetFilePointerEx(h, fpPos, out np, 0) || !Native.ReadFile(h, tmp, fpLen, out got, IntPtr.Zero) || got != fpLen) return 0;
+                if (Result.Kind == TestKind.Read) return Hash(tmp, Math.Min(fpLen, FpHashBytes)) == fpHash ? 1 : -1;
+                if (pool != IntPtr.Zero)
+                {
+                    // SSD: náhodná data označená adresou úseku
+                    if (Marshal.ReadInt64(tmp, 0) != fpPos) return -1;
+                    ulong rest = (ulong)(fpLen - 8);
+                    return Native.RtlCompareMemory(IntPtr.Add(tmp, 8), IntPtr.Add(PoolSlot(fpPos), 8), (UIntPtr)rest).ToUInt64() == rest ? 1 : -1;
+                }
+                for (int i = 0; i + 8 <= fpLen; i += 8)
+                    if (Marshal.ReadInt64(tmp, i) != 0) return -1;      // plotnový disk: zapisovaly se nuly
+                return 1;
+            }
+            finally { Native.VirtualFree(tmp, UIntPtr.Zero, Native.MEM_RELEASE); }
+        }
+
+        static ulong Hash(IntPtr p, int n)
+        {
+            byte[] b = new byte[n];
+            Marshal.Copy(p, b, 0, n);
+            unchecked
+            {
+                ulong h = 14695981039346656037UL;
+                for (int i = 0; i < n; i++) { h ^= b[i]; h *= 1099511628211UL; }
+                return h;
+            }
+        }
+
+        /// <summary>Zavře popisovač disku i odpojené svazky; po odpojení disku už k ničemu nejsou.</summary>
+        void Detach()
+        {
+            if (handle != null)
+            {
+                try { handle.Dispose(); } catch (Exception) { }
+                handle = null;
+            }
+            if (volumes != null) { volumes.Dispose(); volumes = null; }
         }
 
         void Mark(int first, int last, byte state)

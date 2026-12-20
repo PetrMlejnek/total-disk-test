@@ -33,6 +33,10 @@ namespace TotalDiskTest
         public bool ExitAfterShot;    // --exit
         public bool ExitWhenDone;     // --exitdone
         public string DoneShot;       // --doneshot soubor.png: snímek a zpráva po dokončení testu
+        public double[] SimDrop;      // --simdrop 30,60: předstírat odpojení disku na těchto místech (procenta kapacity)
+        public bool SimDropTwice;     // --simdroptwice: disk se „odpojí“ i při opakovaném pokusu na stejném místě
+        public bool SimDropGone;      // --simdropgone: „odpojený“ disk se už nevrátí
+        public int ReturnWait;        // --returnwait s: jak dlouho čekat na návrat odpojeného disku (jinak 60 s)
 
         public static Options Parse(string[] a)
         {
@@ -53,6 +57,22 @@ namespace TotalDiskTest
                     case "--full": o.Full = true; break;
                     case "--exit": o.ExitAfterShot = true; break;
                     case "--exitdone": o.ExitWhenDone = true; break;
+                    case "--simdroptwice": o.SimDropTwice = true; break;
+                    case "--simdropgone": o.SimDropGone = true; break;
+                    case "--returnwait": if (int.TryParse(next, out n)) o.ReturnWait = n; i++; break;
+                    case "--simdrop":
+                        if (next != null)
+                        {
+                            List<double> at = new List<double>();
+                            foreach (string part in next.Split(','))
+                            {
+                                double pct;
+                                if (double.TryParse(part, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out pct)) at.Add(pct);
+                            }
+                            if (at.Count > 0) o.SimDrop = at.ToArray();
+                        }
+                        i++;
+                        break;
                     case "--report": o.Report = next; i++; break;
                     case "--image": o.Image = next; i++; break;
                     case "--autostart": o.AutoStart = next; i++; break;
@@ -267,6 +287,8 @@ namespace TotalDiskTest
             sb.AppendLine(Lbl("Průměrná rychlost", "Average speed") + Fmt.Speed(r.AverageSpeed));
             sb.AppendLine(Lbl("Chybné bloky", "Bad blocks") + r.BadChunks);
             sb.AppendLine(Lbl("Pomalé bloky", "Slow blocks") + r.SlowChunks);
+            if (r.DropoutCount > 0)
+                sb.AppendLine(Lbl("Odpojení disku", "Disconnections") + r.DropoutCount + L.T(" (pozice: ", " (positions: ") + r.DropoutPlaces + ")");
             if (r.Verify)
                 sb.AppendLine(Lbl("Ověření čtením", "Read-back check") + L.T("porovnáno ", "compared ") + Fmt.Bytes(r.VerifyBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
                               L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors +

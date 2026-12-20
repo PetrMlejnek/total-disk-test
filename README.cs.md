@@ -55,6 +55,17 @@ Vadnému disku může odpověď na jediný požadavek trvat mnoho sekund, takže
 
 Před každým testem a po něm si program také poznamená počitadla chyb ze SMART (přemapované, čekající a neopravitelné sektory, neopravitelné chyby, u NVMe chyby integrity dat). Pokud se některé během testu zvýšilo, výsledek to uvede.
 
+### Když se disk během testu odpojí
+
+Disk na kabelu USB, v rámečku nebo v dokovací stanici může na chvíli vypadnout a zase se vrátit: uvolněný kabel, slabé napájení, nebo potíže jiného disku ve stejném rámečku. Test v tu chvíli neskončí:
+
+- Čeká na návrat disku nejdéle 60 sekund. Na stavovém řádku je vidět odpočet a do protokolu se zapíše místo, kde disk vypadl.
+- Když se disk vrátí, program si ověří, že je to tentýž disk. Musí souhlasit model, sériové číslo, velikost a připojení a také kousek dat, který si test z disku pamatuje (data přečtená před výpadkem, nebo data, která už test zápisu zapsal). Windows mohou vrácenému disku dát jiné číslo; program ho následuje. Když si program jistý být nemůže, test skončí. Test zápisu nikdy nepokračuje na disku, který nedokáže určit, a na disku, který nehlásí sériové číslo, nepokračuje vůbec.
+- Místo, na kterém disk vypadl, se zkusí ještě jednou. Když projde, test pokračuje dál. Když disk na stejném místě vypadne znovu, místo se označí jako chybné a test jde dál.
+- Když se disk do 60 sekund nevrátí, nebo během jednoho testu vypadne víc než 10krát, test skončí a uvede, na kterém místě.
+
+Test, při kterém se disk odpojil, se nikdy nepočítá jako bezchybný, ani když nakonec všechna místa prošla. Výsledek uvádí, kolikrát disk vypadl a kde. Příčinou může být disk, ale stejně dobře jeho připojení, proto test zopakujte s jiným kabelem, rámečkem nebo portem.
+
 ### Test čtení
 
 Čte data a hlásí místa, která nejdou přečíst nebo odpovídají pomalu. Na disku nic nemění a funguje i na disku, ze kterého běží Windows.
@@ -152,10 +163,11 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Rychlý test zápisu na pevném disku | Ověřeno na skutečném disku |
 | Test zápisu s ověřením zpětným čtením (režim SSD) | Ověřeno na zkušebním souboru, včetně odhalení záměrně poškozených dat |
 | Rychlý test zápisu na skutečném SSD s ověřením zpětným čtením a příkazem TRIM | Ověřeno na skutečném SSD SATA: 31,5 GB zapsáno a porovnáno bez neshody. Disk příkaz TRIM přijal; že bloky skutečně uvolnil, se zvlášť neověřovalo. |
-| Úplný test zápisu na skutečném SSD | Zatím neověřeno |
-| Úplný test čtení přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB |
+| Úplný test zápisu na skutečném SSD | Ověřeno na skutečném SSD SATA 256 GB v rámečku USB 3: celý povrch se zapsal a porovnal za 2 h 54 min bez neshody a bez chybného bloku. 3 bloky odpověděly pomalu a výsledek to uvedl. |
+| Úplný test čtení přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB a na skutečném SSD SATA 256 GB |
 | Úplný test zápisu přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB: celý povrch se zapsal za 1 h 42 min bez chyby (režim pevného disku, tedy bez ověření zpětným čtením) |
-| Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung). U třetího (2-Power) se životnost určuje nepřímo, viz níže. Ostatní výrobci jen na vymyšlených datech |
+| Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung). U třetího (2-Power) se životnost určuje nepřímo a jednotka zapsaných dat byla změřena úplným testem zápisu, viz níže. Ostatní výrobci jen na vymyšlených datech |
+| Pokračování testu poté, co se disk odpojí a vrátí | Ověřeno jen na simulovaném odpojení: na zkušebních souborech (test čtení, test zápisu, test zápisu s ověřením zpětným čtením, disk, který se nevrátí, disk, který se vrátí s jiným obsahem) a v rychlém testu čtení dvou skutečných vnitřních disků (SSD NVMe a pevný disk SATA), kde se opětovné nalezení disku a kontrola jeho obsahu prováděly na skutečném hardwaru. Skutečné odpojení disku na USB s touto verzí zatím vidět nebylo. |
 | Odkazy na spodním řádku okna (aktualizace, web projektu, podpora autora) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
 | Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
 | Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |
@@ -173,11 +185,13 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Seagate ST8000NE001 (pevný disk 8 TB) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
 | Samsung MZ7LN128HAHQ (SSD SATA 128 GB) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; rychlý test čtení; rychlý test zápisu s ověřením zpětným čtením a příkazem TRIM |
 | Kingston SUV400S37120G (SSD SATA 120 GB, opotřebovaný) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; předčasné ukončení rychlého testu čtení |
-| 2-Power SSD2042B (SSD SATA 256 GB; hlásí se jako SSDSW256GBS33QIRTH) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu; zbývající životnost, viz poznámka níže. Zapsaná data se nezobrazují, protože není známo, v jakých jednotkách je tento disk počítá |
+| 2-Power SSD2042B (SSD SATA 256 GB; hlásí se jako SSDSW256GBS33QIRTH) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu; zbývající životnost a zapsaná data, viz poznámka níže; úplný test čtení; úplný test zápisu s ověřením zpětným čtením |
 
 „Ověřeno“ tu znamená, že hodnoty, které program ukázal, byly věrohodné a odpovídaly si navzájem i typu a stáří disku. S jiným diagnostickým nástrojem se neporovnávaly.
 
 Disk 2-Power je zvláštní případ. Výrobce k němu popis atributů SMART nezveřejňuje a nezná ho ani databáze disků nástroje smartmontools. Zbývající životnost program bere z atributu A9, ale jen proto, že tato hodnota souhlasí s počty přemazání buněk, které disk hlásí v atributech A3, A4 a A6. U disku neznámé značky, kde tyto údaje nesouhlasí, se zbývající životnost nezobrazí.
+
+Zapsaná data se berou z atributu F1. Že je tento disk počítá v gibibajtech, je změřeno: úplný test zápisu zapsal celou kapacitu (238,5 GiB) a počitadlo se zvýšilo o 238. U jiného disku neznámé značky se stejnou sadou atributů se zapsaná data zobrazí jen tehdy, když neodporují opotřebení, které disk hlásí; jinak se neuvedou.
 
 Zprávy z jiného hardwaru jsou velmi vítané, viz níže.
 

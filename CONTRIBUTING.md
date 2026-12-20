@@ -82,6 +82,10 @@ Development options:
 | `--fakeusb2` | Pretends that USB disks run at USB 2.0 speed, to see the warning |
 | `--throttle <ms>` | Slows the test down |
 | `--slowms <ms>` | Sets how long one piece may take before it counts as slow (default 500). `--slowms 0` makes every piece slow, which shows how the tests behave on a failing disk: the quick test ends early, the full test shows its advice |
+| `--simdrop <p1,p2,…>` | Pretends that the disk disconnects at the given places, in percent of its capacity (for example `--simdrop 30,60`). The "disk" returns after a second, and the test finds it again and checks its contents exactly as it would after a real disconnection. Nothing is really disconnected, so this is safe with a read test on a real disk. |
+| `--simdroptwice` | With `--simdrop`: the disk drops out again when the place is retried, so the place ends as bad |
+| `--simdropgone` | With `--simdrop`: the disk does not return, so the test ends after the wait |
+| `--returnwait <s>` | Sets how long a test waits for a disconnected disk to return (default 60) |
 | `--disk <N>` | Preselects disk N |
 | `--tab <N>` | Opens tab N (0 = surface test, 1 = SMART, 2 = log) |
 | `--autostart read\|write\|both` | Starts a test right after launch |
