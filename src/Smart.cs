@@ -389,13 +389,42 @@ namespace TotalDiskTest
                     a.Status = prefail ? Health.Bad : Health.Caution;
                     sd.Notes.Add(ShortName(a.Name) + L.T(" pod prahem výrobce", " below the manufacturer's threshold"));
                 }
-                else if (a.Count > 0 && (id == 0xC6 || id == 0xBB || id == 0xB8 || (!ssd && (id == 0x05 || id == 0xC5))))
+                else if (id == 0xBB && a.Count > 0)
                 {
-                    // Přemapované, čekající a neopravitelné sektory a hlášené neopravitelné chyby mají být nulové.
+                    // Hlášené neopravitelné chyby se hodnotí stejně jako chyby integrity dat u NVMe (viz MediaErrorsCaution):
+                    // počitadlo se nikdy nenuluje, takže ojedinělá chyba může být stará událost. Stav pak zůstává Dobrý,
+                    // údaj je ale vidět. Opakované chyby a chyby, které přibývají během sledování, znamenají Pozor.
+                    string count = L.T("Počet případů za celou dobu provozu, kdy disk ohlásil chybu čtení, kterou nedokázal opravit: ",
+                                       "Number of times in its whole life that the disk reported a read error it could not correct: ") + a.Count.ToString("N0") + ". ";
+                    if (firstReported >= 0 && a.Count > firstReported)
+                    {
+                        a.Status = Health.Caution;
+                        sd.Notes.Add(L.T("Neopravitelné chyby přibývají: ", "Uncorrectable errors are growing: ") + firstReported + " → " + a.Count);
+                        sd.Details.Add(count + L.T("Od chvíle, kdy program disk sleduje, další přibyly. To je známka poškození: zálohujte data a počítejte s výměnou disku.",
+                                                   "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."));
+                    }
+                    else if (a.Count >= MediaErrorsCaution)
+                    {
+                        a.Status = Health.Caution;
+                        sd.Notes.Add(ShortName(a.Name) + ": " + a.Count);
+                        sd.Details.Add(count + L.T("Opakované chyby jsou známkou poškození: zálohujte data a počítejte s výměnou disku.",
+                                                   "Repeated errors are a sign of damage: back up your data and plan a replacement."));
+                    }
+                    else
+                    {
+                        sd.Notes.Add(L.T("Ojedinělé neopravitelné chyby: ", "Isolated uncorrectable errors: ") + a.Count);
+                        sd.Details.Add(count + L.T("Počitadlo se nikdy nenuluje, takže může jít o starou událost. Ojedinělá chyba není důvod disk měnit; důležité je, jestli číslo roste. Mějte zálohu a spusťte úplný test čtení.",
+                                                   "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."));
+                    }
+                }
+                else if (a.Count > 0 && (id == 0xC6 || id == 0xB8 || (!ssd && (id == 0x05 || id == 0xC5))))
+                {
+                    // Přemapované, čekající a neopravitelné sektory mají být nulové.
                     // U SSD je spotřeba rezervních bloků běžná (05) a C5 u některých modelů falešně kolísá, proto se tam nehlídají.
                     a.Status = Health.Caution;
                     sd.Notes.Add(ShortName(a.Name) + ": " + a.Count);
                 }
+                if (id == 0xBB && firstReported < 0) firstReported = a.Count;
 
                 switch (id)
                 {
@@ -414,6 +443,9 @@ namespace TotalDiskTest
                         break;
                     case 0x03:
                         a.RawText = (raw & 0xFFFF).ToString();   // vyšší bajty obsahují průměry, ne aktuální hodnotu
+                        break;
+                    case 0xC0:
+                        a.RawText = low32.ToString();            // některé disky WD mají ve vyšších bajtech druhé počitadlo
                         break;
                     default:
                         a.RawText = raw.ToString();
@@ -441,6 +473,14 @@ namespace TotalDiskTest
             }
             SmartAttr hours = sd.Find(0x09);
             if (hours != null) sd.PowerOnHours = HoursFromRaw(hours.Raw, disk.Model);
+            SmartAttr flying = sd.Find(0xF0);
+            if (flying != null)
+            {
+                // Hlavy nemohou být nad plotnami déle, než disk běží. Když to tak vychází, počítá disk tento
+                // údaj v jiné jednotce než v hodinách (viděno u disku WD10SPZX) a číslo se uvede bez jednotky.
+                long limit = sd.PowerOnHours >= 0 ? sd.PowerOnHours + 24 : MaxHours;
+                if ((long)(flying.Raw & 0xFFFFFFFF) > limit) flying.RawText = flying.Raw.ToString();
+            }
             SmartAttr cycles = sd.Find(0x0C);
             if (cycles != null) sd.PowerCycles = (long)(cycles.Raw & 0xFFFFFFFF);
             if (ssd) InterpretSsd(sd);
@@ -662,6 +702,7 @@ namespace TotalDiskTest
         public const long MediaErrorsCaution = 10;
 
         long firstMediaErrors = -1;     // první hodnota počitadla, kterou tento čtenář u disku viděl
+        long firstReported = -1;        // totéž pro hlášené neopravitelné chyby (atribut BB) u disků ATA
 
         bool ReadNvme(SmartData sd)
         {

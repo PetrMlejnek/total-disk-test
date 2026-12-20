@@ -131,20 +131,22 @@ Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x,
 
 **Stav disku**
 
-- **Dobrý**: SMART nehlásí žádný problém. Na řádku pod stavem přesto může být poznámka, viz chyby integrity dat níže.
-- **Pozor**: disk ještě funguje, ale jeví známky opotřebení nebo poškození. Příklady: přemístěné nebo čekající sektory na pevném disku, neopravitelné chyby, SSD se zbývající životností 10 % nebo méně, opakované nebo přibývající chyby integrity dat u disku NVMe. Zálohujte data a počítejte s výměnou.
+- **Dobrý**: SMART nehlásí žádný problém. Na řádku pod stavem přesto může být poznámka, viz neopravitelné chyby níže.
+- **Pozor**: disk ještě funguje, ale jeví známky opotřebení nebo poškození. Příklady: přemístěné nebo čekající sektory na pevném disku, SSD se zbývající životností 10 % nebo méně, opakované nebo přibývající neopravitelné chyby. Zálohujte data a počítejte s výměnou.
 - **Špatný**: kritický atribut dosáhl meze stanovené výrobcem, SSD zbývá 5 % životnosti nebo méně, nebo disk NVMe hlásí kritické varování. Na disk se přestaňte spoléhat.
 - **Neznámý**: disk nebo jeho adaptér USB data SMART neposkytuje.
 
-**Chyby integrity dat u disků NVMe**
+**Neopravitelné chyby**
 
-Disk NVMe si počítá, kolikrát za celou dobu provozu nedokázal data přečíst správně. Počitadlo se nikdy nenuluje, takže jedna chyba může být roky stará. Norma NVMe pro něj žádnou mez neurčuje, proto má program vlastní pravidlo:
+Disk si počítá, kolikrát za celou dobu provozu nedokázal data přečíst správně. Disky SATA to číslo hlásí jako neopravitelné chyby (atribut SMART BB), disky NVMe jako chyby integrity dat. Počitadlo se nikdy nenuluje, takže jedna chyba může být roky stará. Žádná norma pro něj mez neurčuje, proto má program vlastní pravidlo:
 
-- Méně než 10 chyb: stav zůstává **Dobrý** a číslo je pod ním uvedené jako „Ojedinělé chyby integrity dat“. Vysvětlení se zobrazí po najetí myší na stav. Mějte zálohu a spusťte úplný test čtení.
+- Méně než 10 chyb: stav zůstává **Dobrý** a číslo je pod ním uvedené jako „Ojedinělé neopravitelné chyby“, u disku NVMe jako „Ojedinělé chyby integrity dat“. Vysvětlení se zobrazí po najetí myší na stav. Mějte zálohu a spusťte úplný test čtení.
 - 10 chyb a více: **Pozor**.
 - Číslo, které roste, zatímco program disk sleduje: **Pozor** bez ohledu na počet. Také test ohlásí, pokud se počitadlo během něj zvýšilo.
 
 Program si číslo mezi spuštěními nepamatuje. Jestli roste v řádu týdnů, zjistíte tak, že si teď uložíte zprávu a porovnáte ji s pozdější.
+
+Něco jiného jsou sektory, které pevný disk nedokáže přečíst právě teď: čekající a neopravitelné sektory znamenají **Pozor** už od prvního.
 
 **Co je dobré vědět**
 
@@ -188,12 +190,12 @@ Verze 1.0.0 je první vydaná verze. Co je zatím ověřeno a co ne:
 | Rychlý test zápisu na pevném disku | Ověřeno na skutečném disku |
 | Test zápisu s ověřením zpětným čtením (režim SSD) | Ověřeno na zkušebním souboru, včetně odhalení záměrně poškozených dat |
 | Rychlý test zápisu na skutečném SSD s ověřením zpětným čtením a příkazem TRIM | Ověřeno na skutečném SSD SATA: 31,5 GB zapsáno a porovnáno bez neshody. Disk příkaz TRIM přijal; že bloky skutečně uvolnil, se zvlášť neověřovalo. |
-| Úplný test zápisu na skutečném SSD | Ověřeno na skutečném SSD SATA 256 GB v rámečku USB 3: celý povrch se zapsal a porovnal za 2 h 54 min bez neshody a bez chybného bloku. 3 bloky odpověděly pomalu a výsledek to uvedl. Ten běh probíhal na stejném počítači současně s testem vadného pevného disku. Druhý úplný test zápisu téhož SSD, při kterém vadný disk nepracoval, skončil bez chybného i pomalého bloku, takže pomalé bloky nejspíš způsobil vadný disk, viz [Testujte vždy jen jeden disk](#jak-disk-zkontrolovat). |
+| Úplný test zápisu na skutečném SSD | Ověřeno na skutečném SSD SATA 256 GB v rámečku USB 3: celý povrch se zapsal a porovnal za 2 h 54 min bez neshody a bez chybného bloku. 3 bloky odpověděly pomalu a výsledek to uvedl. Ten běh probíhal na stejném počítači současně s testem vadného pevného disku. Druhý úplný test zápisu téhož SSD, při kterém vadný disk nepracoval, skončil bez chybného i pomalého bloku, takže pomalé bloky nejspíš způsobil vadný disk, viz [Testujte vždy jen jeden disk](#jak-disk-zkontrolovat). U druhého SSD (Intel 520, 60 GB), testovaného ve chvíli, kdy se na stejném počítači četl jiný disk, ohlásil úplný test zápisu jeden chybný blok. Údaje SMART disku potom žádnou chybu neukazovaly a opakování toho bloku i rychlý test prošly, chyba se tedy neopakovala. Její příčina není známa. |
 | Úplný test čtení přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB a na dvou skutečných SSD SATA (256 GB a 60 GB) |
 | Úplný test zápisu přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB: celý povrch se zapsal za 1 h 42 min bez chyby (režim pevného disku, tedy bez ověření zpětným čtením) |
 | Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung). U třetího (2-Power) se životnost určuje nepřímo a jednotka zapsaných dat byla změřena úplným testem zápisu, viz níže. U čtvrtého (Intel 520) se životnost, zapsaná data i hodiny provozu shodují s programem CrystalDiskInfo a jednotka zapsaných dat byla změřena při testu zápisu, viz níže. Ostatní výrobci jen na vymyšlených datech |
 | Pokračování testu poté, co se disk odpojí a vrátí | Ověřeno jen na simulovaném odpojení: na zkušebních souborech (test čtení, test zápisu, test zápisu s ověřením zpětným čtením, disk, který se nevrátí, disk, který se vrátí s jiným obsahem) a v rychlém testu čtení dvou skutečných vnitřních disků (SSD NVMe a pevný disk SATA), kde se opětovné nalezení disku a kontrola jeho obsahu prováděly na skutečném hardwaru. Skutečné odpojení disku na USB s touto verzí zatím vidět nebylo. |
-| Opakování pomalých a chybných bloků | Ověřeno na zkušebních souborech se simulovanými pomalými a chybnými místy: test čtení, test zápisu, test zápisu s ověřením čtením, opakování zastavené v půlce, odpojení disku během opakování, opakování opakování. Na skutečném disku vyzkoušeno jednou: úplný test čtení skutečného SSD SATA (Intel 520) ohlásil 17 pomalých bloků a opakování přečetlo každý z nich třikrát bez zpoždění. Opakování po testu zápisu a opakování chybného bloku na skutečném disku zatím vyzkoušeno není. |
+| Opakování pomalých a chybných bloků | Ověřeno na zkušebních souborech se simulovanými pomalými a chybnými místy: test čtení, test zápisu, test zápisu s ověřením čtením, opakování zastavené v půlce, odpojení disku během opakování, opakování opakování. Na skutečném disku vyzkoušeno jednou: úplný test čtení skutečného SSD SATA (Intel 520) ohlásil 17 pomalých bloků a opakování přečetlo každý z nich třikrát bez zpoždění. Když úplný test zápisu téhož disku ohlásil jeden chybný blok, prošlo i opakování toho bloku. Opakování, při kterém blok selže znovu, na skutečném disku zatím vidět nebylo. |
 | Odkazy na spodním řádku okna (aktualizace, web projektu, podpora autora) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
 | Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
 | Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |
@@ -212,15 +214,16 @@ Verze 1.0.0 je první vydaná verze. Co je zatím ověřeno a co ne:
 | Samsung MZ7LN128HAHQ (SSD SATA 128 GB) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; rychlý test čtení; rychlý test zápisu s ověřením zpětným čtením a příkazem TRIM |
 | Kingston SUV400S37120G (SSD SATA 120 GB, opotřebovaný) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; předčasné ukončení rychlého testu čtení |
 | 2-Power SSD2042B (SSD SATA 256 GB; hlásí se jako SSDSW256GBS33QIRTH) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu; zbývající životnost a zapsaná data, viz poznámka níže; úplný test čtení; úplný test zápisu s ověřením zpětným čtením |
-| Intel SSDSC2CW060A3 (SSD SATA 60 GB, řada 520) | USB 3 | Údaje SMART, počet zapnutí a hodiny provozu, zbývající životnost a zapsaná data, vše porovnáno s programem CrystalDiskInfo, viz poznámka níže; úplný test čtení; opakování pomalých bloků |
+| Intel SSDSC2CW060A3 (SSD SATA 60 GB, řada 520) | USB 3 | Údaje SMART, počet zapnutí a hodiny provozu, zbývající životnost a zapsaná data, vše porovnáno s programem CrystalDiskInfo, viz poznámka níže; úplný test čtení; úplný test zápisu s ověřením zpětným čtením; opakování pomalých bloků a jednoho chybného bloku |
+| Western Digital WD10SPZX (pevný disk 1 TB, 5400 ot./min) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu, porovnáno s programem CrystalDiskInfo; stav Dobrý s poznámkou o jedné ojedinělé neopravitelné chybě |
 
-„Ověřeno“ tu znamená, že hodnoty, které program ukázal, byly věrohodné a odpovídaly si navzájem i typu a stáří disku. S jiným diagnostickým nástrojem se až na jednu výjimku, disk Intel 520 popsaný níže, neporovnávaly.
+„Ověřeno“ tu znamená, že hodnoty, které program ukázal, byly věrohodné a odpovídaly si navzájem i typu a stáří disku. S jiným diagnostickým nástrojem se neporovnávaly až na dvě výjimky: disk Intel 520 popsaný níže a disk WD10SPZX, oba porovnané s programem CrystalDiskInfo.
 
 Disk 2-Power je zvláštní případ. Výrobce k němu popis atributů SMART nezveřejňuje a nezná ho ani databáze disků nástroje smartmontools. Zbývající životnost program bere z atributu A9, ale jen proto, že tato hodnota souhlasí s počty přemazání buněk, které disk hlásí v atributech A3, A4 a A6. U disku neznámé značky, kde tyto údaje nesouhlasí, se zbývající životnost nezobrazí.
 
 Zapsaná data se berou z atributu F1. Že je tento disk počítá v gibibajtech, je změřeno: úplný test zápisu zapsal celou kapacitu (238,5 GiB) a počitadlo se zvýšilo o 238. U jiného disku neznámé značky se stejnou sadou atributů se zapsaná data zobrazí jen tehdy, když neodporují opotřebení, které disk hlásí; jinak se neuvedou.
 
-Zvláštní případ je i disk Intel 520, jediný, jehož hodnoty se porovnávaly s programem CrystalDiskInfo. Jeho řadič (SandForce) hlásí pod atributem BB, který se jmenuje Neopravitelné chyby, četnost chyb čtení. Velké číslo v tomto atributu není počet chyb, ale počet sektorů přečtených od zapnutí disku: po úplném testu čtení bylo těsně nad počtem sektorů, které disk má, a při samotném zápisu se neměnilo. Verze 1.0.0 ho považovala za chyby a u zdravého disku ukázala stav Pozor. Od verze 1.0.1 program bere počet chyb z horní části údaje, kam ho klade popis atributů řadičů SandForce. Ta byla zatím vidět jen nulová, takže to, co program ukáže při skutečných chybách na takovém disku, ověřeno není. Disk také ke svým hodinám provozu přičítá 894 803. Program je odečítá a výsledek se shoduje s programem CrystalDiskInfo, stejně jako zbývající životnost a zapsaná data. Že disk počítá zapsaná data v jednotkách po 32 MiB, je změřeno: zatímco test zápisu zapsal 17,6 GB, počitadlo se zvýšilo o 525 jednotek, což je 17,6 GB.
+Zvláštní případ je i disk Intel 520. Jeho řadič (SandForce) hlásí pod atributem BB, který se jmenuje Neopravitelné chyby, četnost chyb čtení. Velké číslo v tomto atributu není počet chyb, ale počet sektorů přečtených od zapnutí disku: po úplném testu čtení bylo těsně nad počtem sektorů, které disk má, a při samotném zápisu se neměnilo. Verze 1.0.0 ho považovala za chyby a u zdravého disku ukázala stav Pozor. Od verze 1.0.1 program bere počet chyb z horní části údaje, kam ho klade popis atributů řadičů SandForce. Ta byla zatím vidět jen nulová, takže to, co program ukáže při skutečných chybách na takovém disku, ověřeno není. Disk také ke svým hodinám provozu přičítá 894 803. Program je odečítá a výsledek se shoduje s programem CrystalDiskInfo, stejně jako zbývající životnost a zapsaná data. Že disk počítá zapsaná data v jednotkách po 32 MiB, je změřeno: zatímco test zápisu zapsal 17,6 GB, počitadlo se zvýšilo o 525 jednotek, což je 17,6 GB.
 
 Zprávy z jiného hardwaru jsou velmi vítané, viz níže.
 
