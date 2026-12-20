@@ -133,17 +133,35 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 
 | Oblast | Stav |
 |---|---|
-| SMART, teplota a vytížení u SSD NVMe a u pevného disku SATA i SSD SATA připojených přes USB 3 | Ověřeno na skutečných discích |
+| SMART, teplota a vytížení u pevných disků a SSD připojených přes SATA, NVMe a USB 3 | Ověřeno na skutečných discích uvedených níže |
 | Rychlý test čtení na SSD NVMe a na pevném disku | Ověřeno na skutečných discích |
 | Předčasné ukončení rychlého testu čtení na vadném disku | Ověřeno na skutečném opotřebovaném SSD SATA: test skončil sám asi po minutě, jinak by běžel hodiny |
 | Předčasné ukončení rychlého testu zápisu, upozornění během úplného testu, hlášení počitadel SMART, která se během testu zvýšila | Ověřeno na zkušebním souboru a na vymyšlených datech, ne na skutečném vadném disku |
 | Rychlý test zápisu na pevném disku | Ověřeno na skutečném disku |
 | Test zápisu s ověřením zpětným čtením (režim SSD) | Ověřeno na zkušebním souboru, včetně odhalení záměrně poškozených dat |
-| Test zápisu na skutečném SSD včetně příkazu TRIM | Zatím neověřeno |
-| Úplné testy přes celý skutečný disk | Zatím neověřeno |
+| Rychlý test zápisu na skutečném SSD s ověřením zpětným čtením a příkazem TRIM | Ověřeno na skutečném SSD SATA: 31,5 GB zapsáno a porovnáno bez neshody. Disk příkaz TRIM přijal; že bloky skutečně uvolnil, se zvlášť neověřovalo. |
+| Úplný test zápisu na skutečném SSD | Zatím neověřeno |
+| Úplný test čtení přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB |
+| Úplný test zápisu přes celý skutečný disk | Zatím neověřeno |
 | Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung); ostatní výrobci jen na vymyšlených datech |
 | Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
 | Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |
+
+### Disky, na kterých byl program vyzkoušen
+
+| Disk | Připojení | Co se ověřilo |
+|---|---|---|
+| Toshiba HDWD130 (pevný disk 3 TB) | SATA | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
+| Seagate ST6000DM003 (pevný disk 6 TB) | SATA | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
+| Seagate ST3000DM001 (pevný disk 3 TB) | SATA | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
+| Samsung SSD 990 PRO 4TB | NVMe | Údaje SMART, teplota, zbývající životnost a zapsaná data |
+| Samsung SSD 970 EVO 500GB | NVMe | Údaje SMART, teplota, zbývající životnost a zapsaná data |
+| Seagate ST3160212AS (pevný disk 160 GB) | USB 3 | Údaje SMART; rychlý test čtení a rychlý test zápisu; úplný test čtení |
+| Seagate ST8000NE001 (pevný disk 8 TB) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
+| Samsung MZ7LN128HAHQ (SSD SATA 128 GB) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; rychlý test čtení; rychlý test zápisu s ověřením zpětným čtením a příkazem TRIM |
+| Kingston SUV400S37120G (SSD SATA 120 GB, opotřebovaný) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; předčasné ukončení rychlého testu čtení |
+
+„Ověřeno“ tu znamená, že hodnoty, které program ukázal, byly věrohodné a odpovídaly si navzájem i typu a stáří disku. S jiným diagnostickým nástrojem se neporovnávaly.
 
 Zprávy z jiného hardwaru jsou velmi vítané, viz níže.
 

@@ -131,17 +131,35 @@ This is an early version. What has been checked so far, and what has not:
 
 | Area | Status |
 |---|---|
-| SMART, temperature, load on NVMe SSDs, and on a SATA hard disk and a SATA SSD connected over USB 3 | Checked on real disks |
+| SMART, temperature and load on hard disks and SSDs connected by SATA, NVMe and USB 3 | Checked on the real disks listed below |
 | Quick read test on an NVMe SSD and on a hard disk | Checked on real disks |
 | Early end of the quick read test on a failing disk | Checked on a real worn-out SATA SSD: the test ended by itself after about a minute, where it would otherwise have run for hours |
 | Early end of the quick write test, the advice shown during a full test, the report of SMART counters that rose during a test | Checked on a test image file and against made-up data, not on a real failing disk |
 | Quick write test on a hard disk | Checked on a real disk |
 | Write test with read-back comparison (SSD mode) | Checked on a test image file, including detection of deliberately corrupted data |
-| Write test on a real SSD, including TRIM | Not checked yet |
-| Full tests over a whole real disk | Not checked yet |
+| Quick write test on a real SSD, with read-back comparison and TRIM | Checked on a real SATA SSD: 31.5 GB written and compared without a mismatch. The disk accepted the TRIM command; that it really released the blocks was not checked separately. |
+| Full write test on a real SSD | Not checked yet |
+| Full read test over a whole real disk | Checked on a real 160 GB hard disk |
+| Full write test over a whole real disk | Not checked yet |
 | SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks); other manufacturers only against made-up data |
 | USB 2.0 warning on a real slow port | Not checked yet, only simulated |
 | Windows 10, display scaling other than 100 % | Not checked yet |
+
+### Disks it has been tried on
+
+| Disk | Connection | What was checked |
+|---|---|---|
+| Toshiba HDWD130 (3 TB hard disk) | SATA | SMART data, temperature, power-on count and hours |
+| Seagate ST6000DM003 (6 TB hard disk) | SATA | SMART data, temperature, power-on count and hours |
+| Seagate ST3000DM001 (3 TB hard disk) | SATA | SMART data, temperature, power-on count and hours |
+| Samsung SSD 990 PRO 4TB | NVMe | SMART data, temperature, life remaining and total written |
+| Samsung SSD 970 EVO 500GB | NVMe | SMART data, temperature, life remaining and total written |
+| Seagate ST3160212AS (160 GB hard disk) | USB 3 | SMART data; quick read and quick write tests; full read test |
+| Seagate ST8000NE001 (8 TB hard disk) | USB 3 | SMART data, temperature, power-on count and hours |
+| Samsung MZ7LN128HAHQ (128 GB SATA SSD) | USB 3 | SMART data, life remaining and total written; quick read test; quick write test with read-back comparison and TRIM |
+| Kingston SUV400S37120G (120 GB SATA SSD, worn out) | USB 3 | SMART data, life remaining and total written; early end of the quick read test |
+
+"Checked" here means that the values the program showed were plausible and consistent with each other and with the disk's type and age. They were not compared with another diagnostic tool.
 
 Reports from other hardware are very welcome, see below.
 
