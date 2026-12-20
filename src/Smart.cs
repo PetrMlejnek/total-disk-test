@@ -32,6 +32,7 @@ namespace TotalDiskTest
         public long MediaErrors = -1;         // NVMe: chyby integrity dat, -1 = neznámé
         public Health Health = Health.Unknown;
         public List<string> Notes = new List<string>();
+        public List<string> Details = new List<string>();   // delší vysvětlení k poznámkám (bublina u dlaždice, zpráva)
 
         public bool HasTemperature { get { return Temperature != int.MinValue; } }
 
@@ -534,7 +535,7 @@ namespace TotalDiskTest
 
         /// <summary>
         /// Jednotka atributu F1 u disků Samsung. Běžné modely počítají zapsané sektory (512 B), některé disky
-        /// pro výrobce počítačů (například PM871b) gibibajty. Malé číslo proto může znamenat obojí a rozhodne
+        /// pro výrobce počítačů (například MZ7LN128HAHQ) gibibajty. Malé číslo proto může znamenat obojí a rozhodne
         /// opotřebení: jakmile byly buňky aspoň jednou přemazány, zapsalo se nejméně tolik dat, kolik má disk
         /// kapacity, což malému počtu sektorů (do 1 GB) odporuje. Bez takového vodítka se údaj raději neuvede.
         /// Vrací 0, když se jednotka nedá určit.
@@ -556,12 +557,36 @@ namespace TotalDiskTest
 
         // ---------- NVMe ----------
 
+        /// <summary>
+        /// Od kolika chyb integrity dat je stav disku NVMe „Pozor“. Norma NVMe žádnou mez neurčuje, je to
+        /// pravidlo tohoto programu: několik ojedinělých chyb za celou dobu života disku (počitadlo se nikdy
+        /// nenuluje) není důvod k poplachu, opakované ano. Bez ohledu na počet je „Pozor“ i tehdy, když
+        /// chyby přibývají během sledování.
+        /// </summary>
+        public const long MediaErrorsCaution = 10;
+
+        long firstMediaErrors = -1;     // první hodnota počitadla, kterou tento čtenář u disku viděl
+
         bool ReadNvme(SmartData sd)
         {
             byte[] log = NvmeLog(0);
             if (log == null) log = NvmeLog(Native.GENERIC_READ | Native.GENERIC_WRITE);
             if (log == null) return false;
+            ParseNvme(sd, log);
+            return true;
+        }
 
+        /// <summary>Vyhodnotí stránku SMART disku NVMe bez přístupu k disku (pro zkoušky vyhodnocení).</summary>
+        public SmartData ParseNvmeForTest(byte[] log)
+        {
+            SmartData sd = new SmartData();
+            ParseNvme(sd, log);
+            sd.Source = L.T("zkušební data", "test data");
+            return sd;
+        }
+
+        void ParseNvme(SmartData sd, byte[] log)
+        {
             int crit = log[0];
             int kelvin = log[1] | (log[2] << 8);
             int spare = log[3], spareThr = log[4], used = log[5];
@@ -617,8 +642,34 @@ namespace TotalDiskTest
             Add(sd, "Počet zapnutí (Power Cycles)", cycles.ToString("N0"), Health.Good);
             Add(sd, "Hodiny provozu (Power On Hours)", hours.ToString("N0") + " h", Health.Good);
             Add(sd, "Nekorektní vypnutí (Unsafe Shutdowns)", unsafeShutdowns.ToString("N0"), Health.Good);
-            Health mediaStatus = mediaErrors > 0 ? Health.Caution : Health.Good;
-            if (mediaStatus == Health.Caution) sd.Notes.Add(L.T("Chyby integrity dat: ", "Data integrity errors: ") + mediaErrors);
+            Health mediaStatus = Health.Good;
+            if (sd.MediaErrors > 0)
+            {
+                string count = L.T("Počet případů za celou dobu provozu, kdy disk nedokázal data přečíst správně: ",
+                                   "Number of times in its whole life that the disk could not read data back correctly: ") + sd.MediaErrors.ToString("N0") + ". ";
+                if (firstMediaErrors >= 0 && sd.MediaErrors > firstMediaErrors)
+                {
+                    mediaStatus = Health.Caution;
+                    sd.Notes.Add(L.T("Chyby integrity dat přibývají: ", "Data integrity errors are growing: ") + firstMediaErrors + " → " + sd.MediaErrors);
+                    sd.Details.Add(count + L.T("Od chvíle, kdy program disk sleduje, další přibyly. To je známka poškození: zálohujte data a počítejte s výměnou disku.",
+                                               "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."));
+                }
+                else if (sd.MediaErrors >= MediaErrorsCaution)
+                {
+                    mediaStatus = Health.Caution;
+                    sd.Notes.Add(L.T("Chyby integrity dat: ", "Data integrity errors: ") + sd.MediaErrors);
+                    sd.Details.Add(count + L.T("Opakované chyby jsou známkou poškození: zálohujte data a počítejte s výměnou disku.",
+                                               "Repeated errors are a sign of damage: back up your data and plan a replacement."));
+                }
+                else
+                {
+                    // Stav zůstává Dobrý, ale údaj se nesmí ztratit: je vidět na dlaždici i ve zprávě.
+                    sd.Notes.Add(L.T("Ojedinělé chyby integrity dat: ", "Isolated data integrity errors: ") + sd.MediaErrors);
+                    sd.Details.Add(count + L.T("Počitadlo se nikdy nenuluje, takže může jít o starou událost. Ojedinělá chyba není důvod disk měnit; důležité je, jestli číslo roste. Mějte zálohu a spusťte úplný test čtení.",
+                                               "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."));
+                }
+            }
+            if (firstMediaErrors < 0) firstMediaErrors = sd.MediaErrors;
             Add(sd, "Chyby integrity dat (Media and Data Integrity Errors)", mediaErrors.ToString("N0"), mediaStatus);
             Add(sd, "Záznamy v protokolu chyb (Error Log Entries)", errorEntries.ToString("N0"), Health.Good);
 
@@ -627,7 +678,6 @@ namespace TotalDiskTest
             sd.Health = Health.Good;
             foreach (SmartAttr a in sd.Attrs)
                 if (a.Status > sd.Health) sd.Health = a.Status;
-            return true;
         }
 
         static void Add(SmartData sd, string name, string value, Health status)

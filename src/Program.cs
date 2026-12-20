@@ -149,13 +149,14 @@ namespace TotalDiskTest
         }
 
         static string NotAvailable { get { return L.T("není k dispozici", "not available"); } }
-        static string NotReported { get { return L.T("disk údaj neposkytuje", "not reported by the disk"); } }
+        // Disk údaj hlásit může, jen způsobem, který program u této značky nezná – proto se netvrdí, že ho nehlásí.
+        static string NotReported { get { return L.T("program ho u tohoto disku neumí určit", "the program cannot tell for this disk model"); } }
         static string YesNo(bool b) { return b ? L.T("ano", "yes") : L.T("ne", "no"); }
 
         public static string BuildAll(bool admin)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine(App.Name + L.T(" – přehled všech disků", " – overview of all disks"));
+            sb.AppendLine(App.NameVersion + L.T(" – přehled všech disků", " – overview of all disks"));
             sb.AppendLine(L.T("Vytvořeno: ", "Created: ") + DateTime.Now.ToString(L.DateTimeFormat));
             sb.AppendLine(L.T("Oprávnění správce: ", "Administrator rights: ") + YesNo(admin));
             sb.AppendLine();
@@ -180,7 +181,7 @@ namespace TotalDiskTest
         public static string BuildOne(DiskInfo d, SmartData s, TestResult read, TestResult write, string log)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine(App.Name + L.T(" – zpráva", " – report"));
+            sb.AppendLine(App.NameVersion + L.T(" – zpráva", " – report"));
             sb.AppendLine(L.T("Vytvořeno: ", "Created: ") + DateTime.Now.ToString(L.DateTimeFormat));
             sb.AppendLine();
             AppendDisk(sb, d, s);
@@ -215,14 +216,18 @@ namespace TotalDiskTest
             }
             if (s == null) return;
             sb.AppendLine(Lbl("Stav (SMART)", "Status (SMART)") + SmartData.HealthText(s.Health) + (s.Notes.Count > 0 ? " – " + string.Join("; ", s.Notes.ToArray()) : ""));
+            foreach (string detail in s.Details)
+                foreach (string line in Fmt.Wrap(detail, 90).Split('\n'))
+                    sb.AppendLine(new string(' ', 22) + line.TrimEnd('\r'));
             sb.AppendLine(Lbl("Zdroj SMART", "SMART source") + (s.Available ? s.Source : L.T("nedostupné – ", "unavailable – ") + s.Error));
             sb.AppendLine(Lbl("Teplota", "Temperature") + (s.HasTemperature ? s.Temperature + " °C" : NotAvailable));
             sb.AppendLine(Lbl("Počet zapnutí", "Power-on count") + (s.PowerCycles >= 0 ? s.PowerCycles.ToString("N0") : NotAvailable));
             sb.AppendLine(Lbl("Hodiny provozu", "Power-on hours") + (s.PowerOnHours >= 0 ? s.PowerOnHours.ToString("N0") + " h" : NotAvailable));
             if (d.IsSsd)
             {
-                sb.AppendLine(Lbl("Zbývá životnosti", "Life remaining") + (s.LifePercent >= 0 ? s.LifePercent + " %  (" + s.LifeSource + ")" : NotReported));
-                sb.AppendLine(Lbl("Zapsáno celkem", "Total written") + (s.BytesWritten >= 0 ? Fmt.Bytes(s.BytesWritten) : NotReported));
+                string unknown = s.Available ? NotReported : NotAvailable;     // bez dat SMART není co vyhodnocovat
+                sb.AppendLine(Lbl("Zbývá životnosti", "Life remaining") + (s.LifePercent >= 0 ? s.LifePercent + " %  (" + s.LifeSource + ")" : unknown));
+                sb.AppendLine(Lbl("Zapsáno celkem", "Total written") + (s.BytesWritten >= 0 ? Fmt.Bytes(s.BytesWritten) : unknown));
                 if (d.TrimSupported.HasValue) sb.AppendLine(Lbl("TRIM", "TRIM") + YesNo(d.TrimSupported.Value));
             }
             if (!s.Available) return;

@@ -160,6 +160,22 @@ namespace TotalDiskTest
             int h = (int)t.TotalHours;
             return h + ":" + t.Minutes.ToString("00") + ":" + t.Seconds.ToString("00");
         }
+
+        /// <summary>Zalomí delší text po slovech na řádky nejvýše dané délky (bubliny a zprávy se samy nezalamují).</summary>
+        public static string Wrap(string text, int width)
+        {
+            System.Text.StringBuilder sb = new System.Text.StringBuilder();
+            int col = 0;
+            foreach (string word in text.Split(' '))
+            {
+                if (word.Length == 0) continue;
+                if (col > 0 && col + 1 + word.Length > width) { sb.Append("\r\n"); col = 0; }
+                if (col > 0) { sb.Append(' '); col++; }
+                sb.Append(word);
+                col += word.Length;
+            }
+            return sb.ToString();
+        }
     }
 
     /// <summary>Barvy rozhraní.</summary>

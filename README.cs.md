@@ -78,6 +78,8 @@ Pojistky:
 2. Spusťte ho. Windows se zeptají na oprávnění správce, která program potřebuje ke čtení dat SMART a k přímému přístupu na disk. Když je odmítnete, program se spustí, ale nemůže pouštět testy povrchu a u většiny disků ani číst data SMART.
 3. Nahoře vyberte disk.
 
+Na spodním řádku okna je vidět verze programu a autor. Odkaz **Aktualizace ke stažení** tam otevře v prohlížeči stránku Releases. Aktualizaci provedete tak, že stáhnete novější `TotalDiskTest.exe` a starý soubor jím nahradíte; nastavení jazyka zůstane. Program sám se k internetu nikdy nepřipojuje. Verze je také uvedena na začátku každé uložené zprávy.
+
 Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x, který je součástí Windows, takže se nic neinstaluje.
 
 ## Jak disk zkontrolovat
@@ -93,10 +95,20 @@ Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x,
 
 **Stav disku**
 
-- **Dobrý**: SMART nehlásí žádný problém.
-- **Pozor**: disk ještě funguje, ale jeví známky opotřebení nebo poškození. Příklady: přemístěné nebo čekající sektory na pevném disku, neopravitelné chyby, SSD se zbývající životností 10 % nebo méně, chyby média u disku NVMe. Zálohujte data a počítejte s výměnou.
+- **Dobrý**: SMART nehlásí žádný problém. Na řádku pod stavem přesto může být poznámka, viz chyby integrity dat níže.
+- **Pozor**: disk ještě funguje, ale jeví známky opotřebení nebo poškození. Příklady: přemístěné nebo čekající sektory na pevném disku, neopravitelné chyby, SSD se zbývající životností 10 % nebo méně, opakované nebo přibývající chyby integrity dat u disku NVMe. Zálohujte data a počítejte s výměnou.
 - **Špatný**: kritický atribut dosáhl meze stanovené výrobcem, SSD zbývá 5 % životnosti nebo méně, nebo disk NVMe hlásí kritické varování. Na disk se přestaňte spoléhat.
 - **Neznámý**: disk nebo jeho adaptér USB data SMART neposkytuje.
+
+**Chyby integrity dat u disků NVMe**
+
+Disk NVMe si počítá, kolikrát za celou dobu provozu nedokázal data přečíst správně. Počitadlo se nikdy nenuluje, takže jedna chyba může být roky stará. Norma NVMe pro něj žádnou mez neurčuje, proto má program vlastní pravidlo:
+
+- Méně než 10 chyb: stav zůstává **Dobrý** a číslo je pod ním uvedené jako „Ojedinělé chyby integrity dat“. Vysvětlení se zobrazí po najetí myší na stav. Mějte zálohu a spusťte úplný test čtení.
+- 10 chyb a více: **Pozor**.
+- Číslo, které roste, zatímco program disk sleduje: **Pozor** bez ohledu na počet. Také test ohlásí, pokud se počitadlo během něj zvýšilo.
+
+Program si číslo mezi spuštěními nepamatuje. Jestli roste v řádu týdnů, zjistíte tak, že si teď uložíte zprávu a porovnáte ji s pozdější.
 
 **Co je dobré vědět**
 
@@ -160,6 +172,7 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Seagate ST8000NE001 (pevný disk 8 TB) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
 | Samsung MZ7LN128HAHQ (SSD SATA 128 GB) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; rychlý test čtení; rychlý test zápisu s ověřením zpětným čtením a příkazem TRIM |
 | Kingston SUV400S37120G (SSD SATA 120 GB, opotřebovaný) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; předčasné ukončení rychlého testu čtení |
+| SSDSW256GBS33QIRTH (SSD SATA 256 GB, výrobce neurčen) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu. Zbývající životnost a zapsaná data se nezobrazují, protože program neví, jak je tato značka hlásí |
 
 „Ověřeno“ tu znamená, že hodnoty, které program ukázal, byly věrohodné a odpovídaly si navzájem i typu a stáří disku. S jiným diagnostickým nástrojem se neporovnávaly.
 

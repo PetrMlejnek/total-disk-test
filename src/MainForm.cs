@@ -56,7 +56,7 @@ namespace TotalDiskTest
         SurfaceTester tester;
         TestResult readResult, writeResult;
         readonly List<TestResult> runResults = new List<TestResult>();
-        readonly ToolTip tip = new ToolTip();
+        readonly ToolTip tip = NewTip();
         string healthHint = "";
         bool writePending, runQuick;
         int tick;
@@ -162,8 +162,8 @@ namespace TotalDiskTest
 
         void BuildUi()
         {
-            TableLayoutPanel root = NewTable(1, 6);
-            root.Padding = new Padding(S(10), S(8), S(10), S(8));
+            TableLayoutPanel root = NewTable(1, 7);
+            root.Padding = new Padding(S(10), S(8), S(10), S(4));
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(34)));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -171,6 +171,7 @@ namespace TotalDiskTest
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(96)));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(150)));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(26)));
             Controls.Add(root);
 
             // --- výběr disku
@@ -289,6 +290,66 @@ namespace TotalDiskTest
             txtLog.BorderStyle = BorderStyle.None;
             txtLog.Font = new Font("Consolas", 9f);
             tpLog.Controls.Add(txtLog);
+
+            // --- patička: verze, autor a odkazy na stránku projektu
+            TableLayoutPanel foot = NewTable(2, 1);
+            foot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            foot.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            foot.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            foot.Margin = new Padding(0, S(4), 0, 0);
+            Label about = NewLabel(App.NameVersion + "   ·   © " + App.Year + " " + App.Author + "   ·   " +
+                                   L.T("svobodný software (licence MIT), bez záruky", "free software (MIT license), no warranty"));
+            about.ForeColor = Theme.Muted;
+            FlowLayoutPanel links = new FlowLayoutPanel();
+            links.AutoSize = true;
+            links.WrapContents = false;
+            links.Margin = Padding.Empty;
+            links.Anchor = AnchorStyles.Right;
+            links.Controls.Add(NewLink(L.T("Aktualizace ke stažení", "Download updates"), App.Releases));
+            links.Controls.Add(NewLink(L.T("Web projektu (GitHub)", "Project page (GitHub)"), App.Website));
+            foot.Controls.Add(about, 0, 0);
+            foot.Controls.Add(links, 1, 0);
+            root.Controls.Add(foot, 0, 6);
+        }
+
+        LinkLabel NewLink(string text, string url)
+        {
+            LinkLabel l = new LinkLabel();
+            l.Text = text;
+            l.AutoSize = true;
+            l.Anchor = AnchorStyles.Left;
+            l.Margin = new Padding(S(16), 0, 0, 0);
+            l.LinkColor = Theme.Accent;
+            l.ActiveLinkColor = Theme.Accent;
+            l.LinkBehavior = LinkBehavior.HoverUnderline;
+            l.LinkClicked += delegate { OpenUrl(url); };
+            tip.SetToolTip(l, url);
+            return l;
+        }
+
+        /// <summary>
+        /// Otevře adresu ve výchozím prohlížeči. Program obvykle běží s právy správce a prohlížeč spuštěný
+        /// přímo z něj by je zdědil. Odkaz proto otevře Průzkumník: požadavek převezme jeho už běžící
+        /// proces s právy přihlášeného uživatele.
+        /// </summary>
+        void OpenUrl(string url)
+        {
+            try
+            {
+                System.Diagnostics.ProcessStartInfo psi = isAdmin
+                    ? new System.Diagnostics.ProcessStartInfo("explorer.exe", "\"" + url + "\"")
+                    : new System.Diagnostics.ProcessStartInfo(url);
+                psi.UseShellExecute = !isAdmin;
+                System.Diagnostics.Process.Start(psi);
+            }
+            catch (Exception)
+            {
+                string copied = "";
+                try { Clipboard.SetText(url); copied = L.T("\n\nAdresa je zkopírovaná do schránky.", "\n\nThe address has been copied to the clipboard."); }
+                catch (Exception) { }
+                MessageBox.Show(this, L.T("Odkaz se nepodařilo otevřít:\n", "The link could not be opened:\n") + url + copied,
+                                App.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         Panel ChartPanel(Label header, ChartControl chart, Padding margin)
@@ -670,6 +731,13 @@ namespace TotalDiskTest
             lblLoadHdr.Text = L.T("Vytížení disku: ", "Disk load: ") + pct.ToString("0") + L.T(" %   (čtení ", " %   (read ") + Fmt.Speed(readBps) + L.T(", zápis ", ", write ") + Fmt.Speed(writeBps) + ")";
         }
 
+        static ToolTip NewTip()
+        {
+            ToolTip t = new ToolTip();
+            t.AutoPopDelay = 30000;      // bublina u stavu disku může mít několik řádků vysvětlení, 5 s na přečtení nestačí
+            return t;
+        }
+
         /// <summary>Čtyři dlaždice u plotnového disku, pět (navíc životnost) u SSD.</summary>
         void LayoutTiles(bool ssd)
         {
@@ -688,7 +756,9 @@ namespace TotalDiskTest
             string title = L.T("Zbývající životnost SSD", "SSD life remaining");
             if (s == null) { tileLife.Set(title, "…", L.T("načítám…", "loading…"), Theme.Gray, Theme.Muted); return; }
             string sub = s.BytesWritten >= 0 ? L.T("zapsáno celkem ", "total written ") + Fmt.Bytes(s.BytesWritten)
-                       : s.LifePercent >= 0 ? L.T("podle údajů disku", "as reported by the disk") : L.T("disk tento údaj neposkytuje", "the disk does not report this");
+                       : s.LifePercent >= 0 ? L.T("podle údajů disku", "as reported by the disk")
+                       : !s.Available ? L.T("SMART není k dispozici", "SMART is not available")
+                       : L.T("u tohoto disku ji program nezná", "not known for this disk model");
             if (s.LifePercent >= 0)
             {
                 Color c = s.LifePercent > 20 ? Theme.Good : s.LifePercent > 10 ? Theme.Warn : Theme.Bad;
@@ -722,6 +792,7 @@ namespace TotalDiskTest
                 hs = s.Notes[0];
                 if (s.Notes.Count > 1) more = "(+" + (s.Notes.Count - 1) + L.T(" další)", " more)");
                 hint = string.Join("\r\n", s.Notes.ToArray());
+                foreach (string detail in s.Details) hint += "\r\n\r\n" + Fmt.Wrap(detail, 78);
             }
             else hs = L.T("SMART nehlásí žádný problém", "SMART reports no problem");
             tileHealth.Set(L.T("Stav disku (SMART)", "Disk status (SMART)"), SmartData.HealthText(s.Health), hs, more, hc, hc);

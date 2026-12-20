@@ -1,21 +1,46 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Threading;
+
+// Údaje, které Windows ukazuje ve vlastnostech souboru (karta Podrobnosti).
+[assembly: AssemblyTitle(TotalDiskTest.App.Name + " - HDD and SSD health check")]
+[assembly: AssemblyProduct(TotalDiskTest.App.Name)]
+[assembly: AssemblyCompany(TotalDiskTest.App.Author)]
+[assembly: AssemblyCopyright("Copyright © " + TotalDiskTest.App.Year + " " + TotalDiskTest.App.Author + ", MIT license")]
+[assembly: AssemblyVersion(TotalDiskTest.App.Version + ".0")]
+[assembly: AssemblyFileVersion(TotalDiskTest.App.Version + ".0")]
+[assembly: AssemblyInformationalVersion(TotalDiskTest.App.Version)]
 
 namespace TotalDiskTest
 {
-    /// <summary>Název programu na jednom místě.</summary>
+    /// <summary>Název programu, verze, autor a adresy na jednom místě.</summary>
     internal static class App
     {
         public const string Name = "Total Disk Test";
 
+        /// <summary>
+        /// Verze programu. Zvyšuje se v commitu, který připravuje vydání; vydání na GitHubu pak nese
+        /// značku „v“ + toto číslo (například v0.1.0).
+        /// </summary>
+        public const string Version = "0.1.0";
+
+        public const string Author = "Petr Mlejnek";
+        public const string Year = "2026";
+
+        /// <summary>Stránka projektu a stránka s vydanými verzemi ke stažení.</summary>
+        public const string Website = "https://github.com/PetrMlejnek/total-disk-test";
+        public const string Releases = Website + "/releases";
+
         /// <summary>Název bez mezer – pro složku s nastavením.</summary>
         public const string Id = "TotalDiskTest";
 
+        public const string NameVersion = Name + " " + Version;
+
         public static string Title
         {
-            get { return Name + L.T(" – kontrola disků HDD a SSD", " – HDD and SSD health check"); }
+            get { return NameVersion + L.T(" – kontrola disků HDD a SSD", " – HDD and SSD health check"); }
         }
     }
 

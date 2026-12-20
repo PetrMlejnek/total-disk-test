@@ -53,7 +53,7 @@ Other ground rules:
 
 - Every text the user sees is written as a pair: `L.T("česky", "English")`. Always provide both.
 - SMART attribute names are written as `Český název (English Name)`. In English only the part in parentheses is shown.
-- The program name lives in one place: `App.Name` in `src/Lang.cs`.
+- The program name lives in one place: `App.Name` in `src/Lang.cs`. The version (`App.Version`), the author and the project's addresses are next to it. The version is shown in the window title, in the bottom line of the window, in reports and in the file's properties. Raise it in the commit that prepares a release, and tag the release `v` plus that number, for example `v0.1.0`.
 - Existing code comments are in Czech. New comments may be in English or Czech.
 - Adding a third language would need a change to how `L.T` works. Please open an issue to discuss it first.
 

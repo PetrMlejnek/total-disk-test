@@ -76,6 +76,8 @@ Safeguards:
 2. Run it. Windows asks for administrator rights, which the program needs to read SMART data and to access the disk directly. If you decline, it still starts, but it cannot run surface tests and for most disks cannot read SMART data.
 3. Pick a disk at the top.
 
+The bottom line of the window shows the program's version and author. **Download updates** there opens the Releases page in your browser. To update, download the newer `TotalDiskTest.exe` and replace the old file; your language setting is kept. The program itself never connects to the internet. The version is also written at the top of every saved report.
+
 Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, which is part of Windows, so there is nothing to install.
 
 ## How to check a disk
@@ -91,10 +93,20 @@ Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, whic
 
 **Disk status**
 
-- **Good**: SMART reports no problem.
-- **Caution**: the disk still works, but shows signs of wear or damage. Examples: reallocated or pending sectors on a hard disk, uncorrectable errors, an SSD with 10 % of its life or less remaining, media errors on an NVMe disk. Back up your data and plan a replacement.
+- **Good**: SMART reports no problem. A line under the status may still carry a note, see data integrity errors below.
+- **Caution**: the disk still works, but shows signs of wear or damage. Examples: reallocated or pending sectors on a hard disk, uncorrectable errors, an SSD with 10 % of its life or less remaining, repeated or growing data integrity errors on an NVMe disk. Back up your data and plan a replacement.
 - **Bad**: a critical attribute has reached the limit set by the manufacturer, an SSD has 5 % of its life or less remaining, or an NVMe disk reports a critical warning. Stop relying on the disk.
 - **Unknown**: the disk or its USB adapter does not provide SMART data.
+
+**Data integrity errors on NVMe disks**
+
+An NVMe disk counts how many times in its whole life it could not read data back correctly. The counter never resets, so a single error may be years old. The NVMe standard sets no limit for it, so the program uses its own rule:
+
+- Fewer than 10 errors: the status stays **Good**, and the number is shown under it as "Isolated data integrity errors". Hover over the status for an explanation. Keep a backup and run a full read test.
+- 10 errors or more: **Caution**.
+- Any number that grows while the program is watching the disk: **Caution**, whatever the count. A test also reports it if the counter rose while it ran.
+
+The program does not remember the number between runs. To see whether it grows over weeks, save a report now and compare it with a later one.
 
 **Things worth knowing**
 
@@ -158,6 +170,7 @@ This is an early version. What has been checked so far, and what has not:
 | Seagate ST8000NE001 (8 TB hard disk) | USB 3 | SMART data, temperature, power-on count and hours |
 | Samsung MZ7LN128HAHQ (128 GB SATA SSD) | USB 3 | SMART data, life remaining and total written; quick read test; quick write test with read-back comparison and TRIM |
 | Kingston SUV400S37120G (120 GB SATA SSD, worn out) | USB 3 | SMART data, life remaining and total written; early end of the quick read test |
+| SSDSW256GBS33QIRTH (256 GB SATA SSD, maker not identified) | USB 3 | SMART data, temperature, power-on count and hours. Life remaining and total written are not shown, because the program does not know how this make reports them |
 
 "Checked" here means that the values the program showed were plausible and consistent with each other and with the disk's type and age. They were not compared with another diagnostic tool.
 
