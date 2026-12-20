@@ -153,7 +153,7 @@ This is an early version. What has been checked so far, and what has not:
 | Full write test on a real SSD | Not checked yet |
 | Full read test over a whole real disk | Checked on a real 160 GB hard disk |
 | Full write test over a whole real disk | Not checked yet |
-| SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks); other manufacturers only against made-up data |
+| SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks). On a third one (2-Power) life remaining is worked out indirectly, see below. Other manufacturers only against made-up data |
 | USB 2.0 warning on a real slow port | Not checked yet, only simulated |
 | Windows 10, display scaling other than 100 % | Not checked yet |
 
@@ -170,9 +170,11 @@ This is an early version. What has been checked so far, and what has not:
 | Seagate ST8000NE001 (8 TB hard disk) | USB 3 | SMART data, temperature, power-on count and hours |
 | Samsung MZ7LN128HAHQ (128 GB SATA SSD) | USB 3 | SMART data, life remaining and total written; quick read test; quick write test with read-back comparison and TRIM |
 | Kingston SUV400S37120G (120 GB SATA SSD, worn out) | USB 3 | SMART data, life remaining and total written; early end of the quick read test |
-| SSDSW256GBS33QIRTH (256 GB SATA SSD, maker not identified) | USB 3 | SMART data, temperature, power-on count and hours. Life remaining and total written are not shown, because the program does not know how this make reports them |
+| 2-Power SSD2042B (256 GB SATA SSD; reports itself as SSDSW256GBS33QIRTH) | USB 3 | SMART data, temperature, power-on count and hours; life remaining, see the note below. Total written is not shown, because the unit this disk counts it in is not known |
 
 "Checked" here means that the values the program showed were plausible and consistent with each other and with the disk's type and age. They were not compared with another diagnostic tool.
+
+The 2-Power disk is a special case. Its maker publishes no description of its SMART attributes, and the smartmontools drive database does not know the disk either. The program takes its life remaining from attribute A9, but only because that value agrees with the erase counts the disk reports in attributes A3, A4 and A6. For any disk of an unknown make where these do not agree, life remaining is not shown.
 
 Reports from other hardware are very welcome, see below.
 

@@ -489,6 +489,15 @@ namespace TotalDiskTest
                     sd.LifeSource = L.T("atribut A9", "attribute A9");
                 }
             }
+            if (sd.LifePercent < 0 && !samsung && !crucial && !intel && !wd && !kingston)
+            {
+                int inferred = LifeFromEraseCounts(sd);
+                if (inferred >= 0)
+                {
+                    sd.LifePercent = inferred;
+                    sd.LifeSource = L.T("atribut A9, souhlasí s počty přemazání buněk", "attribute A9, agrees with the erase counts");
+                }
+            }
             if (sd.LifePercent >= 0 && sd.LifePercent <= LifeBad) sd.Notes.Insert(0, LifeNote(sd.LifePercent));   // nejzávažnější důvod první
             else if (sd.LifePercent >= 0 && sd.LifePercent <= LifeCaution) sd.Notes.Add(LifeNote(sd.LifePercent));
 
@@ -528,6 +537,28 @@ namespace TotalDiskTest
                 sd.BytesWritten = w.Raw * unit;
                 w.RawText = w.Raw + " (" + Fmt.Bytes(sd.BytesWritten) + ")";
             }
+        }
+
+        /// <summary>
+        /// Zbývající životnost u disků neznámé značky, které hlásí počty přemazání buněk: A3 = počet přemazání,
+        /// na který jsou buňky stavěné, A4 = dosažený počet, A6 = nejnižší dosažený, a k tomu A9. U řadičů
+        /// s takovým blokem atributů bývá A9 zbývající životnost v procentech, výrobci těchto disků to ale
+        /// nedokumentují (příklad: 2-Power SSD2042B, který se hlásí jako SSDSW256GBS33QIRTH, a databáze
+        /// smartmontools ho nezná). Údaj se proto převezme jen tehdy, když leží mezi životností vypočtenou
+        /// z nejvíc a z nejméně opotřebených buněk; jinak se raději neuvede nic. Vrací -1, když to nesedí.
+        /// </summary>
+        static int LifeFromEraseCounts(SmartData sd)
+        {
+            SmartAttr rated = sd.Find(0xA3), reached = sd.Find(0xA4), lowest = sd.Find(0xA6), life = sd.Find(0xA9);
+            if (rated == null || reached == null || lowest == null || life == null) return -1;
+            if (sd.Find(0xA5) != null) return -1;                      // rozložení Silicon Motion: tam A3 a A4 znamenají něco jiného
+            if (rated.Raw < 300 || rated.Raw > 100000) return -1;       // tolik přemazání žádné buňky nevydrží, nebo je to jiný údaj
+            if (life.Raw > 100 || lowest.Raw > reached.Raw) return -1;
+            double lowestLife = 100.0 - 100.0 * reached.Raw / rated.Raw;    // podle nejvíc opotřebených buněk
+            double highestLife = 100.0 - 100.0 * lowest.Raw / rated.Raw;    // podle nejméně opotřebených
+            const double Tolerance = 3;                                      // procentní body na zaokrouhlení
+            if (life.Raw < lowestLife - Tolerance || life.Raw > highestLife + Tolerance) return -1;
+            return (int)life.Raw;
         }
 
         /// <summary>Číslo tak velké, že nemůže jít o gigabajty (byly by to 2 PB), takže jde o počet sektorů.</summary>

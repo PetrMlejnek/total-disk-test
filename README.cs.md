@@ -155,7 +155,7 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Úplný test zápisu na skutečném SSD | Zatím neověřeno |
 | Úplný test čtení přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB |
 | Úplný test zápisu přes celý skutečný disk | Zatím neověřeno |
-| Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung); ostatní výrobci jen na vymyšlených datech |
+| Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung). U třetího (2-Power) se životnost určuje nepřímo, viz níže. Ostatní výrobci jen na vymyšlených datech |
 | Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
 | Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |
 
@@ -172,9 +172,11 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Seagate ST8000NE001 (pevný disk 8 TB) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
 | Samsung MZ7LN128HAHQ (SSD SATA 128 GB) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; rychlý test čtení; rychlý test zápisu s ověřením zpětným čtením a příkazem TRIM |
 | Kingston SUV400S37120G (SSD SATA 120 GB, opotřebovaný) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; předčasné ukončení rychlého testu čtení |
-| SSDSW256GBS33QIRTH (SSD SATA 256 GB, výrobce neurčen) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu. Zbývající životnost a zapsaná data se nezobrazují, protože program neví, jak je tato značka hlásí |
+| 2-Power SSD2042B (SSD SATA 256 GB; hlásí se jako SSDSW256GBS33QIRTH) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu; zbývající životnost, viz poznámka níže. Zapsaná data se nezobrazují, protože není známo, v jakých jednotkách je tento disk počítá |
 
 „Ověřeno“ tu znamená, že hodnoty, které program ukázal, byly věrohodné a odpovídaly si navzájem i typu a stáří disku. S jiným diagnostickým nástrojem se neporovnávaly.
+
+Disk 2-Power je zvláštní případ. Výrobce k němu popis atributů SMART nezveřejňuje a nezná ho ani databáze disků nástroje smartmontools. Zbývající životnost program bere z atributu A9, ale jen proto, že tato hodnota souhlasí s počty přemazání buněk, které disk hlásí v atributech A3, A4 a A6. U disku neznámé značky, kde tyto údaje nesouhlasí, se zbývající životnost nezobrazí.
 
 Zprávy z jiného hardwaru jsou velmi vítané, viz níže.
 
