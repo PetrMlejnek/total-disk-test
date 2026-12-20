@@ -22,9 +22,9 @@ namespace TotalDiskTest
 
         /// <summary>
         /// Verze programu. Zvyšuje se v commitu, který připravuje vydání; vydání na GitHubu pak nese
-        /// značku „v“ + toto číslo (například v0.1.0).
+        /// značku „v“ + toto číslo (například v1.0.0).
         /// </summary>
-        public const string Version = "0.1.0";
+        public const string Version = "1.0.0";
 
         public const string Author = "Petr Mlejnek";
         public const string Year = "2026";

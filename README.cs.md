@@ -107,8 +107,8 @@ Pojistky:
 
 ## Stažení a spuštění
 
-1. Stáhněte `TotalDiskTest.exe` ze stránky [Releases](https://github.com/PetrMlejnek/total-disk-test/releases). Pokud tam zatím žádné vydání není, sestavte si program sami, viz [Sestavení ze zdrojového kódu](#sestavení-ze-zdrojového-kódu).
-2. Spusťte ho. Windows se zeptají na oprávnění správce, která program potřebuje ke čtení dat SMART a k přímému přístupu na disk. Když je odmítnete, program se spustí, ale nemůže pouštět testy povrchu a u většiny disků ani číst data SMART.
+1. Stáhněte `TotalDiskTest.exe` ze stránky [Releases](https://github.com/PetrMlejnek/total-disk-test/releases). Program si můžete také sestavit sami, viz [Sestavení ze zdrojového kódu](#sestavení-ze-zdrojového-kódu).
+2. Spusťte ho. Program není digitálně podepsaný, takže Windows mohou při prvním spuštění staženého souboru zobrazit upozornění „Systém Windows ochránil váš počítač": zvolte **Další informace** a pak **Přesto spustit**. Chcete-li mít jistotu, že jde o zveřejněný soubor, porovnejte jeho kontrolní součet SHA-256 s tím, který je uveden v poznámkách k vydání. Windows se pak zeptají na oprávnění správce, která program potřebuje ke čtení dat SMART a k přímému přístupu na disk. Když je odmítnete, program se spustí, ale nemůže pouštět testy povrchu a u většiny disků ani číst data SMART.
 3. Nahoře vyberte disk.
 
 Na spodním řádku okna je vidět verze programu a autor. Odkaz **Aktualizace ke stažení** tam otevře v prohlížeči stránku Releases. Aktualizaci provedete tak, že stáhnete novější `TotalDiskTest.exe` a starý soubor jím nahradíte; nastavení jazyka zůstane. Program sám se k internetu nikdy nepřipojuje. Verze je také uvedena na začátku každé uložené zprávy.
@@ -177,7 +177,7 @@ Vedle skriptu vznikne `TotalDiskTest.exe`.
 
 ## Stav projektu
 
-Jde o ranou verzi. Co je zatím ověřeno a co ne:
+Verze 1.0.0 je první vydaná verze. Co je zatím ověřeno a co ne:
 
 | Oblast | Stav |
 |---|---|

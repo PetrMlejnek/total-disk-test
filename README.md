@@ -107,8 +107,8 @@ Safeguards:
 
 ## Download and run
 
-1. Download `TotalDiskTest.exe` from the [Releases](https://github.com/PetrMlejnek/total-disk-test/releases) page. If no release has been published yet, build it yourself, see [Building from source](#building-from-source).
-2. Run it. Windows asks for administrator rights, which the program needs to read SMART data and to access the disk directly. If you decline, it still starts, but it cannot run surface tests and for most disks cannot read SMART data.
+1. Download `TotalDiskTest.exe` from the [Releases](https://github.com/PetrMlejnek/total-disk-test/releases) page. You can also build it yourself, see [Building from source](#building-from-source).
+2. Run it. The program is not digitally signed, so Windows may show the warning "Windows protected your PC" the first time you run a downloaded copy: choose **More info** and then **Run anyway**. If you want to be sure the file is the published one, compare its SHA-256 checksum with the one in the release notes. Windows then asks for administrator rights, which the program needs to read SMART data and to access the disk directly. If you decline, it still starts, but it cannot run surface tests and for most disks cannot read SMART data.
 3. Pick a disk at the top.
 
 The bottom line of the window shows the program's version and author. **Download updates** there opens the Releases page in your browser. To update, download the newer `TotalDiskTest.exe` and replace the old file; your language setting is kept. The program itself never connects to the internet. The version is also written at the top of every saved report.
@@ -177,7 +177,7 @@ This produces `TotalDiskTest.exe` next to the script.
 
 ## Project status
 
-This is an early version. What has been checked so far, and what has not:
+Version 1.0.0 is the first released version. What has been checked so far, and what has not:
 
 | Area | Status |
 |---|---|
