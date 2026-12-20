@@ -13,6 +13,8 @@ namespace TotalDiskTest
         public string Name = "";
         public int Value = -1, Worst = -1, Threshold = -1;
         public ulong Raw;
+        /// <summary>Počet chyb, který atribut udává: zpravidla spodních 32 bitů naměřeného údaje (viz ParseAta).</summary>
+        public long Count;
         public string RawText = "";
         public Health Status = Health.Good;
     }
@@ -133,6 +135,7 @@ namespace TotalDiskTest
             { 0xCA, "Zbývající životnost (Percent Lifetime Remaining)" },
             { 0xCE, "Chybovost zápisu (Write Error Rate)" },
             { 0xD2, "Úspěšná zotavení RAIN (RAIN Recovery Count)" },
+            { 0xE2, "Atribut výrobce (Vendor Specific)" },
             { 0xE6, "Opotřebení média (Media Wearout Indicator)" },
             { 0xE9, "Opotřebení média nebo zápisy do paměti NAND – podle výrobce (Media Wearout / NAND Writes)" },
             { 0xEB, "Zotavení po výpadku napájení (POR Recovery Count)" },
@@ -371,20 +374,27 @@ namespace TotalDiskTest
                 int t;
                 if (thr.TryGetValue(id, out t)) a.Threshold = t;
                 uint low32 = (uint)(raw & 0xFFFFFFFF);
+                bool prefail = (flags & 1) != 0;
+
+                // Řadiče SandForce (například SSD Intel 520) pod BB nehlásí počet chyb, ale četnost chyb čtení:
+                // výrobce k ní dává práh a v naměřeném údaji je dole počet sektorů přečtených od zapnutí
+                // (změřeno na disku Intel 520: po přečtení celého disku tam bylo právě tolik sektorů, kolik
+                // disk má), počet chyb je až v horních bajtech. Běžné disky mají BB jako prosté počitadlo bez prahu.
+                bool readErrorRate = id == 0xBB && prefail && a.Threshold >= 1;
+                a.Count = readErrorRate ? (long)(raw >> 32) : low32;
 
                 bool belowThreshold = a.Threshold >= 1 && a.Threshold <= 253 && a.Value >= 1 && a.Value <= 253 && a.Value <= a.Threshold;
                 if (belowThreshold)
                 {
-                    bool prefail = (flags & 1) != 0;
                     a.Status = prefail ? Health.Bad : Health.Caution;
                     sd.Notes.Add(ShortName(a.Name) + L.T(" pod prahem výrobce", " below the manufacturer's threshold"));
                 }
-                else if (low32 > 0 && (id == 0xC6 || id == 0xBB || id == 0xB8 || (!ssd && (id == 0x05 || id == 0xC5))))
+                else if (a.Count > 0 && (id == 0xC6 || id == 0xBB || id == 0xB8 || (!ssd && (id == 0x05 || id == 0xC5))))
                 {
                     // Přemapované, čekající a neopravitelné sektory a hlášené neopravitelné chyby mají být nulové.
                     // U SSD je spotřeba rezervních bloků běžná (05) a C5 u některých modelů falešně kolísá, proto se tam nehlídají.
                     a.Status = Health.Caution;
-                    sd.Notes.Add(ShortName(a.Name) + ": " + low32);
+                    sd.Notes.Add(ShortName(a.Name) + ": " + a.Count);
                 }
 
                 switch (id)
@@ -394,6 +404,11 @@ namespace TotalDiskTest
                         a.RawText = data[o + 5] + " °C";
                         break;
                     case 0x09:
+                        {
+                            long h = HoursFromRaw(raw, disk.Model);
+                            a.RawText = h >= 0 ? h.ToString("N0") + " h" : raw.ToString();
+                        }
+                        break;
                     case 0xF0:
                         a.RawText = low32.ToString("N0") + " h";
                         break;
@@ -404,6 +419,7 @@ namespace TotalDiskTest
                         a.RawText = raw.ToString();
                         break;
                 }
+                if (readErrorRate) a.RawText = a.Count + " (" + L.T("přečteno sektorů: ", "sectors read: ") + low32 + ")";
                 sd.Attrs.Add(a);
             }
 
@@ -424,7 +440,7 @@ namespace TotalDiskTest
                 }
             }
             SmartAttr hours = sd.Find(0x09);
-            if (hours != null) sd.PowerOnHours = (long)(hours.Raw & 0xFFFFFFFF);
+            if (hours != null) sd.PowerOnHours = HoursFromRaw(hours.Raw, disk.Model);
             SmartAttr cycles = sd.Find(0x0C);
             if (cycles != null) sd.PowerCycles = (long)(cycles.Raw & 0xFFFFFFFF);
             if (ssd) InterpretSsd(sd);
@@ -435,6 +451,29 @@ namespace TotalDiskTest
                 if (a.Status > sd.Health) sd.Health = a.Status;
             if (sd.LifePercent >= 0 && sd.LifePercent <= LifeBad) sd.Health = Health.Bad;
             else if (sd.LifePercent >= 0 && sd.LifePercent <= LifeCaution && sd.Health < Health.Caution) sd.Health = Health.Caution;
+        }
+
+        /// <summary>Nejvyšší počet hodin provozu, který ještě dává smysl: 40 let bez přestávky.</summary>
+        const long MaxHours = 350000;
+
+        /// <summary>
+        /// Hodiny provozu z atributu 09. SSD Intel s řadičem SandForce (například řada 520) k nim přičítají
+        /// 894 803 (0xDA753), takže by vycházelo přes sto let provozu. Po odečtení vyšel na disku Intel 520
+        /// stejný údaj, jaký ukazuje CrystalDiskInfo. Vrací -1, když číslo nedává smysl ani tak
+        /// (některé staré disky tu místo hodin počítají minuty).
+        /// </summary>
+        static long HoursFromRaw(ulong raw, string model)
+        {
+            long h = (long)(raw & 0xFFFFFFFF);
+            const long IntelOffset = 0xDA753;
+            if (h >= IntelOffset && IsIntel(model)) h -= IntelOffset;
+            return h <= MaxHours ? h : -1;
+        }
+
+        static bool IsIntel(string model)
+        {
+            string m = (model ?? "").ToUpperInvariant();
+            return m.Contains("INTEL") || m.StartsWith("SSDSC");
         }
 
         /// <summary>Zbývající životnost SSD v procentech, od které je stav Pozor…</summary>
@@ -460,7 +499,7 @@ namespace TotalDiskTest
             bool samsung = m.Contains("SAMSUNG");
             bool crucial = m.Contains("CRUCIAL") || m.Contains("MICRON") || m.StartsWith("MTFD") ||
                            (m.StartsWith("CT") && m.Length > 2 && char.IsDigit(m[2]));
-            bool intel = m.Contains("INTEL") || m.StartsWith("SSDSC");
+            bool intel = IsIntel(disk.Model);
             bool wd = m.Contains("SANDISK") || m.StartsWith("WDC") || m.StartsWith("WD ") || m.StartsWith("WDS") || m.StartsWith("SDSSD");
             bool kingston = m.Contains("KINGSTON");
             bool smi = m.Contains("ADATA") || m.Contains("PATRIOT") || m.Contains("SPCC") || m.Contains("SILICON POWER") ||

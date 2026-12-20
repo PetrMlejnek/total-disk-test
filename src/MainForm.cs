@@ -979,7 +979,7 @@ namespace TotalDiskTest
             for (int i = 0; i < ids.Length; i++)
             {
                 SmartAttr a = s.Find(ids[i]);
-                if (a != null) p.Add(names[i] + " " + (a.Raw & 0xFFFFFFFF));
+                if (a != null) p.Add(names[i] + " " + a.Count);
             }
             return string.Join(", ", p.ToArray());
         }
@@ -998,7 +998,7 @@ namespace TotalDiskTest
             {
                 if (id == 0xC5 && ssd) continue;      // u některých SSD tento údaj falešně kolísá
                 SmartAttr a = s.Find(id);
-                if (a != null) d[id] = (long)(a.Raw & 0xFFFFFFFF);
+                if (a != null) d[id] = a.Count;
             }
             if (s.MediaErrors >= 0) d[-1] = s.MediaErrors;
             return d;
