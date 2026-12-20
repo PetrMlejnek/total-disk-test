@@ -4,9 +4,9 @@ Malý nástroj pro Windows, který srozumitelně řekne, jestli je pevný disk n
 
 [English](README.md) · **Česky**
 
-![Total Disk Test po rychlém testu čtení NVMe SSD](docs/screenshot-surface-test.png)
+![Total Disk Test se selhávajícím pevným diskem: stav Špatný a úplný test čtení s chybnými a pomalými bloky](docs/screenshot-failing-hdd.png)
 
-*Snímek je z anglického rozhraní, program umí i češtinu.*
+*Selhávající pevný disk: jeho vlastní údaje o stavu říkají Špatný a úplný test čtení našel nečitelné bloky (červené) a pomalé bloky (oranžové). Snímek je z anglického rozhraní, program umí i češtinu. Ukazuje vymyšlená ukázková data, ne skutečný disk.*
 
 Total Disk Test čte údaje o stavu, které si disk vede sám (SMART), sleduje jeho teplotu a vytížení a testuje povrch čtením nebo zápisem. Je to jeden malý program, nic se neinstaluje. Rozhraní je česky a anglicky.
 
@@ -21,6 +21,10 @@ Total Disk Test čte údaje o stavu, které si disk vede sám (SMART), sleduje j
 - **Zbývající životnost SSD** a **celkem zapsaná data** (jen u SSD).
 - **Všechny atributy SMART** s hodnotami, prahy a stavem každého z nich.
 - **Upozornění na pomalý port USB**: když je disk připojen přes USB 2.0, program to oznámí a doporučí rychlejší port, protože test by trval zbytečně dlouho.
+
+![Total Disk Test s opotřebeným SSD: stav Špatný, zbývají 3 % životnosti a rychlý test čtení s chybnými a pomalými bloky](docs/screenshot-failing-ssd.png)
+
+*Opotřebené SSD, kterému zbývají 3 % životnosti, po rychlém testu čtení. I tento snímek ukazuje vymyšlená ukázková data.*
 
 ## Testy povrchu
 
@@ -118,6 +122,8 @@ Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x,
 3. Když je rychlý test čistý a chcete mít jistotu, spusťte **úplný test čtení**.
 4. U prázdného disku, nebo disku, který stejně budete mazat, je nejdůkladnější kontrolou **test zápisu**.
 5. Když test skončí jen s několika pomalými nebo chybnými bloky, zjistěte tlačítkem **Zopakovat pomalé a chybné bloky**, jestli se opakují.
+
+**Testujte vždy jen jeden disk**, hlavně když některý z disků může být vadný. Vadný disk, který se zasekne na nečitelném místě, dokáže na několik sekund zdržet i ostatní disky ve stejném rámečku nebo dokovací stanici a někdy i disky na stejném řadiči USB. Zdravý disk testovaný vedle něj pak ukazuje pomalé bloky nebo se odpojuje a jeho výsledek vypovídá spíš o sousedovi než o něm samotném. Pokud se to mohlo stát, otestujte disk znovu samostatně.
 
 **Uložit zprávu…** zapíše textovou zprávu s údaji o disku, atributy SMART a výsledky testů.
 
@@ -228,3 +234,5 @@ Program je zdarma a zdarma zůstane: nic v něm není zamčené a sám o peníze
 ## Licence
 
 [MIT](LICENSE). Program je poskytován bez jakékoli záruky. Používáte ho na vlastní riziko, zejména test zápisu.
+
+Na ikonu programu se licence nevztahuje. Znak na ní vychází z ochranné známky Petra Mlejnka a nesmí se používat nikde jinde. Podrobnosti jsou v souboru [TRADEMARK.md](TRADEMARK.md).

@@ -4,7 +4,9 @@ A small Windows tool that tells you in plain language whether a hard disk or SSD
 
 **English** · [Česky](README.cs.md)
 
-![Total Disk Test after a quick read test of an NVMe SSD](docs/screenshot-surface-test.png)
+![Total Disk Test showing a failing hard disk: status Bad, and a full read test with bad and slow blocks](docs/screenshot-failing-hdd.png)
+
+*A failing hard disk: its own health data says Bad, and the full read test found unreadable blocks (red) and slow ones (orange). The picture shows made-up example data, not a real disk.*
 
 Total Disk Test reads the disk's own health data (SMART), watches its temperature and load, and tests the surface by reading or writing it. It is a single small program with nothing to install. The interface is in English and Czech.
 
@@ -19,6 +21,10 @@ Total Disk Test reads the disk's own health data (SMART), watches its temperatur
 - **SSD life remaining** and **total data written** (SSDs only).
 - **All SMART attributes** with values, thresholds and a status for each one.
 - **A warning about a slow USB port**: when a USB disk is connected through USB 2.0, the program says so and recommends a faster port, because the test would take needlessly long.
+
+![Total Disk Test showing a worn-out SSD: status Bad, 3 % of life remaining, and a quick read test with bad and slow blocks](docs/screenshot-failing-ssd.png)
+
+*A worn-out SSD with 3 % of its life left, after a quick read test. This picture also shows made-up example data.*
 
 ## Surface tests
 
@@ -116,6 +122,8 @@ Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, whic
 3. If the quick test is clean and you want to be sure, run the **full read test**.
 4. For an empty disk, or one you are about to wipe anyway, the **write test** is the most thorough check.
 5. If a test ends with only a few slow or bad blocks, use **Retest slow and bad blocks** to see whether they repeat.
+
+**Test one disk at a time**, above all when one of the disks may be faulty. A failing disk that hangs on an unreadable place can hold up other disks in the same enclosure or dock for seconds, and sometimes also disks on the same USB controller. A healthy disk tested next to it then shows slow blocks or drops out, and its result says more about its neighbour than about the disk itself. If that may have happened, test the disk again on its own.
 
 **Save report…** writes a text report with the disk's details, SMART attributes and test results.
 
@@ -226,3 +234,5 @@ The program is free and stays free: nothing is locked and it never asks for mone
 ## License
 
 [MIT](LICENSE). The software is provided without warranty of any kind. You use it at your own risk, in particular the write test.
+
+The license does not cover the program's icon. The mark it shows is based on a trademark of Petr Mlejnek and may not be used anywhere else. Details are in [TRADEMARK.md](TRADEMARK.md).

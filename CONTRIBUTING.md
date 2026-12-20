@@ -48,6 +48,8 @@ Other ground rules:
 | `src/Usb.cs` | Detecting the speed of the USB connection |
 | `src/Native.cs` | Windows API declarations, number formatting, colours |
 | `src/Lang.cs` | Program name and language handling |
+| `app.ico` | The program's icon, see [Icon](#icon) |
+| `tools/` | Making the README screenshots and the icon; not part of the program, see [README screenshots](#readme-screenshots) and [Icon](#icon) |
 
 ## Texts and languages
 
@@ -97,6 +99,16 @@ Development options:
 | `--doneshot <file.png>` | Saves a screenshot and a report when the test finishes |
 | `--exit`, `--exitdone` | Closes the program after the screenshot, or when the test finishes |
 | `--switchlang` | Switches the language after the delay, to test switching while running |
+
+## README screenshots
+
+The pictures in the README show made-up example data: a failing hard disk and a worn-out SSD, both named "Demo …" so that nobody takes them for a real product. They are made by `tools/DemoShot.cs`. It opens the real program window on a small temporary file, puts the example data into the window and saves a picture of it. It reads and writes no disk, and it is not part of `TotalDiskTest.exe`.
+
+After a change that alters the look of the window, run `tools\make-screenshots.cmd` and commit the two pictures in `docs/`. Use a display set to 100 % scaling and at least 1220 × 920 pixels of free desktop, so that the pictures keep their size. `DemoShot.cs` reaches into the window by the names of its fields and methods; if you rename one, it tells you which name it could not find.
+
+## Icon
+
+`app.ico` is the program's icon: the maintainer's mark in green on a transparent background. `build.cmd` puts it into the exe, and the window takes it from there, so it is stored only once. The file is drawn by `tools/MakeIcon.cs`; run `tools\make-icon.cmd` to make it again, for example after adding a size. The mark is based on the maintainer's trademark and is not covered by the MIT license, see [TRADEMARK.md](TRADEMARK.md). Please do not change it in a pull request.
 
 ## Checklist for a pull request
 

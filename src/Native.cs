@@ -103,6 +103,18 @@ namespace TotalDiskTest
         public static extern bool GetVolumePathNamesForVolumeName(string lpszVolumeName,
             [Out] char[] lpszVolumePathNames, int cchBufferLength, out int lpcchReturnLength);
 
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        public static extern IntPtr GetModuleHandle(string lpModuleName);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern IntPtr LoadImage(IntPtr hInstance, IntPtr name, uint type, int cx, int cy, uint flags);
+
+        [DllImport("user32.dll")]
+        public static extern int GetSystemMetrics(int index);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
         /// <summary>Otevře zařízení nebo soubor se sdílením pro čtení i zápis.</summary>
         public static SafeFileHandle Open(string path, uint access, uint flags)
         {
@@ -133,6 +145,38 @@ namespace TotalDiskTest
         public static void Put64(byte[] b, int o, ulong v)
         {
             Put32(b, o, (uint)v); Put32(b, o + 4, (uint)(v >> 32));
+        }
+    }
+
+    /// <summary>
+    /// Ikona programu v okně. Bere se z ikony vložené do souboru exe (app.ico), aby v něm nebyla dvakrát.
+    /// Windows ji načtou zvlášť v malé velikosti (záhlaví okna) a ve velké (hlavní panel, přepínání oken),
+    /// takže se nikde nezmenšuje a zůstává ostrá.
+    /// </summary>
+    internal static class AppIcon
+    {
+        static IntPtr small, big;
+        static bool loaded;
+
+        /// <summary>
+        /// Nastaví oknu ikonu programu. Volá se až po vytvoření okna (po base.CreateHandle), protože Windows Forms
+        /// při vytvoření nastavují svou výchozí ikonu. Když program ikonu vloženou nemá, nestane se nic.
+        /// </summary>
+        public static void Apply(IntPtr window)
+        {
+            if (!loaded)
+            {
+                loaded = true;
+                IntPtr module = Native.GetModuleHandle(null);
+                IntPtr id = new IntPtr(32512);      // pod tímto číslem ukládá překladač C# ikonu z přepínače /win32icon
+                const uint ImageIcon = 1;
+                small = Native.LoadImage(module, id, ImageIcon, Native.GetSystemMetrics(49), Native.GetSystemMetrics(50), 0);    // SM_CXSMICON, SM_CYSMICON
+                big = Native.LoadImage(module, id, ImageIcon, Native.GetSystemMetrics(11), Native.GetSystemMetrics(12), 0);      // SM_CXICON, SM_CYICON
+            }
+            if (small == IntPtr.Zero || big == IntPtr.Zero || window == IntPtr.Zero) return;
+            const int WmSetIcon = 0x0080;
+            Native.SendMessage(window, WmSetIcon, IntPtr.Zero, small);      // ICON_SMALL
+            Native.SendMessage(window, WmSetIcon, new IntPtr(1), big);      // ICON_BIG
         }
     }
 
