@@ -154,8 +154,9 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Rychlý test zápisu na skutečném SSD s ověřením zpětným čtením a příkazem TRIM | Ověřeno na skutečném SSD SATA: 31,5 GB zapsáno a porovnáno bez neshody. Disk příkaz TRIM přijal; že bloky skutečně uvolnil, se zvlášť neověřovalo. |
 | Úplný test zápisu na skutečném SSD | Zatím neověřeno |
 | Úplný test čtení přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB |
-| Úplný test zápisu přes celý skutečný disk | Zatím neověřeno |
+| Úplný test zápisu přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB: celý povrch se zapsal za 1 h 42 min bez chyby (režim pevného disku, tedy bez ověření zpětným čtením) |
 | Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung). U třetího (2-Power) se životnost určuje nepřímo, viz níže. Ostatní výrobci jen na vymyšlených datech |
+| Odkazy na spodním řádku okna (aktualizace, web projektu, podpora autora) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
 | Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
 | Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |
 
@@ -168,7 +169,7 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Seagate ST3000DM001 (pevný disk 3 TB) | SATA | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
 | Samsung SSD 990 PRO 4TB | NVMe | Údaje SMART, teplota, zbývající životnost a zapsaná data |
 | Samsung SSD 970 EVO 500GB | NVMe | Údaje SMART, teplota, zbývající životnost a zapsaná data |
-| Seagate ST3160212AS (pevný disk 160 GB) | USB 3 | Údaje SMART; rychlý test čtení a rychlý test zápisu; úplný test čtení |
+| Seagate ST3160212AS (pevný disk 160 GB) | USB 3 | Údaje SMART; rychlý test čtení a rychlý test zápisu; úplný test čtení a úplný test zápisu |
 | Seagate ST8000NE001 (pevný disk 8 TB) | USB 3 | Údaje SMART, teplota, počet zapnutí a hodiny provozu |
 | Samsung MZ7LN128HAHQ (SSD SATA 128 GB) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; rychlý test čtení; rychlý test zápisu s ověřením zpětným čtením a příkazem TRIM |
 | Kingston SUV400S37120G (SSD SATA 120 GB, opotřebovaný) | USB 3 | Údaje SMART, zbývající životnost a zapsaná data; předčasné ukončení rychlého testu čtení |
@@ -185,6 +186,10 @@ Zprávy z jiného hardwaru jsou velmi vítané, viz níže.
 Hlášení chyb, nápady i pull requesty jsou vítané. Nejdřív si prosím přečtěte [CONTRIBUTING.md](CONTRIBUTING.md) (anglicky). Projekt spravuje [Petr Mlejnek](https://github.com/PetrMlejnek), který rozhoduje, co se začlení.
 
 Nástroj je inspirován programy CrystalDiskInfo, HD Tune a HDDScan a snaží se být jednodušší na používání.
+
+## Podpořit autora
+
+Program je zdarma a zdarma zůstane: nic v něm není zamčené a sám o peníze nikdy nežádá. Pokud vám pomohl, můžete autorovi poděkovat dobrovolným příspěvkem na [ko-fi.com/petrmlejnek](https://ko-fi.com/petrmlejnek). Stejný odkaz, **Podpořit autora**, je na spodním řádku okna. Příspěvek je poděkování; nezakládá nárok na podporu ani na záruku.
 
 ## Licence
 

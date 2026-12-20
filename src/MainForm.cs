@@ -300,6 +300,11 @@ namespace TotalDiskTest
             Label about = NewLabel(App.NameVersion + "   ·   © " + App.Year + " " + App.Author + "   ·   " +
                                    L.T("svobodný software (licence MIT), bez záruky", "free software (MIT license), no warranty"));
             about.ForeColor = Theme.Muted;
+            // Levý text vyplní zbytek řádku: na úzkém okně se zkrátí on (s výpustkou), odkazy zůstanou celé.
+            about.AutoSize = false;
+            about.Dock = DockStyle.Fill;
+            about.AutoEllipsis = true;
+            about.TextAlign = ContentAlignment.MiddleLeft;
             FlowLayoutPanel links = new FlowLayoutPanel();
             links.AutoSize = true;
             links.WrapContents = false;
@@ -307,6 +312,8 @@ namespace TotalDiskTest
             links.Anchor = AnchorStyles.Right;
             links.Controls.Add(NewLink(L.T("Aktualizace ke stažení", "Download updates"), App.Releases));
             links.Controls.Add(NewLink(L.T("Web projektu (GitHub)", "Project page (GitHub)"), App.Website));
+            // Dobrovolný příspěvek: jen obyčejný odkaz. Program na něj nikdy sám neupozorňuje a nic se za něj neodemyká.
+            if (App.Donate.Length > 0) links.Controls.Add(NewLink(L.T("Podpořit autora", "Support the author"), App.Donate));
             foot.Controls.Add(about, 0, 0);
             foot.Controls.Add(links, 1, 0);
             root.Controls.Add(foot, 0, 6);

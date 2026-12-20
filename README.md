@@ -152,8 +152,9 @@ This is an early version. What has been checked so far, and what has not:
 | Quick write test on a real SSD, with read-back comparison and TRIM | Checked on a real SATA SSD: 31.5 GB written and compared without a mismatch. The disk accepted the TRIM command; that it really released the blocks was not checked separately. |
 | Full write test on a real SSD | Not checked yet |
 | Full read test over a whole real disk | Checked on a real 160 GB hard disk |
-| Full write test over a whole real disk | Not checked yet |
+| Full write test over a whole real disk | Checked on a real 160 GB hard disk: the whole surface was written in 1 h 42 min without an error (hard disk mode, so without read-back comparison) |
 | SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks). On a third one (2-Power) life remaining is worked out indirectly, see below. Other manufacturers only against made-up data |
+| Links in the bottom line of the window (updates, project page, support) | Appearance checked. Opening them in a browser has not been tried yet. |
 | USB 2.0 warning on a real slow port | Not checked yet, only simulated |
 | Windows 10, display scaling other than 100 % | Not checked yet |
 
@@ -166,7 +167,7 @@ This is an early version. What has been checked so far, and what has not:
 | Seagate ST3000DM001 (3 TB hard disk) | SATA | SMART data, temperature, power-on count and hours |
 | Samsung SSD 990 PRO 4TB | NVMe | SMART data, temperature, life remaining and total written |
 | Samsung SSD 970 EVO 500GB | NVMe | SMART data, temperature, life remaining and total written |
-| Seagate ST3160212AS (160 GB hard disk) | USB 3 | SMART data; quick read and quick write tests; full read test |
+| Seagate ST3160212AS (160 GB hard disk) | USB 3 | SMART data; quick read and quick write tests; full read test and full write test |
 | Seagate ST8000NE001 (8 TB hard disk) | USB 3 | SMART data, temperature, power-on count and hours |
 | Samsung MZ7LN128HAHQ (128 GB SATA SSD) | USB 3 | SMART data, life remaining and total written; quick read test; quick write test with read-back comparison and TRIM |
 | Kingston SUV400S37120G (120 GB SATA SSD, worn out) | USB 3 | SMART data, life remaining and total written; early end of the quick read test |
@@ -183,6 +184,10 @@ Reports from other hardware are very welcome, see below.
 Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The project is maintained by [Petr Mlejnek](https://github.com/PetrMlejnek), who decides what gets merged.
 
 The tool was inspired by CrystalDiskInfo, HD Tune and HDDScan, and aims to be simpler to use.
+
+## Supporting the author
+
+The program is free and stays free: nothing is locked and it never asks for money by itself. If it helped you, you can thank its author with a voluntary contribution at [ko-fi.com/petrmlejnek](https://ko-fi.com/petrmlejnek). The same link, **Support the author**, is in the bottom line of the window. A contribution is a thank-you; it does not buy support or a warranty.
 
 ## License
 

@@ -54,6 +54,8 @@ Other ground rules:
 - Every text the user sees is written as a pair: `L.T("česky", "English")`. Always provide both.
 - SMART attribute names are written as `Český název (English Name)`. In English only the part in parentheses is shown.
 - The program name lives in one place: `App.Name` in `src/Lang.cs`. The version (`App.Version`), the author and the project's addresses are next to it. The version is shown in the window title, in the bottom line of the window, in reports and in the file's properties. Raise it in the commit that prepares a release, and tag the release `v` plus that number, for example `v0.1.0`.
+- The program must never connect to the internet by itself: no automatic update check, no telemetry. The links in the bottom line only hand an address to the default browser when the user clicks them.
+- The address for voluntary contributions is `App.Donate`, next to the version; the repository's Sponsor button takes it from `.github/FUNDING.yml`. It stays a plain link: no pop-ups, no reminders, nothing locked behind a payment, and it is never shown together with a test result. Contributions made through it go to the maintainer.
 - Existing code comments are in Czech. New comments may be in English or Czech.
 - Adding a third language would need a change to how `L.T` works. Please open an issue to discuss it first.
 
