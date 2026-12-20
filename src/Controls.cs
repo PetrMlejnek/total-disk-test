@@ -20,10 +20,21 @@ namespace TotalDiskTest
                      ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
         }
 
+        string subSuffix = "";
+
         public void Set(string newTitle, string newValue, string newSub, Color newAccent, Color newValueColor)
         {
-            if (newTitle == title && newValue == value && newSub == sub && newAccent == accent && newValueColor == valueColor) return;
-            title = newTitle; value = newValue; sub = newSub; accent = newAccent; valueColor = newValueColor;
+            Set(newTitle, newValue, newSub, "", newAccent, newValueColor);
+        }
+
+        /// <summary>
+        /// Jako Set, navíc s dovětkem za spodním řádkem (například „(+2 další)“). Když se řádek nevejde,
+        /// zkrátí se jen jeho hlavní část a dovětek zůstane vidět celý.
+        /// </summary>
+        public void Set(string newTitle, string newValue, string newSub, string newSubSuffix, Color newAccent, Color newValueColor)
+        {
+            if (newTitle == title && newValue == value && newSub == sub && newSubSuffix == subSuffix && newAccent == accent && newValueColor == valueColor) return;
+            title = newTitle; value = newValue; sub = newSub; subSuffix = newSubSuffix; accent = newAccent; valueColor = newValueColor;
             Invalidate();
         }
 
@@ -43,7 +54,19 @@ namespace TotalDiskTest
                                 TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
             TextRenderer.DrawText(g, title, smallFont, new Rectangle(x, (int)(7 * k), w, (int)(18 * k)), Theme.Muted, f);
             TextRenderer.DrawText(g, value, valueFont, new Rectangle(x - (int)(1 * k), (int)(22 * k), w, (int)(42 * k)), valueColor, f);
-            TextRenderer.DrawText(g, sub, smallFont, new Rectangle(x, Height - (int)(24 * k), w, (int)(18 * k)), Theme.Muted, f);
+            int subY = Height - (int)(24 * k), subH = (int)(18 * k);
+            if (subSuffix.Length == 0)
+                TextRenderer.DrawText(g, sub, smallFont, new Rectangle(x, subY, w, subH), Theme.Muted, f);
+            else
+            {
+                Size big = new Size(int.MaxValue, subH);
+                TextFormatFlags mf = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+                int gap = (int)(4 * k);
+                int sw = TextRenderer.MeasureText(g, subSuffix, smallFont, big, mf).Width;
+                int mainW = Math.Min(TextRenderer.MeasureText(g, sub, smallFont, big, mf).Width, Math.Max(0, w - sw - gap));
+                TextRenderer.DrawText(g, sub, smallFont, new Rectangle(x, subY, mainW, subH), Theme.Muted, f);
+                TextRenderer.DrawText(g, subSuffix, smallFont, new Rectangle(x + mainW + gap, subY, sw, subH), Theme.Muted, f);
+            }
         }
     }
 

@@ -42,6 +42,17 @@ Progress is drawn as a map of 2,500 blocks:
 
 Under the map is a chart of the speed along the disk, from its start to its end.
 
+### When the disk is clearly failing
+
+A failing disk can take many seconds to answer a single request, so a test that waits for every piece would run for hours. The program does not make you wait for a result that is already clear:
+
+- The quick read test skips the rest of a sample as soon as one piece of it is slow or unreadable.
+- A quick test **ends by itself** when at least half of the blocks tested so far (and at least 20 of them) are slow or bad, or when 50 blocks are bad. The result then says that the disk is faulty or badly connected.
+- A full test keeps running, because you asked for the whole surface, but it tells you that the result is already clear and that you can stop it.
+- When both tests run in sequence and the read test ends early, the write test is not started.
+
+Before and after each test the program also notes the SMART error counters (reallocated, pending and uncorrectable sectors, uncorrectable errors, NVMe media errors). If any of them rose during the test, the result says so.
+
 ### Read test
 
 Reads the data and reports places that cannot be read or that respond slowly. It changes nothing on the disk and also works on the disk Windows runs from.
@@ -70,7 +81,7 @@ Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, whic
 ## How to check a disk
 
 1. Select the disk and look at **Disk status**. Bad means the disk should not be used for anything you care about.
-2. Run the **quick read test**. Red blocks or many orange ones mean the disk is damaged.
+2. Run the **quick read test**. Red blocks or many orange ones mean the disk is damaged. If the test ends early by itself, the disk is faulty or badly connected: try another cable, enclosure or port once, and if the result is the same, stop using the disk.
 3. If the quick test is clean and you want to be sure, run the **full read test**.
 4. For an empty disk, or one you are about to wipe anyway, the **write test** is the most thorough check.
 
@@ -82,7 +93,7 @@ Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, whic
 
 - **Good**: SMART reports no problem.
 - **Caution**: the disk still works, but shows signs of wear or damage. Examples: reallocated or pending sectors on a hard disk, uncorrectable errors, an SSD with 10 % of its life or less remaining, media errors on an NVMe disk. Back up your data and plan a replacement.
-- **Bad**: a critical attribute has reached the limit set by the manufacturer, or an NVMe disk reports a critical warning. Stop relying on the disk.
+- **Bad**: a critical attribute has reached the limit set by the manufacturer, an SSD has 5 % of its life or less remaining, or an NVMe disk reports a critical warning. Stop relying on the disk.
 - **Unknown**: the disk or its USB adapter does not provide SMART data.
 
 **Things worth knowing**
@@ -120,13 +131,15 @@ This is an early version. What has been checked so far, and what has not:
 
 | Area | Status |
 |---|---|
-| SMART, temperature, load on NVMe SSDs and on a SATA hard disk in a USB 3 dock | Checked on real disks |
+| SMART, temperature, load on NVMe SSDs, and on a SATA hard disk and a SATA SSD connected over USB 3 | Checked on real disks |
 | Quick read test on an NVMe SSD and on a hard disk | Checked on real disks |
+| Early end of the quick read test on a failing disk | Checked on a real worn-out SATA SSD: the test ended by itself after about a minute, where it would otherwise have run for hours |
+| Early end of the quick write test, the advice shown during a full test, the report of SMART counters that rose during a test | Checked on a test image file and against made-up data, not on a real failing disk |
 | Quick write test on a hard disk | Checked on a real disk |
 | Write test with read-back comparison (SSD mode) | Checked on a test image file, including detection of deliberately corrupted data |
 | Write test on a real SSD, including TRIM | Not checked yet |
 | Full tests over a whole real disk | Not checked yet |
-| SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked only against made-up data, not real SATA SSDs |
+| SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks); other manufacturers only against made-up data |
 | USB 2.0 warning on a real slow port | Not checked yet, only simulated |
 | Windows 10, display scaling other than 100 % | Not checked yet |
 

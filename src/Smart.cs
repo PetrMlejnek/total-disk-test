@@ -29,6 +29,7 @@ namespace TotalDiskTest
         public int LifePercent = -1;          // zbývající životnost SSD v %, -1 = neznámá
         public string LifeSource = "";        // odkud údaj o životnosti pochází
         public double BytesWritten = -1;      // celkem zapsáno hostitelem v bajtech, -1 = neznámé
+        public long MediaErrors = -1;         // NVMe: chyby integrity dat, -1 = neznámé
         public Health Health = Health.Unknown;
         public List<string> Notes = new List<string>();
 
@@ -430,7 +431,21 @@ namespace TotalDiskTest
             sd.Health = Health.Good;
             foreach (SmartAttr a in sd.Attrs)
                 if (a.Status > sd.Health) sd.Health = a.Status;
-            if (sd.LifePercent >= 0 && sd.LifePercent <= 10 && sd.Health < Health.Caution) sd.Health = Health.Caution;
+            if (sd.LifePercent >= 0 && sd.LifePercent <= LifeBad) sd.Health = Health.Bad;
+            else if (sd.LifePercent >= 0 && sd.LifePercent <= LifeCaution && sd.Health < Health.Caution) sd.Health = Health.Caution;
+        }
+
+        /// <summary>Zbývající životnost SSD v procentech, od které je stav Pozor…</summary>
+        public const int LifeCaution = 10;
+        /// <summary>…a od které Špatný: životnost udaná výrobcem je prakticky vyčerpaná.</summary>
+        public const int LifeBad = 5;
+
+        static string LifeNote(int percent)
+        {
+            // Krátké znění: na dlaždici stavu se musí vejít i s dovětkem „(+1 další)“.
+            return percent <= LifeBad
+                ? L.T("Zbývá jen ", "Only ") + percent + L.T(" % životnosti", " % of life left")
+                : L.T("Zbývající životnost: ", "Life remaining: ") + percent + " %";
         }
 
         /// <summary>
@@ -451,7 +466,7 @@ namespace TotalDiskTest
 
             // --- zbývající životnost (přepočtená hodnota atributu, 100 = nový disk)
             int[] order;
-            if (samsung) order = new int[] { 0xB1 };
+            if (samsung) order = new int[] { 0xB1, 0xAD };      // AD: disky Samsung pro výrobce počítačů (řada PM), které B1 nemají
             else if (crucial) order = new int[] { 0xCA, 0xAD };
             else if (intel) order = new int[] { 0xE9 };
             else if (wd) order = new int[] { 0xE6 };
@@ -473,8 +488,8 @@ namespace TotalDiskTest
                     sd.LifeSource = L.T("atribut A9", "attribute A9");
                 }
             }
-            if (sd.LifePercent >= 0 && sd.LifePercent <= 10)
-                sd.Notes.Add(L.T("Zbývající životnost: ", "Life remaining: ") + sd.LifePercent + " %");
+            if (sd.LifePercent >= 0 && sd.LifePercent <= LifeBad) sd.Notes.Insert(0, LifeNote(sd.LifePercent));   // nejzávažnější důvod první
+            else if (sd.LifePercent >= 0 && sd.LifePercent <= LifeCaution) sd.Notes.Add(LifeNote(sd.LifePercent));
 
             // --- celkem zapsáno
             SmartAttr w;
@@ -496,17 +511,41 @@ namespace TotalDiskTest
                 w = sd.Find(0xF1);
                 unit = 1073741824.0;                         // gibibajty
             }
+            else if (samsung)
+            {
+                w = sd.Find(0xF1);
+                unit = w != null ? SamsungWrittenUnit(sd, w.Raw) : 0;
+            }
             else
             {
                 w = sd.Find(0xF1);
                 // Počet sektorů. U neznámé značky jen když je číslo tak velké, že nemůže jít o gigabajty.
-                unit = (samsung || (w != null && w.Raw > 2000000)) ? 512 : 0;
+                unit = (w != null && w.Raw > SectorsForSure) ? 512 : 0;
             }
             if (w != null && unit > 0)
             {
                 sd.BytesWritten = w.Raw * unit;
                 w.RawText = w.Raw + " (" + Fmt.Bytes(sd.BytesWritten) + ")";
             }
+        }
+
+        /// <summary>Číslo tak velké, že nemůže jít o gigabajty (byly by to 2 PB), takže jde o počet sektorů.</summary>
+        const ulong SectorsForSure = 2000000;
+
+        /// <summary>
+        /// Jednotka atributu F1 u disků Samsung. Běžné modely počítají zapsané sektory (512 B), některé disky
+        /// pro výrobce počítačů (například PM871b) gibibajty. Malé číslo proto může znamenat obojí a rozhodne
+        /// opotřebení: jakmile byly buňky aspoň jednou přemazány, zapsalo se nejméně tolik dat, kolik má disk
+        /// kapacity, což malému počtu sektorů (do 1 GB) odporuje. Bez takového vodítka se údaj raději neuvede.
+        /// Vrací 0, když se jednotka nedá určit.
+        /// </summary>
+        static double SamsungWrittenUnit(SmartData sd, ulong raw)
+        {
+            if (raw == 0 || raw > SectorsForSure) return 512;
+            SmartAttr wear = sd.Find(0xB1);
+            if (wear == null) wear = sd.Find(0xAD);
+            if (wear != null && (wear.Raw & 0xFFFFFFFF) >= 1) return 1073741824.0;    // průměrný počet přemazání buněk
+            return raw >= 4096 ? 512 : 0;
         }
 
         static string ShortName(string name)
@@ -544,6 +583,7 @@ namespace TotalDiskTest
             sd.LifePercent = Math.Max(0, 100 - used);
             sd.LifeSource = L.T("údaj Percentage Used", "Percentage Used value");
             sd.BytesWritten = unitsWritten * 512000.0;
+            sd.MediaErrors = mediaErrors > long.MaxValue ? long.MaxValue : (long)mediaErrors;
 
             Health critStatus = Health.Good;
             string critText = L.T("žádná", "none");
@@ -565,8 +605,9 @@ namespace TotalDiskTest
             if (spareStatus == Health.Bad) sd.Notes.Add(L.T("Rezervní kapacita pod prahem", "Spare capacity below the threshold"));
             Add(sd, "Dostupná rezerva (Available Spare)", spare + " %", spareStatus);
             Add(sd, "Práh dostupné rezervy (Available Spare Threshold)", spareThr + " %", Health.Good);
-            Health usedStatus = used >= 90 ? Health.Caution : Health.Good;
-            if (usedStatus == Health.Caution) sd.Notes.Add(L.T("Zbývající životnost: ", "Life remaining: ") + sd.LifePercent + " %");
+            Health usedStatus = sd.LifePercent <= LifeBad ? Health.Bad : sd.LifePercent <= LifeCaution ? Health.Caution : Health.Good;
+            if (usedStatus == Health.Bad) sd.Notes.Insert(0, LifeNote(sd.LifePercent));
+            else if (usedStatus == Health.Caution) sd.Notes.Add(LifeNote(sd.LifePercent));
             Add(sd, "Opotřebení (Percentage Used)", used + " %", usedStatus);
             Add(sd, "Přečtená data (Data Units Read)", Fmt.Bytes(unitsRead * 512000.0), Health.Good);
             Add(sd, "Zapsaná data (Data Units Written)", Fmt.Bytes(unitsWritten * 512000.0), Health.Good);

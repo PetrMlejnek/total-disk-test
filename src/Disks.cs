@@ -196,6 +196,8 @@ namespace TotalDiskTest
                     d.Firmware = Str(o, BitConverter.ToInt32(o, 20), ret).Trim();
                     d.Serial = Str(o, BitConverter.ToInt32(o, 24), ret).Trim();
                     d.BusType = BitConverter.ToInt32(o, 28);
+                    // Přes USB hlásí verzi firmwaru můstek v rámečku, ne disk. Skutečnou verzi doplní až čtení SMART.
+                    if (d.BusType == 7) d.Firmware = "";
                 }
                 if (d.Model.Length == 0) d.Model = L.T("Neznámý disk", "Unknown disk");
 

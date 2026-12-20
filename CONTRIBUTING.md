@@ -79,6 +79,7 @@ Development options:
 | `--simulate` | Injects artificial errors and slow blocks, to see how they are displayed |
 | `--fakeusb2` | Pretends that USB disks run at USB 2.0 speed, to see the warning |
 | `--throttle <ms>` | Slows the test down |
+| `--slowms <ms>` | Sets how long one piece may take before it counts as slow (default 500). `--slowms 0` makes every piece slow, which shows how the tests behave on a failing disk: the quick test ends early, the full test shows its advice |
 | `--disk <N>` | Preselects disk N |
 | `--tab <N>` | Opens tab N (0 = surface test, 1 = SMART, 2 = log) |
 | `--autostart read\|write\|both` | Starts a test right after launch |

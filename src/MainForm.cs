@@ -56,6 +56,8 @@ namespace TotalDiskTest
         SurfaceTester tester;
         TestResult readResult, writeResult;
         readonly List<TestResult> runResults = new List<TestResult>();
+        readonly ToolTip tip = new ToolTip();
+        string healthHint = "";
         bool writePending, runQuick;
         int tick;
 
@@ -310,7 +312,7 @@ namespace TotalDiskTest
             t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(28)));
             t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(38)));
             t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(18)));
-            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(28)));
+            t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(40)));     // dva řádky: verdikt po testu bývá delší
             t.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
             t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(26)));
             t.RowStyles.Add(new RowStyle(SizeType.Absolute, S(20)));
@@ -712,11 +714,18 @@ namespace TotalDiskTest
             }
 
             Color hc = s.Health == Health.Good ? Theme.Good : s.Health == Health.Caution ? Theme.Warn : s.Health == Health.Bad ? Theme.Bad : Theme.Gray;
-            string hs;
+            string hs, more = "", hint = "";
             if (!s.Available) hs = s.Error ?? L.T("SMART není k dispozici", "SMART is not available");
-            else if (s.Notes.Count > 0) hs = string.Join("; ", s.Notes.ToArray());
+            else if (s.Notes.Count > 0)
+            {
+                // Na dlaždici se vejde jeden důvod; ostatní jsou v bublině po najetí myší a na kartě SMART.
+                hs = s.Notes[0];
+                if (s.Notes.Count > 1) more = "(+" + (s.Notes.Count - 1) + L.T(" další)", " more)");
+                hint = string.Join("\r\n", s.Notes.ToArray());
+            }
             else hs = L.T("SMART nehlásí žádný problém", "SMART reports no problem");
-            tileHealth.Set(L.T("Stav disku (SMART)", "Disk status (SMART)"), SmartData.HealthText(s.Health), hs, hc, hc);
+            tileHealth.Set(L.T("Stav disku (SMART)", "Disk status (SMART)"), SmartData.HealthText(s.Health), hs, more, hc, hc);
+            if (hint != healthHint) { healthHint = hint; tip.SetToolTip(tileHealth, hint); }
 
             if (s.HasTemperature)
             {
@@ -840,6 +849,51 @@ namespace TotalDiskTest
             return string.Join(", ", p.ToArray());
         }
 
+        /// <summary>
+        /// Počitadla chyb ze SMART, která se u zdravého disku během testu nemají zvýšit.
+        /// Klíč je číslo atributu, -1 jsou chyby integrity dat u NVMe.
+        /// </summary>
+        Dictionary<int, long> SmartCounters()
+        {
+            Dictionary<int, long> d = new Dictionary<int, long>();
+            SmartData s = smart;
+            if (s == null || !s.Available) return d;
+            bool ssd = current != null && current.IsSsd;
+            foreach (int id in new int[] { 0x05, 0xC5, 0xC6, 0xBB })
+            {
+                if (id == 0xC5 && ssd) continue;      // u některých SSD tento údaj falešně kolísá
+                SmartAttr a = s.Find(id);
+                if (a != null) d[id] = (long)(a.Raw & 0xFFFFFFFF);
+            }
+            if (s.MediaErrors >= 0) d[-1] = s.MediaErrors;
+            return d;
+        }
+
+        static string CounterName(int id)
+        {
+            switch (id)
+            {
+                case 0x05: return L.T("přemapované sektory", "reallocated sectors");
+                case 0xC5: return L.T("sektory čekající na přemapování", "pending sectors");
+                case 0xC6: return L.T("neopravitelné sektory", "uncorrectable sectors");
+                case 0xBB: return L.T("neopravitelné chyby", "uncorrectable errors");
+                default: return L.T("chyby integrity dat", "data integrity errors");
+            }
+        }
+
+        /// <summary>Co se mezi dvěma stavy počitadel zhoršilo, například „přemapované sektory 1 → 6“; null = nic.</summary>
+        static string SmartChange(Dictionary<int, long> before, Dictionary<int, long> after)
+        {
+            if (before == null || after == null) return null;
+            List<string> p = new List<string>();
+            foreach (KeyValuePair<int, long> kv in after)
+            {
+                long b;
+                if (before.TryGetValue(kv.Key, out b) && kv.Value > b) p.Add(CounterName(kv.Key) + " " + b + " → " + kv.Value);
+            }
+            return p.Count > 0 ? string.Join(", ", p.ToArray()) : null;
+        }
+
         void StartTest(TestKind first, bool thenWrite, bool automatic)
         {
             if (current == null || tester != null) return;
@@ -877,9 +931,11 @@ namespace TotalDiskTest
             TestResult r = new TestResult(kind, runQuick, current.Size, MapCells, current.LogicalSector, current.IsSsd);
             if (kind == TestKind.Read) readResult = r; else writeResult = r;
             runResults.Add(r);
+            r.SmartBefore = SmartCounters();
             SurfaceTester t = new SurfaceTester(current, r);
             t.Simulate = opt.Simulate;
             t.ThrottleMs = opt.ThrottleMs;
+            if (opt.SlowMs >= 0) t.SlowMs = opt.SlowMs;
             tester = t;
             if (kind == TestKind.Read) rbMapRead.Checked = true; else rbMapWrite.Checked = true;
             tabs.SelectedIndex = opt.Tab >= 0 ? opt.Tab : 0;
@@ -905,19 +961,21 @@ namespace TotalDiskTest
         {
             string name = r.Title;
             if (r.Phase != null) return name + ": " + r.Phase;
-            double pct = 100.0 * r.DoneBytes / Math.Max(1, r.WorkBytes);
+            double frac = r.PassFraction;
             StringBuilder s = new StringBuilder();
-            s.Append(name + ":  " + pct.ToString("0.0") + " %");
+            s.Append(name + ":  " + (100.0 * frac).ToString("0.0") + " %");
             s.Append(L.T("   ·   pozice ", "   ·   position ") + Fmt.Bytes(r.Position) + L.T(" z ", " of ") + Fmt.Bytes(r.TotalBytes));
             s.Append("   ·   " + Fmt.Speed(r.CurrentSpeed));
             s.Append(L.T("   ·   uplynulo ", "   ·   elapsed ") + Fmt.Duration(r.Elapsed));
-            if (r.AverageSpeed > 0 && r.DoneBytes > 0)
+            if (frac > 0.0005 && r.Elapsed.TotalSeconds > 1)
             {
-                double left = (r.WorkBytes - r.DoneBytes) / r.AverageSpeed;
+                // Odhad podle dosavadního tempa – počítá i s úseky, které rychlý test přeskočil.
+                double left = Math.Min(r.Elapsed.TotalSeconds * (1 - frac) / frac, 999 * 3600.0);
                 s.Append(L.T("   ·   zbývá asi ", "   ·   remaining about ") + Fmt.Duration(TimeSpan.FromSeconds(left)));
             }
             if (r.Verify) s.Append(L.T(" + ověření čtením", " + read-back check"));
             s.Append(L.T("   ·   chybné bloky: ", "   ·   bad blocks: ") + r.BadChunks + L.T("   ·   pomalé: ", "   ·   slow: ") + r.SlowChunks);
+            if (r.Hopeless) s.Append(L.T("   ·   ⚠ disk je zjevně poškozený, test můžete zastavit", "   ·   ⚠ the disk is clearly damaged, you can stop the test"));
             return s.ToString();
         }
 
@@ -937,7 +995,13 @@ namespace TotalDiskTest
             TestResult r = t.Result;
             int pv = (int)(r.Progress * 1000);
             progress.Value = Math.Max(0, Math.Min(1000, pv));
-            if (!r.Finished) SetStatus(StatusLine(r), Theme.Text, false);
+            if (!r.Finished) SetStatus(StatusLine(r), r.Hopeless ? Theme.Bad : Theme.Text, false);
+            if (r.Hopeless && !r.HopelessLogged)
+            {
+                r.HopelessLogged = true;
+                Log(L.T("Disk je zjevně poškozený (mnoho pomalých nebo chybných bloků). Úplný test běží dál, ale můžete ho zastavit – výsledek už je jasný.",
+                        "The disk is clearly damaged (many slow or bad blocks). The full test keeps running, but you can stop it – the result is already clear."));
+            }
             if (shown == r)
             {
                 map.ActiveCell = r.Finished ? -1 : r.CurrentCell;
@@ -1014,8 +1078,10 @@ namespace TotalDiskTest
             }
             string what = r.Title;
             string head;
+            string doneAt = (100.0 * r.PassFraction).ToString("0.0") + " %";
             if (r.FatalError != null) head = what + L.T(" selhal: ", " failed: ") + r.FatalError;
-            else if (r.Aborted) head = what + L.T(" přerušen po ", " aborted at ") + (100.0 * r.DoneBytes / Math.Max(1, r.WorkBytes)).ToString("0.0") + " %";
+            else if (r.GaveUp) head = what + L.T(" ukončen předčasně po ", " ended early at ") + doneAt + L.T(", protože disk je zjevně vadný", " because the disk is clearly faulty");
+            else if (r.Aborted) head = what + L.T(" přerušen po ", " aborted at ") + doneAt;
             else head = what + L.T(" dokončen", " finished");
             Log(head + L.T(" – chybné bloky: ", " – bad blocks: ") + r.BadChunks + L.T(", pomalé bloky: ", ", slow blocks: ") + r.SlowChunks + L.T(", průměrná rychlost ", ", average speed ") +
                 Fmt.Speed(r.AverageSpeed) + L.T(", čas ", ", time ") + Fmt.Duration(r.Elapsed));
@@ -1024,6 +1090,9 @@ namespace TotalDiskTest
                     L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors + L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.VerifySpeed));
             if (r.Note != null) Log(r.Note);
             Log(L.T("SMART po testu: ", "SMART after the test: ") + SmartSummary());
+            r.SmartAfter = SmartCounters();
+            string worse = SmartChange(r.SmartBefore, r.SmartAfter);
+            if (worse != null) Log(L.T("POZOR: během testu se zhoršily údaje SMART – ", "CAUTION: SMART data got worse during the test – ") + worse);
 
             if (r.Kind == TestKind.Write && !current.IsImageFile)
             {
@@ -1033,7 +1102,8 @@ namespace TotalDiskTest
                 UpdateInfo();
             }
 
-            bool ok = r.FatalError == null && !r.Aborted;
+            bool ok = r.FatalError == null && !r.Aborted && !r.GaveUp;    // po vzdaném testu čtení se zápis nespouští
+            if (r.GaveUp && writePending) Log(L.T("Test zápisu se proto nespustil.", "The write test was therefore not started."));
             if (ok && writePending)
             {
                 writePending = false;
@@ -1075,18 +1145,43 @@ namespace TotalDiskTest
                 return;
             }
             int bad = 0, slow = 0;
-            foreach (TestResult r in runResults) { bad += r.BadChunks; slow += r.SlowChunks; }
-            string tail = L.T("   (chybné bloky: ", "   (bad blocks: ") + bad + L.T(", pomalé: ", ", slow: ") + slow + ")";
+            bool heavy = false;     // aspoň desetina prošlých bloků je pomalá nebo chybná
+            foreach (TestResult r in runResults) { bad += r.BadChunks; slow += r.SlowChunks; if (r.HeavilyDamaged) heavy = true; }
+            string counts = L.T("chybné bloky: ", "bad blocks: ") + bad + L.T(", pomalé: ", ", slow: ") + slow;
+            string worse = runResults.Count > 0 ? SmartChange(runResults[0].SmartBefore, last.SmartAfter) : null;
+            string smartNote = worse != null ? L.T(" Během testu se navíc zhoršily údaje SMART: ", " In addition, SMART data got worse during the test: ") + worse + "." : "";
+            string cause = L.T(" Disk je vadný, nebo je špatně připojený (kabel, rámeček, port).", " The disk is faulty or badly connected (cable, enclosure, port).");
+
+            if (last.GaveUp)
+            {
+                string why = last.BadCells >= TestResult.GiveUpBadCells
+                    ? L.T("✖  Disk má příliš mnoho nečitelných míst", "✖  The disk has too many unreadable places")
+                    : L.T("✖  Disk odpovídá extrémně pomalu", "✖  The disk responds extremely slowly");
+                SetStatus(why + " (" + counts + L.T("), test proto skončil předčasně.", "), so the test ended early.") + cause + smartNote, Theme.Bad, true);
+                return;
+            }
             if (last.Aborted)
             {
-                SetStatus(L.T("Test byl přerušen.", "The test was aborted.") + tail, bad > 0 ? Theme.Bad : Theme.Muted, true);
+                string head = L.T("Test byl přerušen.", "The test was aborted.");
+                if (bad > 0)
+                    SetStatus("✖  " + head + L.T(" Do té doby našel chyby (", " Until then it found errors (") + counts + L.T("). Disk není spolehlivý.", "). The disk is not reliable.") + smartNote, Theme.Bad, true);
+                else if (heavy)
+                    SetStatus("✖  " + head + L.T(" Do té doby disk odpovídal velmi pomalu (", " Until then the disk responded very slowly (") + counts + ")." + cause + smartNote, Theme.Bad, true);
+                else if (slow > 0 || worse != null)
+                    SetStatus("⚠  " + head + "   (" + counts + ")" + smartNote, Theme.Warn, true);
+                else
+                    SetStatus(head + "   (" + counts + ")", Theme.Muted, true);
                 return;
             }
             string quickNote = last.Quick ? L.T(" Rychlý test prošel jen vzorky – pro jistotu spusťte i úplný test.", " The quick test only checked samples – to be sure, run the full test as well.") : "";
             if (bad > 0)
-                SetStatus(L.T("✖  Test našel chyby – chybné bloky: ", "✖  The test found errors – bad blocks: ") + bad + L.T(", pomalé: ", ", slow: ") + slow + L.T(". Disk není spolehlivý.", ". The disk is not reliable."), Theme.Bad, true);
+                SetStatus(L.T("✖  Test našel chyby – ", "✖  The test found errors – ") + counts + L.T(". Disk není spolehlivý.", ". The disk is not reliable.") + smartNote, Theme.Bad, true);
+            else if (slow > 0 && heavy)
+                SetStatus(L.T("✖  Bez chyb, ale disk odpovídá velmi pomalu (pomalé bloky: ", "✖  No errors, but the disk responds very slowly (slow blocks: ") + slow + ")." + cause + smartNote, Theme.Bad, true);
             else if (slow > 0)
-                SetStatus(L.T("⚠  Bez chyb, ale s pomalou odezvou (pomalé bloky: ", "⚠  No errors, but slow response (slow blocks: ") + slow + L.T("). Sledujte SMART a test zopakujte.", "). Keep an eye on SMART and repeat the test.") + quickNote, Theme.Warn, true);
+                SetStatus(L.T("⚠  Bez chyb, ale s pomalou odezvou (pomalé bloky: ", "⚠  No errors, but slow response (slow blocks: ") + slow + L.T("). Sledujte SMART a test zopakujte.", "). Keep an eye on SMART and repeat the test.") + smartNote + quickNote, Theme.Warn, true);
+            else if (worse != null)
+                SetStatus(L.T("⚠  Test proběhl bez chyb, ale během něj se zhoršily údaje SMART: ", "⚠  The test found no errors, but SMART data got worse during it: ") + worse + L.T(". Disk sledujte a test zopakujte.", ". Keep an eye on the disk and repeat the test."), Theme.Warn, true);
             else
             {
                 bool verified = last.Verify && last.VerifyBytes >= last.WorkBytes;

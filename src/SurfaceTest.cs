@@ -55,6 +55,21 @@ namespace TotalDiskTest
         public int VerifyErrors;               // úseky, které při ověření nešly přečíst nebo obsahovaly jiná data
         public double VerifySpeed;             // průměrná rychlost ověřovacího čtení, bajty za sekundu
 
+        // Jak moc je disk poškozený – počítáno po blocích mapy, tedy tak, jak to uživatel vidí.
+        public int TestedCells;                // bloky mapy, které už test celé prošel
+        public int ProblemCells;               // z nich pomalé nebo chybné
+        public int BadCells;                   // z nich chybné
+        public long SkippedBytes;              // rychlý test čtení: zbytek vzorku přeskočený po pomalé odezvě nebo chybě
+        public volatile bool GaveUp;           // rychlý test ukončil program sám, protože disk je zjevně vadný
+        public volatile bool Hopeless;         // úplný test: disk je zjevně vadný, test ale běží dál (uživatel chtěl celý povrch)
+        public bool HopelessLogged;            // okno už na to upozornilo v protokolu
+        public Dictionary<int, long> SmartBefore, SmartAfter;   // počitadla chyb ze SMART na začátku a na konci testu (vyplňuje okno)
+
+        /// <summary>Rychlý test se vzdá, když je vadná aspoň polovina z nejméně tolika prošlých bloků…</summary>
+        public const int GiveUpMinCells = 20;
+        /// <summary>…nebo když je nečitelných bloků aspoň tolik.</summary>
+        public const int GiveUpBadCells = 50;
+
         public TestResult(TestKind kind, bool quick, long totalBytes, int cells, int sector, bool ssd)
         {
             Kind = kind;
@@ -93,7 +108,22 @@ namespace TotalDiskTest
 
         public string KindName { get { return Kind == TestKind.Read ? "čtení" : "zápisu"; } }
         public string ScopeName { get { return Quick ? L.T("Rychlý", "Quick") : L.T("Úplný", "Full"); } }
-        public bool Clean { get { return Finished && !Aborted && FatalError == null && BadChunks == 0; } }
+        public bool Clean { get { return Finished && !Aborted && !GaveUp && FatalError == null && BadChunks == 0; } }
+
+        /// <summary>Podíl hotové části právě probíhajícího průchodu (zápis nebo čtení) 0–1, včetně přeskočených úseků.</summary>
+        public double PassFraction
+        {
+            get { return Math.Min(1.0, (DoneBytes + SkippedBytes) / (double)Math.Max(1, WorkBytes)); }
+        }
+
+        /// <summary>
+        /// Disk je zjevně ve špatném stavu: aspoň desetina prošlých bloků mapy (a nejméně pět) je pomalá nebo chybná.
+        /// Slouží k tomu, aby verdikt řekl víc než jen počty.
+        /// </summary>
+        public bool HeavilyDamaged
+        {
+            get { return GaveUp || Hopeless || (ProblemCells >= 5 && ProblemCells * 10 >= TestedCells); }
+        }
 
         /// <summary>Název testu, například „Rychlý test čtení“ nebo „Quick read test“.</summary>
         public string Title
@@ -116,7 +146,7 @@ namespace TotalDiskTest
             get
             {
                 double w = Math.Max(1, WorkBytes);
-                return Verify ? (DoneBytes + VerifyBytes) / (2 * w) : DoneBytes / w;
+                return Verify ? (DoneBytes + VerifyBytes) / (2 * w) : PassFraction;
             }
         }
     }
@@ -131,6 +161,8 @@ namespace TotalDiskTest
         public int ThrottleMs;       // vývojový režim: zpomalení
 
         volatile bool stop;
+        volatile bool giveUp;        // rychlý test: disk je zjevně vadný, dál se netestuje
+        bool Halted { get { return stop || giveUp; } }
         SafeFileHandle handle;
         IntPtr buffer = IntPtr.Zero;
         IntPtr pool = IntPtr.Zero;   // zásoba náhodných dat pro zápis na SSD
@@ -219,7 +251,7 @@ namespace TotalDiskTest
                 window.Start();
                 if (r.Quick) RunQuick(); else RunFull();
 
-                if (r.Verify && r.FatalError == null && !stop)
+                if (r.Verify && r.FatalError == null && !Halted)
                 {
                     // Druhý průchod: zapsaná data přečíst a porovnat. SSD totiž vadnou buňku často
                     // přijme bez chyby při zápisu a problém se ukáže až při čtení.
@@ -237,6 +269,9 @@ namespace TotalDiskTest
                     if (vs > 0) r.VerifySpeed = r.VerifyBytes / vs;
                 }
                 total.Stop();
+                // Velmi krátký test (zlomek sekundy) by jinak zůstal bez průměrné rychlosti.
+                double passSeconds = total.Elapsed.TotalSeconds - verifyWatch.Elapsed.TotalSeconds;
+                if (r.AverageSpeed <= 0 && r.DoneBytes > 0 && passSeconds > 0) r.AverageSpeed = r.DoneBytes / passSeconds;
 
                 if (r.Kind == TestKind.Write && r.FatalError == null)
                 {
@@ -261,7 +296,8 @@ namespace TotalDiskTest
                 Native.SetThreadExecutionState(Native.ES_CONTINUOUS);
                 r.Phase = null;
                 r.CurrentCell = -1;
-                r.Aborted = stop && (r.DoneBytes < r.WorkBytes || (r.Verify && r.VerifyBytes < r.WorkBytes));
+                r.GaveUp = giveUp;
+                r.Aborted = !giveUp && stop && (r.DoneBytes + r.SkippedBytes < r.WorkBytes || (r.Verify && r.VerifyBytes < r.WorkBytes));
                 r.Finished = true;
             }
         }
@@ -344,6 +380,7 @@ namespace TotalDiskTest
             long totalBytes = r.TotalBytes;
             int cells = r.CellCount;
             long pos = 0;
+            int counted = 0;
             while (pos < totalBytes && !stop)
             {
                 int n = (int)Math.Min(r.ChunkBytes, totalBytes - pos);
@@ -351,6 +388,11 @@ namespace TotalDiskTest
                 int last = (int)((pos + n - 1) * cells / totalBytes);
                 if (!DoChunk(pos, n, first, last, true)) return;
                 pos += n;
+                if (!verifying)
+                {
+                    int whole = (int)Math.Min(cells, pos * cells / totalBytes);    // tolik bloků mapy je už celých za námi
+                    while (counted < whole) CellDone(counted++);
+                }
             }
         }
 
@@ -360,17 +402,44 @@ namespace TotalDiskTest
             int cells = r.CellCount;
             int sector = Math.Max(1, Disk.LogicalSector);
             long cellBytes = r.TotalBytes / cells;
-            for (int c = 0; c < cells && !stop; c++)
+            for (int c = 0; c < cells && !Halted; c++)
             {
                 long start = cellBytes * c / sector * sector;
                 if (start + r.SampleBytes > r.TotalBytes)
                     start = Math.Max(0, (r.TotalBytes - r.SampleBytes) / sector * sector);
-                for (int off = 0; off < r.SampleBytes && !stop; off += r.ChunkBytes)
+                bool whole = true;
+                for (int off = 0; off < r.SampleBytes; off += r.ChunkBytes)
                 {
+                    if (stop) { whole = false; break; }
                     // První operace vzorku obsahuje přesun hlav, do měření rychlosti se nepočítá.
                     if (!DoChunk(start + off, r.ChunkBytes, c, c, off > 0)) return;
+                    // Test čtení: po pomalé odezvě nebo chybě se zbytek vzorku přeskočí. Blok už je označený
+                    // a na vadném disku by čekání na každý další kus protáhlo „rychlý“ test na hodiny.
+                    if (r.Kind == TestKind.Read && !verifying && r.Cells[c] >= BlockState.Slow)
+                    {
+                        r.SkippedBytes += r.SampleBytes - off - r.ChunkBytes;
+                        break;
+                    }
                 }
+                if (whole && !verifying) CellDone(c);
             }
+        }
+
+        /// <summary>
+        /// Započte hotový blok mapy a rozhodne, jestli má smysl pokračovat. Rychlý test má poškozený disk
+        /// rychle odhalit; jakmile je to jasné, skončí sám. Úplný test běží dál a jen na to upozorní.
+        /// </summary>
+        void CellDone(int c)
+        {
+            TestResult r = Result;
+            byte st = r.Cells[c];
+            if (st >= BlockState.Slow) r.ProblemCells++;
+            if (st == BlockState.Bad) r.BadCells++;
+            r.TestedCells++;
+            bool hopeless = (r.TestedCells >= TestResult.GiveUpMinCells && r.ProblemCells * 2 >= r.TestedCells) ||
+                            r.BadCells >= TestResult.GiveUpBadCells;
+            if (!hopeless) return;
+            if (r.Quick) giveUp = true; else r.Hopeless = true;
         }
 
         /// <summary>Přečte nebo zapíše jeden úsek. Vrací false, když test nemůže pokračovat.</summary>
@@ -457,7 +526,8 @@ namespace TotalDiskTest
 
             // Rychlost v jednotlivých blocích mapy
             if (firstCell != accCell) { accCell = firstCell; accBytes = 0; accSeconds = 0; }
-            if (countSpeed) { accBytes += n; accSeconds += sec; }
+            // Pomalý úsek se započte vždy, i když je ve vzorku první – jinak by blok v grafu rychlosti chyběl.
+            if (countSpeed || state == BlockState.Slow) { accBytes += n; accSeconds += sec; }
             if (accSeconds > 0)
             {
                 float mbps = (float)(accBytes / accSeconds / 1e6);
@@ -465,6 +535,12 @@ namespace TotalDiskTest
             }
 
             r.DoneBytes += n;
+            if (!r.Quick && !r.Hopeless)
+            {
+                // Úplný test na velkém disku by na vyhodnocení po blocích mapy čekal hodiny, proto se hlídají i jednotlivé úseky.
+                long problems = r.SlowChunks + r.BadChunks;
+                if (problems >= 100 && problems * 10 * r.ChunkBytes >= r.DoneBytes) r.Hopeless = true;
+            }
             windowBytes += n;
             if (window.ElapsedMilliseconds >= 1000)
             {

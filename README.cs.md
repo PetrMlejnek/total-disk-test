@@ -44,6 +44,17 @@ Průběh se kreslí jako mapa 2 500 bloků:
 
 Pod mapou je graf rychlosti podél disku, od začátku po konec.
 
+### Když je disk zjevně vadný
+
+Vadnému disku může odpověď na jediný požadavek trvat mnoho sekund, takže test, který by čekal na každý úsek, by běžel hodiny. Program vás nenechá čekat na výsledek, který už je jasný:
+
+- Rychlý test čtení přeskočí zbytek vzorku, jakmile je některý jeho úsek pomalý nebo nečitelný.
+- Rychlý test **skončí sám**, když je pomalá nebo chybná aspoň polovina dosud prošlých bloků (a nejméně 20 z nich), nebo když je 50 bloků chybných. Výsledek pak říká, že disk je vadný, nebo špatně připojený.
+- Úplný test běží dál, protože jste chtěli celý povrch, ale upozorní, že výsledek už je jasný a test můžete zastavit.
+- Když běží oba testy po sobě a test čtení skončí předčasně, test zápisu se nespustí.
+
+Před každým testem a po něm si program také poznamená počitadla chyb ze SMART (přemapované, čekající a neopravitelné sektory, neopravitelné chyby, u NVMe chyby integrity dat). Pokud se některé během testu zvýšilo, výsledek to uvede.
+
 ### Test čtení
 
 Čte data a hlásí místa, která nejdou přečíst nebo odpovídají pomalu. Na disku nic nemění a funguje i na disku, ze kterého běží Windows.
@@ -72,7 +83,7 @@ Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x,
 ## Jak disk zkontrolovat
 
 1. Vyberte disk a podívejte se na **Stav disku**. Špatný znamená, že disk nemáte používat na nic, na čem vám záleží.
-2. Spusťte **rychlý test čtení**. Červené bloky nebo hodně oranžových znamenají poškozený disk.
+2. Spusťte **rychlý test čtení**. Červené bloky nebo hodně oranžových znamenají poškozený disk. Když test skončí sám předčasně, je disk vadný, nebo špatně připojený: zkuste jednou jiný kabel, rámeček nebo port, a pokud je výsledek stejný, disk přestaňte používat.
 3. Když je rychlý test čistý a chcete mít jistotu, spusťte **úplný test čtení**.
 4. U prázdného disku, nebo disku, který stejně budete mazat, je nejdůkladnější kontrolou **test zápisu**.
 
@@ -84,7 +95,7 @@ Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x,
 
 - **Dobrý**: SMART nehlásí žádný problém.
 - **Pozor**: disk ještě funguje, ale jeví známky opotřebení nebo poškození. Příklady: přemístěné nebo čekající sektory na pevném disku, neopravitelné chyby, SSD se zbývající životností 10 % nebo méně, chyby média u disku NVMe. Zálohujte data a počítejte s výměnou.
-- **Špatný**: kritický atribut dosáhl meze stanovené výrobcem, nebo disk NVMe hlásí kritické varování. Na disk se přestaňte spoléhat.
+- **Špatný**: kritický atribut dosáhl meze stanovené výrobcem, SSD zbývá 5 % životnosti nebo méně, nebo disk NVMe hlásí kritické varování. Na disk se přestaňte spoléhat.
 - **Neznámý**: disk nebo jeho adaptér USB data SMART neposkytuje.
 
 **Co je dobré vědět**
@@ -122,13 +133,15 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 
 | Oblast | Stav |
 |---|---|
-| SMART, teplota a vytížení u SSD NVMe a u pevného disku SATA v doku USB 3 | Ověřeno na skutečných discích |
+| SMART, teplota a vytížení u SSD NVMe a u pevného disku SATA i SSD SATA připojených přes USB 3 | Ověřeno na skutečných discích |
 | Rychlý test čtení na SSD NVMe a na pevném disku | Ověřeno na skutečných discích |
+| Předčasné ukončení rychlého testu čtení na vadném disku | Ověřeno na skutečném opotřebovaném SSD SATA: test skončil sám asi po minutě, jinak by běžel hodiny |
+| Předčasné ukončení rychlého testu zápisu, upozornění během úplného testu, hlášení počitadel SMART, která se během testu zvýšila | Ověřeno na zkušebním souboru a na vymyšlených datech, ne na skutečném vadném disku |
 | Rychlý test zápisu na pevném disku | Ověřeno na skutečném disku |
 | Test zápisu s ověřením zpětným čtením (režim SSD) | Ověřeno na zkušebním souboru, včetně odhalení záměrně poškozených dat |
 | Test zápisu na skutečném SSD včetně příkazu TRIM | Zatím neověřeno |
 | Úplné testy přes celý skutečný disk | Zatím neověřeno |
-| Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno jen na vymyšlených datech, ne na skutečných SSD SATA |
+| Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung); ostatní výrobci jen na vymyšlených datech |
 | Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
 | Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |
 

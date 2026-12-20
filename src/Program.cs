@@ -23,6 +23,7 @@ namespace TotalDiskTest
         public string Lang;           // --lang cs|en: jazyk rozhraní pro toto spuštění (jinak uložená volba nebo jazyk Windows)
         public bool SwitchLang;       // --switchlang: po prodlevě --shotdelay přepnout jazyk (zkouška přepínání)
         public int ThrottleMs;        // --throttle ms: zpomalit test
+        public int SlowMs = -1;       // --slowms ms: od kolika ms se úsek počítá jako pomalý (0 = každý; zkouška chování na vadném disku)
         public string AutoStart;      // --autostart read|write|both
         public bool Full;             // --full: úplný test místo rychlého
         public string EraseSerial;    // --erase-serial S/N: povolit automatický zápis na skutečný disk s tímto sériovým číslem
@@ -60,6 +61,7 @@ namespace TotalDiskTest
                     case "--doneshot": o.DoneShot = next; i++; break;
                     case "--disk": if (int.TryParse(next, out n)) o.Disk = n; i++; break;
                     case "--throttle": if (int.TryParse(next, out n)) o.ThrottleMs = n; i++; break;
+                    case "--slowms": if (int.TryParse(next, out n)) o.SlowMs = n; i++; break;
                     case "--tab": if (int.TryParse(next, out n)) o.Tab = n; i++; break;
                     case "--shotdelay": if (int.TryParse(next, out n)) o.ShotDelayMs = n; i++; break;
                 }
@@ -203,7 +205,7 @@ namespace TotalDiskTest
             {
                 sb.AppendLine(Lbl("Model", "Model") + d.Model);
                 sb.AppendLine(Lbl("Sériové číslo", "Serial number") + d.Serial);
-                sb.AppendLine(Lbl("Firmware", "Firmware") + d.Firmware);
+                sb.AppendLine(Lbl("Firmware", "Firmware") + (d.Firmware.Length > 0 ? d.Firmware : NotAvailable));
                 sb.AppendLine(Lbl("Typ", "Type") + d.KindName);
                 sb.AppendLine(Lbl("Rozhraní", "Interface") + d.InterfaceName +
                               (d.Usb != null && d.Usb.IsSlow ? L.T("  (POMALÉ – testy potrvají zbytečně dlouho)", "  (SLOW – tests will take needlessly long)") : ""));
@@ -225,12 +227,13 @@ namespace TotalDiskTest
             }
             if (!s.Available) return;
             sb.AppendLine();
-            sb.AppendLine("  ID  " + L.T("Atribut", "Attribute").PadRight(66) + L.T("Hodn. Nejh.  Práh  ", "Value Worst   Thr  ") +
+            int nameWidth = 40;      // sloupec se přizpůsobí nejdelšímu názvu, aby žádný nebyl useknutý
+            foreach (SmartAttr a in s.Attrs) nameWidth = Math.Max(nameWidth, a.Name.Length + 1);
+            sb.AppendLine("  ID  " + L.T("Atribut", "Attribute").PadRight(nameWidth) + L.T("Hodn. Nejh.  Práh  ", "Value Worst   Thr  ") +
                           L.T("Naměřený údaj", "Raw value").PadLeft(18) + L.T("  Stav", "  Status"));
             foreach (SmartAttr a in s.Attrs)
             {
-                string name = a.Name.Length > 65 ? a.Name.Substring(0, 65) : a.Name;
-                sb.AppendLine("  " + (a.Id >= 0 ? a.Id.ToString("X2") : "  ") + "  " + name.PadRight(66) +
+                sb.AppendLine("  " + (a.Id >= 0 ? a.Id.ToString("X2") : "  ") + "  " + a.Name.PadRight(nameWidth) +
                               (a.Value >= 0 ? a.Value.ToString() : "").PadLeft(5) + " " +
                               (a.Worst >= 0 ? a.Worst.ToString() : "").PadLeft(5) + " " +
                               (a.Threshold >= 0 ? a.Threshold.ToString() : "").PadLeft(5) + "  " +
@@ -247,12 +250,15 @@ namespace TotalDiskTest
             sb.AppendLine(new string('-', title.Length));
             string state = !r.Finished ? L.T("probíhá", "running")
                          : r.FatalError != null ? L.T("selhal: ", "failed: ") + r.FatalError
+                         : r.GaveUp ? L.T("ukončen předčasně – disk je zjevně vadný (", "ended early – the disk is clearly faulty (") +
+                                      r.ProblemCells + L.T(" z ", " of ") + r.TestedCells + L.T(" prošlých bloků pomalých nebo chybných)", " tested blocks slow or bad)")
                          : r.Aborted ? L.T("přerušen", "aborted") : L.T("dokončen", "finished");
             sb.AppendLine(Lbl("Stav", "Status") + state);
             sb.AppendLine(Lbl("Spuštěn", "Started") + r.Started.ToString(L.DateTimeFormat));
             sb.AppendLine(Lbl("Trvání", "Duration") + Fmt.Duration(r.Elapsed));
             sb.AppendLine(Lbl("Prošlo", "Processed") + Fmt.Bytes(r.DoneBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
-                          (r.Quick ? L.T("  (vzorky po ", "  (samples of ") + Fmt.Bytes(r.SampleBytes) + L.T(" v ", " at ") + r.CellCount + L.T(" místech disku)", " places on the disk)") : ""));
+                          (r.Quick ? L.T("  (vzorky po ", "  (samples of ") + Fmt.Bytes(r.SampleBytes) + L.T(" v ", " at ") + r.CellCount + L.T(" místech disku)", " places on the disk)") : "") +
+                          (r.SkippedBytes > 0 ? L.T("; přeskočeno ", "; skipped ") + Fmt.Bytes(r.SkippedBytes) + L.T(" za pomalými nebo chybnými místy", " after slow or bad places") : ""));
             sb.AppendLine(Lbl("Průměrná rychlost", "Average speed") + Fmt.Speed(r.AverageSpeed));
             sb.AppendLine(Lbl("Chybné bloky", "Bad blocks") + r.BadChunks);
             sb.AppendLine(Lbl("Pomalé bloky", "Slow blocks") + r.SlowChunks);
