@@ -66,6 +66,24 @@ Disk na kabelu USB, v rámečku nebo v dokovací stanici může na chvíli vypad
 
 Test, při kterém se disk odpojil, se nikdy nepočítá jako bezchybný, ani když nakonec všechna místa prošla. Výsledek uvádí, kolikrát disk vypadl a kde. Příčinou může být disk, ale stejně dobře jeho připojení, proto test zopakujte s jiným kabelem, rámečkem nebo portem.
 
+### Opakování pomalých a chybných bloků
+
+Když test skončí s několika pomalými nebo chybnými bloky, nemusíte ho pouštět celý znovu. Tlačítko **Zopakovat pomalé a chybné bloky** zopakuje test jen na místech, která dokončený test označil. Číslo na tlačítku říká, kolik jich je.
+
+- Patří k testu, který je vidět v mapě (**Zobrazit mapu: čtení / zápisu**, pod mapou), a je to stejný druh testu: po testu čtení čte, po testu zápisu zapisuje. Opakovaný zápis žádá stejné potvrzení jako test zápisu a stejně jako on zruší všechny oddíly.
+- Každé místo se zkusí třikrát a počítá se nejhorší výsledek. Místo, které selže, se dál nezkouší: čekání na nečitelný sektor trvá dlouho a výsledek už je jasný. Na SSD každý pokus zapíše jinak označená data, přečte je zpět a porovná.
+- Mapa si ponechá zbytek původního testu a překreslí jen opakované bloky. Ve zprávě je původní test i opakování.
+- Když jsou některá místa pomalá nebo chybná znovu, tlačítko zůstane k dispozici pro další kolo.
+
+| Výsledek opakování | Co znamená |
+|---|---|
+| Všechna místa prošla a první test je našel jen jako pomalá | Nejspíš šlo o chvilkové zdržení (disk nebo počítač měl práci), ne o vadné místo. |
+| Znovu pomalé na stejném místě | Disk tam má nejspíš slabé místo. Sledujte SMART a mějte zálohu. |
+| Znovu chybné | Disk není spolehlivý. |
+| Teď prošlo, ale první test tam hlásil chybu | Místo, které jednou selže a jindy projde, je nestabilní. Na disk se nespoléhejte. |
+
+Program si místa pamatuje (nejvýš 5 000 na jeden test) jen po dobu, kdy zůstává vybraný stejný disk. Zapomene je, když vyberete jiný disk, načtete seznam disků znovu nebo program zavřete.
+
 ### Test čtení
 
 Čte data a hlásí místa, která nejdou přečíst nebo odpovídají pomalu. Na disku nic nemění a funguje i na disku, ze kterého běží Windows.
@@ -99,6 +117,7 @@ Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x,
 2. Spusťte **rychlý test čtení**. Červené bloky nebo hodně oranžových znamenají poškozený disk. Když test skončí sám předčasně, je disk vadný, nebo špatně připojený: zkuste jednou jiný kabel, rámeček nebo port, a pokud je výsledek stejný, disk přestaňte používat.
 3. Když je rychlý test čistý a chcete mít jistotu, spusťte **úplný test čtení**.
 4. U prázdného disku, nebo disku, který stejně budete mazat, je nejdůkladnější kontrolou **test zápisu**.
+5. Když test skončí jen s několika pomalými nebo chybnými bloky, zjistěte tlačítkem **Zopakovat pomalé a chybné bloky**, jestli se opakují.
 
 **Uložit zprávu…** zapíše textovou zprávu s údaji o disku, atributy SMART a výsledky testů.
 
@@ -168,6 +187,7 @@ Jde o ranou verzi. Co je zatím ověřeno a co ne:
 | Úplný test zápisu přes celý skutečný disk | Ověřeno na skutečném pevném disku 160 GB: celý povrch se zapsal za 1 h 42 min bez chyby (režim pevného disku, tedy bez ověření zpětným čtením) |
 | Životnost a zapsaná data u SSD SATA (význam těchto atributů se u výrobců liší) | Ověřeno na dvou skutečných SSD SATA (Kingston a Samsung určený výrobcům počítačů, který oba údaje hlásí jinak než běžně prodávané disky Samsung). U třetího (2-Power) se životnost určuje nepřímo a jednotka zapsaných dat byla změřena úplným testem zápisu, viz níže. Ostatní výrobci jen na vymyšlených datech |
 | Pokračování testu poté, co se disk odpojí a vrátí | Ověřeno jen na simulovaném odpojení: na zkušebních souborech (test čtení, test zápisu, test zápisu s ověřením zpětným čtením, disk, který se nevrátí, disk, který se vrátí s jiným obsahem) a v rychlém testu čtení dvou skutečných vnitřních disků (SSD NVMe a pevný disk SATA), kde se opětovné nalezení disku a kontrola jeho obsahu prováděly na skutečném hardwaru. Skutečné odpojení disku na USB s touto verzí zatím vidět nebylo. |
+| Opakování pomalých a chybných bloků | Ověřeno jen na zkušebních souborech se simulovanými pomalými a chybnými místy: test čtení, test zápisu, test zápisu s ověřením čtením, opakování zastavené v půlce, odpojení disku během opakování, opakování opakování. Na skutečném disku se skutečnými pomalými nebo chybnými bloky zatím nevyzkoušeno. |
 | Odkazy na spodním řádku okna (aktualizace, web projektu, podpora autora) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
 | Upozornění na USB 2.0 na skutečném pomalém portu | Zatím neověřeno, jen simulováno |
 | Windows 10, měřítko zobrazení jiné než 100 % | Zatím neověřeno |

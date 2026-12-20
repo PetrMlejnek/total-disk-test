@@ -37,6 +37,8 @@ namespace TotalDiskTest
         public bool SimDropTwice;     // --simdroptwice: disk se „odpojí“ i při opakovaném pokusu na stejném místě
         public bool SimDropGone;      // --simdropgone: „odpojený“ disk se už nevrátí
         public int ReturnWait;        // --returnwait s: jak dlouho čekat na návrat odpojeného disku (jinak 60 s)
+        public bool AutoRetest;       // --autoretest: po automaticky spuštěném testu hned zopakovat jeho pomalá a chybná místa
+        public bool SimRetest;        // --simretest: umělé chyby (--simulate) vkládat i při opakování, takže se místa projeví znovu
 
         public static Options Parse(string[] a)
         {
@@ -57,6 +59,8 @@ namespace TotalDiskTest
                     case "--full": o.Full = true; break;
                     case "--exit": o.ExitAfterShot = true; break;
                     case "--exitdone": o.ExitWhenDone = true; break;
+                    case "--autoretest": o.AutoRetest = true; break;
+                    case "--simretest": o.SimRetest = true; break;
                     case "--simdroptwice": o.SimDropTwice = true; break;
                     case "--simdropgone": o.SimDropGone = true; break;
                     case "--returnwait": if (int.TryParse(next, out n)) o.ReturnWait = n; i++; break;
@@ -270,6 +274,13 @@ namespace TotalDiskTest
         static void AppendTest(StringBuilder sb, TestResult r)
         {
             if (r == null) return;
+            if (r.IsRetest)
+            {
+                // Opakovaný test nahrazuje v okně test, ze kterého vychází; ve zprávě zůstávají oba, původní první.
+                AppendTest(sb, r.RetestOf);
+                AppendRetest(sb, r);
+                return;
+            }
             string title = r.Title;
             sb.AppendLine(title);
             sb.AppendLine(new string('-', title.Length));
@@ -293,6 +304,32 @@ namespace TotalDiskTest
                 sb.AppendLine(Lbl("Ověření čtením", "Read-back check") + L.T("porovnáno ", "compared ") + Fmt.Bytes(r.VerifyBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
                               L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors +
                               (r.VerifySpeed > 0 ? L.T(", průměrně ", ", average ") + Fmt.Speed(r.VerifySpeed) : ""));
+            if (r.Note != null) sb.AppendLine(Lbl("Poznámka", "Note") + r.Note);
+            sb.AppendLine();
+        }
+
+        /// <summary>Opakování pomalých a chybných bloků předchozího testu.</summary>
+        static void AppendRetest(StringBuilder sb, TestResult r)
+        {
+            string title = r.Title + L.T(" (jen pomalé a chybné bloky)", " (slow and bad blocks only)");
+            sb.AppendLine(title);
+            sb.AppendLine(new string('-', title.Length));
+            string state = !r.Finished ? L.T("probíhá", "running")
+                         : r.FatalError != null ? L.T("selhal: ", "failed: ") + r.FatalError
+                         : r.Aborted ? L.T("přerušen", "aborted") : L.T("dokončen", "finished");
+            sb.AppendLine(Lbl("Stav", "Status") + state);
+            sb.AppendLine(Lbl("Spuštěn", "Started") + r.Started.ToString(L.DateTimeFormat));
+            sb.AppendLine(Lbl("Trvání", "Duration") + Fmt.Duration(r.Elapsed));
+            sb.AppendLine(Lbl("Opakované bloky", "Blocks retested") + r.RetestSpots.Length +
+                          L.T(" (v předchozím testu pomalé: ", " (in the previous test slow: ") + r.RetestWasSlow + L.T(", chybné: ", ", bad: ") + r.RetestWasBad +
+                          L.T("), každý zkoušen až ", "), each tried up to ") + TestResult.RetestPasses + L.T("×", " times"));
+            int untried = r.RetestCount(BlockState.None);
+            sb.AppendLine(Lbl("Výsledek", "Result") + L.T("v pořádku ", "OK ") + r.RetestCount(BlockState.Ok) + L.T(", pomalé ", ", slow ") + r.RetestCount(BlockState.Slow) +
+                          L.T(", chybné ", ", bad ") + r.RetestCount(BlockState.Bad) + (untried > 0 ? L.T(", nezkoušené ", ", not tried ") + untried : ""));
+            if (r.DropoutCount > 0)
+                sb.AppendLine(Lbl("Odpojení disku", "Disconnections") + r.DropoutCount + L.T(" (pozice: ", " (positions: ") + r.DropoutPlaces + ")");
+            if (r.Verify)
+                sb.AppendLine(Lbl("Ověření čtením", "Read-back check") + L.T("neshody a chyby čtení: ", "mismatches and read errors: ") + r.VerifyErrors);
             if (r.Note != null) sb.AppendLine(Lbl("Poznámka", "Note") + r.Note);
             sb.AppendLine();
         }

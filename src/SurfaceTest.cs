@@ -32,6 +32,14 @@ namespace TotalDiskTest
         public double Seconds;      // jak dlouho byl disk pryč
     }
 
+    /// <summary>Místo, které test označil jako pomalé nebo chybné. Podle těchto míst se dá test zopakovat jen na nich.</summary>
+    internal struct ProblemSpot
+    {
+        public long Offset;
+        public int Length;
+        public byte State;          // BlockState.Slow nebo BlockState.Bad
+    }
+
     /// <summary>Průběh a výsledek jednoho testu povrchu. Zapisuje pracovní vlákno, čte okno programu.</summary>
     internal sealed class TestResult
     {
@@ -112,6 +120,60 @@ namespace TotalDiskTest
             }
         }
 
+        // Pomalá a chybná místa, aby šel test zopakovat jen na nich. Plní pracovní vlákno, okno čte pod zámkem.
+        public const int MaxProblems = 5000;
+        public readonly List<ProblemSpot> Problems = new List<ProblemSpot>();
+        public int ProblemsMissed;                  // místa, která se už do seznamu nevešla
+
+        public void AddProblem(long offset, int length, byte state)
+        {
+            lock (Problems)
+            {
+                if (Problems.Count >= MaxProblems) { ProblemsMissed++; return; }
+                ProblemSpot s;
+                s.Offset = offset; s.Length = length; s.State = state;
+                Problems.Add(s);
+            }
+        }
+
+        /// <summary>Počet různých míst, která test označil jako pomalá nebo chybná (a zná jejich polohu).</summary>
+        public int ProblemSpotCount
+        {
+            get
+            {
+                HashSet<long> seen = new HashSet<long>();
+                lock (Problems)
+                    foreach (ProblemSpot s in Problems) seen.Add(s.Offset);
+                return seen.Count;
+            }
+        }
+
+        // Opakovaný test: projde jen pomalá a chybná místa předchozího testu.
+        /// <summary>Kolikrát se každé místo při opakování zkusí; počítá se nejhorší výsledek.</summary>
+        public const int RetestPasses = 3;
+        public readonly TestResult RetestOf;        // test, jehož pomalá a chybná místa se opakují; null = běžný test
+        public readonly ProblemSpot[] RetestSpots;  // opakovaná místa seřazená podle polohy na disku
+        public readonly byte[] RetestNow;           // nejhorší výsledek každého místa při opakování; None = ještě se nezkoušelo
+        public readonly int RetestWasSlow, RetestWasBad;    // kolik z nich bylo v předchozím testu pomalých a kolik chybných
+        public volatile int RetestPass, RetestIndex;        // kolikátý pokus a kolikáté místo právě běží (od 1)
+        public bool IsRetest { get { return RetestOf != null; } }
+
+        /// <summary>Kolik opakovaných míst dopadlo daným způsobem (BlockState).</summary>
+        public int RetestCount(byte state)
+        {
+            int n = 0;
+            if (RetestNow != null)
+                foreach (byte b in RetestNow) if (b == state) n++;
+            return n;
+        }
+
+        /// <summary>Blok mapy, do kterého patří daná pozice na disku.</summary>
+        public int CellOf(long pos)
+        {
+            if (TotalBytes <= 0) return 0;
+            return (int)Math.Max(0, Math.Min(CellCount - 1, pos * CellCount / TotalBytes));
+        }
+
         /// <summary>Rychlý test se vzdá, když je vadná aspoň polovina z nejméně tolika prošlých bloků…</summary>
         public const int GiveUpMinCells = 20;
         /// <summary>…nebo když je nečitelných bloků aspoň tolik.</summary>
@@ -153,6 +215,48 @@ namespace TotalDiskTest
             WorkBytes = totalBytes;
         }
 
+        /// <summary>
+        /// Opakovaný test: stejný druh testu jako <paramref name="of"/>, ale jen na místech, která v něm byla pomalá
+        /// nebo chybná. Mapa začíná jako kopie mapy původního testu; bloky s opakovanými místy jsou v ní zatím
+        /// netestované a obarví je až výsledek opakování. Graf rychlosti zůstává z původního testu.
+        /// </summary>
+        public TestResult(TestResult of)
+        {
+            RetestOf = of;
+            Kind = of.Kind;
+            Quick = of.Quick;
+            Ssd = of.Ssd;
+            Verify = of.Verify;
+            TotalBytes = of.TotalBytes;
+            CellCount = of.CellCount;
+            ChunkBytes = of.ChunkBytes;
+            SampleBytes = of.SampleBytes;
+            Cells = (byte[])of.Cells.Clone();
+            CellSpeed = (float[])of.CellSpeed.Clone();
+            AverageSpeed = of.AverageSpeed;
+
+            // Totéž místo může být v seznamu dvakrát (pomalý zápis a pak neshoda při ověření); počítá se jednou, s horším stavem.
+            SortedDictionary<long, ProblemSpot> byPos = new SortedDictionary<long, ProblemSpot>();
+            lock (of.Problems)
+                foreach (ProblemSpot s in of.Problems)
+                {
+                    ProblemSpot old;
+                    if (!byPos.TryGetValue(s.Offset, out old) || old.State < s.State) byPos[s.Offset] = s;
+                }
+            RetestSpots = new ProblemSpot[byPos.Count];
+            byPos.Values.CopyTo(RetestSpots, 0);
+            RetestNow = new byte[RetestSpots.Length];
+            long work = 0;
+            foreach (ProblemSpot s in RetestSpots)
+            {
+                work += s.Length;
+                if (s.State == BlockState.Bad) RetestWasBad++; else RetestWasSlow++;
+                int last = CellOf(s.Offset + s.Length - 1);
+                for (int c = CellOf(s.Offset); c <= last; c++) Cells[c] = BlockState.None;
+            }
+            WorkBytes = work * RetestPasses;
+        }
+
         public string KindName { get { return Kind == TestKind.Read ? "čtení" : "zápisu"; } }
         public string ScopeName { get { return Quick ? L.T("Rychlý", "Quick") : L.T("Úplný", "Full"); } }
         public bool Clean { get { return Finished && !Aborted && !GaveUp && FatalError == null && BadChunks == 0 && DropoutCount == 0; } }
@@ -177,6 +281,8 @@ namespace TotalDiskTest
         {
             get
             {
+                if (IsRetest)
+                    return L.Czech ? "Opakovaný test " + KindName : (Kind == TestKind.Read ? "Read retest" : "Write retest");
                 if (L.Czech) return ScopeName + " test " + KindName;
                 return ScopeName + (Kind == TestKind.Read ? " read test" : " write test");
             }
@@ -193,7 +299,7 @@ namespace TotalDiskTest
             get
             {
                 double w = Math.Max(1, WorkBytes);
-                return Verify ? (DoneBytes + VerifyBytes) / (2 * w) : PassFraction;
+                return Verify ? Math.Min(1.0, (DoneBytes + SkippedBytes + VerifyBytes) / (2 * w)) : PassFraction;
             }
         }
     }
@@ -216,6 +322,11 @@ namespace TotalDiskTest
         public bool SimDropTwice;            // „odpojí“ se i při opakovaném pokusu na stejném místě
         public bool SimDropGone;             // a už se nevrátí
         public Action SimOnDrop;             // zavolá se ve chvíli, kdy je disk „odpojený“
+        // Vývojový režim: úseky obsahující tyto pozice dopadnou jako pomalé, respektive chybné.
+        public long[] SimSlowAt, SimBadAt;
+        public long[] SimVerifyBadAt;        // totéž při ověřovacím čtení: zapsaná data „nesouhlasí“
+
+        byte lastState;              // jak dopadl naposledy zpracovaný úsek (BlockState)
 
         DiskLock volumes;            // svazky odpojené po dobu testu zápisu
         // Otisk jednoho už prošlého úseku. Po návratu odpojeného disku se podle něj ověří, že jde o tentýž disk.
@@ -312,9 +423,11 @@ namespace TotalDiskTest
                 r.Phase = null;
                 total.Start();
                 window.Start();
-                if (r.Quick) RunQuick(); else RunFull();
+                if (r.IsRetest) RunRetest();
+                else if (r.Quick) RunQuick();
+                else RunFull();
 
-                if (r.Verify && r.FatalError == null && !Halted)
+                if (r.Verify && !r.IsRetest && r.FatalError == null && !Halted)
                 {
                     // Druhý průchod: zapsaná data přečíst a porovnat. SSD totiž vadnou buňku často
                     // přijme bez chyby při zápisu a problém se ukáže až při čtení.
@@ -490,6 +603,84 @@ namespace TotalDiskTest
         }
 
         /// <summary>
+        /// Opakovaný test: projde jen místa, která předchozí test označil jako pomalá nebo chybná. Každé zkusí
+        /// několikrát a počítá se nejhorší výsledek, protože slabé místo se nemusí projevit pokaždé. Po první
+        /// chybě se místo dál nezkouší: horší už být nemůže a čekání na nečitelný sektor trvá dlouho.
+        /// Při zápisu na SSD se po každém kole zapsaná data přečtou a porovnají.
+        /// </summary>
+        void RunRetest()
+        {
+            TestResult r = Result;
+            ProblemSpot[] spots = r.RetestSpots;
+            byte[] now = r.RetestNow;
+            try
+            {
+                for (int pass = 0; pass < TestResult.RetestPasses && !stop; pass++)
+                {
+                    r.RetestPass = pass + 1;
+                    for (int i = 0; i < spots.Length && !stop; i++)
+                    {
+                        if (now[i] == BlockState.Bad) { r.SkippedBytes += spots[i].Length; continue; }
+                        r.RetestIndex = i + 1;
+                        lastState = BlockState.None;
+                        bool go = DoChunk(spots[i].Offset, spots[i].Length, r.CellOf(spots[i].Offset), r.CellOf(spots[i].Offset + spots[i].Length - 1), true);
+                        if (lastState > now[i]) now[i] = lastState;
+                        CountRetest();
+                        if (!go) return;
+                    }
+                    if (!r.Verify || stop) continue;
+
+                    Native.FlushFileBuffers(handle);
+                    verifying = true;
+                    verifyWatch.Start();
+                    try
+                    {
+                        for (int i = 0; i < spots.Length && !stop; i++)
+                        {
+                            if (now[i] == BlockState.Bad) { r.VerifyBytes += spots[i].Length; continue; }
+                            r.RetestIndex = i + 1;
+                            lastState = BlockState.None;
+                            bool go = VerifyChunk(spots[i].Offset, spots[i].Length, r.CellOf(spots[i].Offset), r.CellOf(spots[i].Offset + spots[i].Length - 1));
+                            if (lastState > now[i]) now[i] = lastState;
+                            CountRetest();
+                            if (!go) return;
+                        }
+                    }
+                    finally
+                    {
+                        verifyWatch.Stop();
+                        verifying = false;
+                        r.Phase = null;
+                    }
+                }
+            }
+            finally
+            {
+                double vs = verifyWatch.Elapsed.TotalSeconds;
+                if (vs > 0) r.VerifySpeed = r.VerifyBytes / vs;
+                // Místo, na které nedošlo (test byl přerušen), si nechá výsledek z předchozího testu. Co je pořád
+                // pomalé nebo chybné, se zapamatuje, aby šlo opakování spustit znovu.
+                for (int i = 0; i < spots.Length; i++)
+                {
+                    byte st = now[i];
+                    if (st == BlockState.None)
+                    {
+                        st = spots[i].State;
+                        Mark(r.CellOf(spots[i].Offset), r.CellOf(spots[i].Offset + spots[i].Length - 1), st);
+                    }
+                    if (st >= BlockState.Slow) r.AddProblem(spots[i].Offset, spots[i].Length, st);
+                }
+            }
+        }
+
+        /// <summary>Počty chybných a pomalých míst při opakování: každé místo se počítá jednou, svým nejhorším výsledkem.</summary>
+        void CountRetest()
+        {
+            Result.BadChunks = Result.RetestCount(BlockState.Bad);
+            Result.SlowChunks = Result.RetestCount(BlockState.Slow);
+        }
+
+        /// <summary>
         /// Započte hotový blok mapy a rozhodne, jestli má smysl pokračovat. Rychlý test má poškozený disk
         /// rychle odhalit; jakmile je to jasné, skončí sám. Úplný test běží dál a jen na to upozorní.
         /// </summary>
@@ -520,6 +711,9 @@ namespace TotalDiskTest
                 // i disk, který data uloží jinam, než kam měl (například padělek s nepravdivou kapacitou).
                 Native.CopyMemory(buffer, PoolSlot(pos), (UIntPtr)(uint)n);
                 Marshal.WriteInt64(buffer, 0, pos);
+                // Opakovaný test zapisuje na stejné místo několikrát. Každý pokus si data označí svým číslem,
+                // jinak by ověření nepoznalo zápis, který se neprovedl (na disku by zůstala stejná data z minula).
+                if (r.IsRetest) Marshal.WriteInt64(buffer, 8, r.RetestPass);
             }
 
             bool ok;
@@ -539,6 +733,8 @@ namespace TotalDiskTest
                 if (v < 3) { ok = false; err = 23; sec = 0.3; }
                 else if (v < 12) sec = 0.9;
             }
+            if (Hits(SimBadAt, pos, n)) { ok = false; err = 23; sec = 0.3; }
+            else if (Hits(SimSlowAt, pos, n)) sec = Math.Max(sec, (SlowMs + 400) / 1000.0);
 
             byte state;
             if (!ok)
@@ -552,6 +748,8 @@ namespace TotalDiskTest
                     e.Offset = pos; e.Length = n; e.Code = err;
                     lock (r.Errors) r.Errors.Add(e);
                 }
+                if (!r.IsRetest) r.AddProblem(pos, n, state);
+                lastState = state;
                 // Chyba odpojení se sem dostane jen tehdy, když se disk odpojil i při opakovaném pokusu a pak se vrátil.
                 // Úsek zůstane chybný a test jde dál.
                 bool dropped = IsDropout(err);
@@ -578,7 +776,12 @@ namespace TotalDiskTest
             {
                 fastFailures = 0;
                 if (fpPos < 0) TakeFingerprint(pos, n);
-                if (sec * 1000.0 > SlowMs) { state = BlockState.Slow; r.SlowChunks++; }
+                if (sec * 1000.0 > SlowMs)
+                {
+                    state = BlockState.Slow;
+                    r.SlowChunks++;
+                    if (!r.IsRetest) r.AddProblem(pos, n, state);
+                }
                 else state = BlockState.Ok;
                 if (r.Kind == TestKind.Write && !firstWriteDone)
                 {
@@ -586,20 +789,24 @@ namespace TotalDiskTest
                     if (!Disk.IsImageFile) DiskPrep.UpdateProperties(handle);   // Windows zapomenou starou tabulku oddílů
                 }
             }
+            lastState = state;
             Mark(firstCell, lastCell, state);
 
-            // Rychlost v jednotlivých blocích mapy
-            if (firstCell != accCell) { accCell = firstCell; accBytes = 0; accSeconds = 0; }
-            // Pomalý úsek se započte vždy, i když je ve vzorku první – jinak by blok v grafu rychlosti chyběl.
-            if (countSpeed || state == BlockState.Slow) { accBytes += n; accSeconds += sec; }
-            if (accSeconds > 0)
+            // Rychlost v jednotlivých blocích mapy. Při opakování jen několika míst zůstává graf z původního testu.
+            if (!r.IsRetest)
             {
-                float mbps = (float)(accBytes / accSeconds / 1e6);
-                for (int c = firstCell; c <= lastCell; c++) r.CellSpeed[c] = mbps;
+                if (firstCell != accCell) { accCell = firstCell; accBytes = 0; accSeconds = 0; }
+                // Pomalý úsek se započte vždy, i když je ve vzorku první – jinak by blok v grafu rychlosti chyběl.
+                if (countSpeed || state == BlockState.Slow) { accBytes += n; accSeconds += sec; }
+                if (accSeconds > 0)
+                {
+                    float mbps = (float)(accBytes / accSeconds / 1e6);
+                    for (int c = firstCell; c <= lastCell; c++) r.CellSpeed[c] = mbps;
+                }
             }
 
             r.DoneBytes += n;
-            if (!r.Quick && !r.Hopeless)
+            if (!r.Quick && !r.Hopeless && !r.IsRetest)
             {
                 // Úplný test na velkém disku by na vyhodnocení po blocích mapy čekal hodiny, proto se hlídají i jednotlivé úseky.
                 long problems = r.SlowChunks + r.BadChunks;
@@ -613,10 +820,19 @@ namespace TotalDiskTest
                 window.Restart();
             }
             double el = total.Elapsed.TotalSeconds;
-            if (el > 0.2) r.AverageSpeed = r.DoneBytes / el;
+            if (el > 0.2 && !r.IsRetest) r.AverageSpeed = r.DoneBytes / el;
             r.Elapsed = total.Elapsed;
             if (ThrottleMs > 0) Thread.Sleep(ThrottleMs);
             return true;
+        }
+
+        /// <summary>Leží některá ze zadaných pozic v úseku? (vývojové pomůcky)</summary>
+        static bool Hits(long[] at, long pos, int n)
+        {
+            if (at == null) return false;
+            foreach (long p in at)
+                if (p >= pos && p < pos + n) return true;
+            return false;
         }
 
         IntPtr PoolSlot(long pos)
@@ -632,7 +848,8 @@ namespace TotalDiskTest
             r.CurrentCell = firstCell;
             r.Position = pos;
 
-            if (!failedWrites.Contains(pos))      // úsek, který se nepodařilo zapsat, je už započten jako chyba zápisu
+            if (failedWrites.Contains(pos)) lastState = BlockState.Bad;      // úsek, který se nepodařilo zapsat, je už započten jako chyba zápisu
+            else
             {
                 bool ok;
                 int err;
@@ -647,10 +864,12 @@ namespace TotalDiskTest
                 if (ok)
                 {
                     same = Marshal.ReadInt64(buffer, 0) == pos;
-                    if (same && n > 8)
+                    int head = 8;
+                    if (same && r.IsRetest) { same = Marshal.ReadInt64(buffer, 8) == r.RetestPass; head = 16; }      // data právě tohoto pokusu
+                    if (same && n > head)
                     {
-                        ulong rest = (ulong)(n - 8);
-                        same = Native.RtlCompareMemory(IntPtr.Add(buffer, 8), IntPtr.Add(PoolSlot(pos), 8), (UIntPtr)rest).ToUInt64() == rest;
+                        ulong rest = (ulong)(n - head);
+                        same = Native.RtlCompareMemory(IntPtr.Add(buffer, head), IntPtr.Add(PoolSlot(pos), head), (UIntPtr)rest).ToUInt64() == rest;
                     }
                 }
                 if (Simulate && same)
@@ -659,10 +878,13 @@ namespace TotalDiskTest
                     if ((hsh >> 7) % 3000 < 2) same = false;
                 }
 
+                if (Hits(SimVerifyBadAt, pos, n)) same = false;
+                lastState = same ? BlockState.Ok : BlockState.Bad;
                 if (!same)
                 {
                     r.VerifyErrors++;
                     r.BadChunks++;
+                    if (!r.IsRetest) r.AddProblem(pos, n, BlockState.Bad);
                     if (r.Errors.Count < 500)
                     {
                         TestError e = new TestError();
@@ -920,8 +1142,9 @@ namespace TotalDiskTest
                 {
                     // SSD: náhodná data označená adresou úseku
                     if (Marshal.ReadInt64(tmp, 0) != fpPos) return -1;
-                    ulong rest = (ulong)(fpLen - 8);
-                    return Native.RtlCompareMemory(IntPtr.Add(tmp, 8), IntPtr.Add(PoolSlot(fpPos), 8), (UIntPtr)rest).ToUInt64() == rest ? 1 : -1;
+                    int head = Result.IsRetest ? 16 : 8;      // při opakování je za adresou ještě číslo pokusu, které se mění
+                    ulong rest = (ulong)(fpLen - head);
+                    return Native.RtlCompareMemory(IntPtr.Add(tmp, head), IntPtr.Add(PoolSlot(fpPos), head), (UIntPtr)rest).ToUInt64() == rest ? 1 : -1;
                 }
                 for (int i = 0; i + 8 <= fpLen; i += 8)
                     if (Marshal.ReadInt64(tmp, i) != 0) return -1;      // plotnový disk: zapisovaly se nuly

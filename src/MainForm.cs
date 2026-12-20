@@ -29,7 +29,8 @@ namespace TotalDiskTest
         ChartControl chTemp, chLoad, chSpeed;
         TabControl tabs;
         RadioButton rbQuick, rbFull, rbMapRead, rbMapWrite;
-        Button btnRead, btnWrite, btnBoth, btnStop;
+        Button btnRead, btnWrite, btnBoth, btnStop, btnRetest;
+        bool autoRetestDone;                 // vývojová pomůcka --autoretest už proběhla
         Label lblNote, lblStatus;
         ProgressBar progress;
         BlockMapControl map;
@@ -78,6 +79,7 @@ namespace TotalDiskTest
             statusFont = new Font("Segoe UI", 9f);
             statusBoldFont = new Font("Segoe UI Semibold", 9.75f);
             BuildUi();
+            rbMapRead.CheckedChanged += delegate { UpdateButtons(); };     // tlačítko pro opakování patří k testu, který je vidět v mapě
 
             uiTimer = new System.Windows.Forms.Timer();
             uiTimer.Interval = 250;
@@ -394,6 +396,11 @@ namespace TotalDiskTest
             scope.Controls.Add(NewLabel(L.T("Rozsah testu:", "Test scope:")));
             scope.Controls.Add(rbQuick);
             scope.Controls.Add(rbFull);
+            // Poznámka, proč disk nejde testovat zápisem. Je tady, aby řádek tlačítek zůstal i v nejužším okně celý vidět.
+            lblNote = NewLabel("");
+            lblNote.ForeColor = Theme.Muted;
+            lblNote.Margin = new Padding(S(14), 0, 0, 0);
+            scope.Controls.Add(lblNote);
             t.Controls.Add(scope, 0, 0);
 
             FlowLayoutPanel buttons = NewFlow();
@@ -401,31 +408,21 @@ namespace TotalDiskTest
             btnWrite = NewButton(L.T("▶  Test zápisu", "▶  Write test"));
             btnBoth = NewButton(L.T("▶  Oba testy po sobě (čtení, pak zápis)", "▶  Both tests in sequence (read, then write)"));
             btnStop = NewButton(L.T("■  Zastavit", "■  Stop"));
+            btnRetest = NewButton(RetestText(0));
+            btnRetest.Margin = new Padding(S(12), 0, S(6), 0);
+            btnRetest.Enabled = false;
+            tip.SetToolTip(btnRetest, L.T("Znovu otestuje jen bloky, které test zobrazený v mapě označil jako pomalé nebo chybné.\r\nKaždý blok zkusí třikrát a počítá se nejhorší výsledek.",
+                                          "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."));
             btnRead.Click += delegate { StartTest(TestKind.Read, false, false); };
             btnWrite.Click += delegate { StartTest(TestKind.Write, false, false); };
             btnBoth.Click += delegate { StartTest(TestKind.Read, true, false); };
             btnStop.Click += delegate { StopTest(); };
-            Label mapLabel = NewLabel(L.T("Zobrazit mapu:", "Show map:"));
-            mapLabel.Margin = new Padding(S(18), 0, S(6), 0);
-            FlowLayoutPanel mapSel = new FlowLayoutPanel();
-            mapSel.AutoSize = true;
-            mapSel.WrapContents = false;
-            mapSel.Anchor = AnchorStyles.Left;
-            mapSel.Margin = Padding.Empty;
-            rbMapRead = NewRadio(L.T("čtení", "read"));
-            rbMapWrite = NewRadio(L.T("zápisu", "write"));
-            rbMapRead.Checked = true;
-            mapSel.Controls.Add(rbMapRead);
-            mapSel.Controls.Add(rbMapWrite);
-            lblNote = NewLabel("");
-            lblNote.ForeColor = Theme.Muted;
+            btnRetest.Click += delegate { StartRetest(false); };
             buttons.Controls.Add(btnRead);
             buttons.Controls.Add(btnWrite);
             buttons.Controls.Add(btnBoth);
             buttons.Controls.Add(btnStop);
-            buttons.Controls.Add(mapLabel);
-            buttons.Controls.Add(mapSel);
-            buttons.Controls.Add(lblNote);
+            buttons.Controls.Add(btnRetest);
             t.Controls.Add(buttons, 0, 1);
 
             progress = new ProgressBar();
@@ -448,10 +445,32 @@ namespace TotalDiskTest
             map.HoverChanged += OnMapHover;
             t.Controls.Add(map, 0, 4);
 
+            // Pod mapou: vlevo legenda, vpravo volba, čí mapa je vidět (testu čtení, nebo zápisu).
+            Panel legendRow = new Panel();
+            legendRow.Dock = DockStyle.Fill;
+            legendRow.Margin = Padding.Empty;
             legend = new LegendControl();
             legend.Dock = DockStyle.Fill;
             legend.Margin = Padding.Empty;
-            t.Controls.Add(legend, 0, 5);
+            FlowLayoutPanel mapSel = new FlowLayoutPanel();
+            mapSel.AutoSize = true;
+            mapSel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            mapSel.WrapContents = false;
+            mapSel.Dock = DockStyle.Right;
+            mapSel.Margin = Padding.Empty;
+            mapSel.Padding = new Padding(0, S(3), 0, 0);
+            Label mapLabel = NewLabel(L.T("Zobrazit mapu:", "Show map:"));
+            mapLabel.Margin = new Padding(0, 0, S(6), 0);
+            rbMapRead = NewRadio(L.T("čtení", "read"));
+            rbMapWrite = NewRadio(L.T("zápisu", "write"));
+            rbMapWrite.Margin = new Padding(rbMapWrite.Margin.Left, rbMapWrite.Margin.Top, 0, rbMapWrite.Margin.Bottom);
+            rbMapRead.Checked = true;
+            mapSel.Controls.Add(mapLabel);
+            mapSel.Controls.Add(rbMapRead);
+            mapSel.Controls.Add(rbMapWrite);
+            legendRow.Controls.Add(legend);       // vyplní zbytek řádku
+            legendRow.Controls.Add(mapSel);       // ukotvený vpravo
+            t.Controls.Add(legendRow, 0, 5);
 
             lblSpeedHdr = new Label();
             lblSpeedHdr.Dock = DockStyle.Fill;
@@ -904,6 +923,12 @@ namespace TotalDiskTest
             btnWrite.Enabled = writable && !running;
             btnBoth.Enabled = writable && !running;
             btnStop.Enabled = running;
+            // Opakování se týká testu, který je právě vidět v mapě.
+            TestResult shown = rbMapWrite.Checked ? writeResult : readResult;
+            int spots = shown != null && shown.Finished ? shown.ProblemSpotCount : 0;
+            btnRetest.Enabled = !running && spots > 0 && (shown.Kind == TestKind.Read ? can : writable);
+            string retestText = RetestText(spots);
+            if (btnRetest.Text != retestText) btnRetest.Text = retestText;
             rbQuick.Enabled = !running;
             rbFull.Enabled = !running;
             cbDisk.Enabled = !running;
@@ -916,6 +941,11 @@ namespace TotalDiskTest
                 else if (current.HostsProgram) note = L.T("Z tohoto disku běží program – lze jej testovat jen čtením.", "The program runs from this disk – it can only be tested by reading.");
             }
             lblNote.Text = note;
+        }
+
+        static string RetestText(int spots)
+        {
+            return L.T("↻  Zopakovat pomalé a chybné bloky", "↻  Retest slow and bad blocks") + (spots > 0 ? " (" + spots + ")" : "");
         }
 
         void SetStatus(string text, Color color, bool bold)
@@ -1010,23 +1040,66 @@ namespace TotalDiskTest
             return false;
         }
 
+        /// <summary>Totéž jako DiskStillInPlace, ale když disk na místě není, řekne to uživateli a načte seznam disků znovu.</summary>
+        bool ConfirmDiskInPlace(bool automatic)
+        {
+            if (DiskStillInPlace()) return true;
+            string moved = L.T("Vybraný disk už není tam, kde ho program naposledy viděl. Nejspíš se odpojil a znovu připojil a Windows mu daly jiné číslo. Test se proto nespustil.",
+                               "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started.");
+            if (automatic) { AutomationFailed(moved); return false; }
+            MessageBox.Show(this, moved + L.T("\r\n\r\nSeznam disků se teď načte znovu. Zkontrolujte, že je vybraný správný disk, a test spusťte ještě jednou.",
+                                              "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."),
+                            App.Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            RefreshDisks();
+            return false;
+        }
+
+        /// <summary>
+        /// Zopakuje test jen na místech, která test zobrazený v mapě označil jako pomalá nebo chybná. Je to stejný
+        /// druh testu jako původní: po testu čtení se čte, po testu zápisu se zapisuje (se stejným potvrzením).
+        /// </summary>
+        void StartRetest(bool automatic)
+        {
+            if (current == null || tester != null) return;
+            TestResult src = rbMapWrite.Checked ? writeResult : readResult;
+            if (src == null || !src.Finished) return;
+            int spots = src.ProblemSpotCount;
+            if (spots == 0) return;
+            if (!ConfirmDiskInPlace(automatic)) return;
+            if (src.Kind == TestKind.Write)
+            {
+                if (current.IsSystem || current.HostsProgram) return;
+                if (!automatic)   // automatické spuštění navazuje na test, který pojistkou už prošel
+                {
+                    using (WriteConfirmDialog dlg = new WriteConfirmDialog(current, true, false, k, spots))
+                        if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                }
+            }
+
+            runQuick = src.Quick;
+            writePending = false;
+            runResults.Clear();
+            TestResult r = new TestResult(src);
+            Log("――― " + current.Title);
+            Log(L.T("SMART před testem: ", "SMART before the test: ") + SmartSummary());
+            if (src.ProblemsMissed > 0)
+                Log(L.T("Pomalých a chybných bloků bylo víc, než kolik si program pamatuje. Opakuje se prvních ", "There were more slow and bad blocks than the program remembers. The first ") +
+                    spots + L.T(".", " are tested again."));
+            string line = L.T("Spuštěn ", "Started ") + r.TitleLower + " – " + L.T("bloků: ", "blocks: ") + spots +
+                          L.T(" (v předchozím testu pomalé: ", " (in the previous test slow: ") + r.RetestWasSlow + L.T(", chybné: ", ", bad: ") + r.RetestWasBad +
+                          L.T("), celkem ", "), ") + Fmt.Bytes(r.WorkBytes / TestResult.RetestPasses) +
+                          L.T("; každý se zkusí ", " in total; each is tried ") + TestResult.RetestPasses + L.T("×", " times");
+            if (r.Verify) line += L.T("; zapisují se náhodná data, která se poté přečtou a porovnají", "; random data is written, then read back and compared");
+            Launch(r, line);
+        }
+
         void StartTest(TestKind first, bool thenWrite, bool automatic)
         {
             if (current == null || tester != null) return;
             bool quick = rbQuick.Checked;
             bool willWrite = first == TestKind.Write || thenWrite;
 
-            if (!DiskStillInPlace())
-            {
-                string moved = L.T("Vybraný disk už není tam, kde ho program naposledy viděl. Nejspíš se odpojil a znovu připojil a Windows mu daly jiné číslo. Test se proto nespustil.",
-                                   "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started.");
-                if (automatic) { AutomationFailed(moved); return; }
-                MessageBox.Show(this, moved + L.T("\r\n\r\nSeznam disků se teď načte znovu. Zkontrolujte, že je vybraný správný disk, a test spusťte ještě jednou.",
-                                                  "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."),
-                                App.Name, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                RefreshDisks();
-                return;
-            }
+            if (!ConfirmDiskInPlace(automatic)) return;
 
             if (!automatic && !quick && current.Usb != null && current.Usb.IsSlow)
             {
@@ -1057,11 +1130,22 @@ namespace TotalDiskTest
         void BeginPhase(TestKind kind)
         {
             TestResult r = new TestResult(kind, runQuick, current.Size, MapCells, current.LogicalSector, current.IsSsd);
+            string scope = r.Quick
+                ? r.TitleLower + " – " + MapCells + L.T(" vzorků po ", " samples of ") + Fmt.Bytes(r.SampleBytes) + L.T(" (celkem ", " (total ") + Fmt.Bytes(r.WorkBytes) + ")"
+                : r.TitleLower + L.T(" – celý povrch, ", " – entire surface, ") + Fmt.Bytes(r.WorkBytes);
+            if (r.Verify) scope += L.T("; zapisují se náhodná data, která se poté přečtou a porovnají", "; random data is written, then read back and compared");
+            Launch(r, L.T("Spuštěn ", "Started ") + scope);
+        }
+
+        /// <summary>Spustí připravený test (běžný i opakovaný) a zapíše o tom řádek do protokolu.</summary>
+        void Launch(TestResult r, string startLine)
+        {
+            TestKind kind = r.Kind;
             if (kind == TestKind.Read) readResult = r; else writeResult = r;
             runResults.Add(r);
             r.SmartBefore = SmartCounters();
             SurfaceTester t = new SurfaceTester(current, r);
-            t.Simulate = opt.Simulate;
+            t.Simulate = opt.Simulate && (!r.IsRetest || opt.SimRetest);   // opakování je bez umělých chyb, pokud si je vývojář nevyžádá
             t.ThrottleMs = opt.ThrottleMs;
             if (opt.SlowMs >= 0) t.SlowMs = opt.SlowMs;
             if (opt.SimDrop != null)
@@ -1077,11 +1161,7 @@ namespace TotalDiskTest
             tester = t;
             if (kind == TestKind.Read) rbMapRead.Checked = true; else rbMapWrite.Checked = true;
             tabs.SelectedIndex = opt.Tab >= 0 ? opt.Tab : 0;
-            string scope = r.Quick
-                ? r.TitleLower + " – " + MapCells + L.T(" vzorků po ", " samples of ") + Fmt.Bytes(r.SampleBytes) + L.T(" (celkem ", " (total ") + Fmt.Bytes(r.WorkBytes) + ")"
-                : r.TitleLower + L.T(" – celý povrch, ", " – entire surface, ") + Fmt.Bytes(r.WorkBytes);
-            if (r.Verify) scope += L.T("; zapisují se náhodná data, která se poté přečtou a porovnají", "; random data is written, then read back and compared");
-            Log(L.T("Spuštěn ", "Started ") + scope);
+            Log(startLine);
             UpdateButtons();
             t.Start();
         }
@@ -1099,6 +1179,13 @@ namespace TotalDiskTest
         {
             string name = r.Title;
             if (r.Phase != null) return name + ": " + r.Phase;
+            if (r.IsRetest)
+                return name + L.T(":  blok ", ":  block ") + r.RetestIndex + L.T(" z ", " of ") + r.RetestSpots.Length +
+                       L.T(", pokus ", ", attempt ") + r.RetestPass + L.T(" z ", " of ") + TestResult.RetestPasses +
+                       L.T("   ·   pozice ", "   ·   position ") + Fmt.Bytes(r.Position) +
+                       L.T("   ·   uplynulo ", "   ·   elapsed ") + Fmt.Duration(r.Elapsed) +
+                       L.T("   ·   chybné: ", "   ·   bad: ") + r.BadChunks + L.T("   ·   pomalé: ", "   ·   slow: ") + r.SlowChunks +
+                       (r.DropoutCount > 0 ? L.T("   ·   odpojení disku: ", "   ·   disconnections: ") + r.DropoutCount : "");
             double frac = r.PassFraction;
             StringBuilder s = new StringBuilder();
             s.Append(name + ":  " + (100.0 * frac).ToString("0.0") + " %");
@@ -1240,9 +1327,12 @@ namespace TotalDiskTest
             else if (r.GaveUp) head = what + L.T(" ukončen předčasně po ", " ended early at ") + doneAt + L.T(", protože disk je zjevně vadný", " because the disk is clearly faulty");
             else if (r.Aborted) head = what + L.T(" přerušen po ", " aborted at ") + doneAt;
             else head = what + L.T(" dokončen", " finished");
-            Log(head + L.T(" – chybné bloky: ", " – bad blocks: ") + r.BadChunks + L.T(", pomalé bloky: ", ", slow blocks: ") + r.SlowChunks +
-                (r.DropoutCount > 0 ? L.T(", odpojení disku: ", ", disconnections: ") + r.DropoutCount + L.T(" (pozice: ", " (positions: ") + r.DropoutPlaces + ")" : "") +
-                L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.AverageSpeed) + L.T(", čas ", ", time ") + Fmt.Duration(r.Elapsed));
+            string dropLog = r.DropoutCount > 0 ? L.T(", odpojení disku: ", ", disconnections: ") + r.DropoutCount + L.T(" (pozice: ", " (positions: ") + r.DropoutPlaces + ")" : "";
+            if (r.IsRetest)
+                Log(head + " – " + RetestCounts(r) + dropLog + L.T(", čas ", ", time ") + Fmt.Duration(r.Elapsed));
+            else
+                Log(head + L.T(" – chybné bloky: ", " – bad blocks: ") + r.BadChunks + L.T(", pomalé bloky: ", ", slow blocks: ") + r.SlowChunks + dropLog +
+                    L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.AverageSpeed) + L.T(", čas ", ", time ") + Fmt.Duration(r.Elapsed));
             if (r.Verify && r.VerifyBytes > 0)
                 Log(L.T("Ověření zpětným čtením: porovnáno ", "Read-back check: compared ") + Fmt.Bytes(r.VerifyBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
                     L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors + L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.VerifySpeed));
@@ -1275,6 +1365,14 @@ namespace TotalDiskTest
             writePending = false;
             ShowVerdict(r);
             UpdateButtons();
+            if (opt.AutoRetest && opt.AutoStart != null && !autoRetestDone && !r.IsRetest && btnRetest.Enabled)
+            {
+                // Vývojová pomůcka: po automaticky spuštěném testu hned zopakovat jeho pomalé a chybné bloky.
+                // Jen po testu spuštěném přepínačem --autostart, který u skutečného disku prošel pojistkou --erase-serial.
+                autoRetestDone = true;
+                StartRetest(true);
+                if (tester != null) return;
+            }
             if (opt.DoneShot != null)
             {
                 // Vývojová pomůcka: po dokončení uložit snímek okna a zprávu.
@@ -1299,6 +1397,46 @@ namespace TotalDiskTest
             catch (Exception) { }
         }
 
+        /// <summary>Jak dopadly opakované bloky, například „bloků: 3, v pořádku 2, pomalé 1, chybné 0“.</summary>
+        static string RetestCounts(TestResult r)
+        {
+            int untried = r.RetestCount(BlockState.None);
+            return L.T("bloků: ", "blocks: ") + r.RetestSpots.Length + L.T(", v pořádku ", ", OK ") + r.RetestCount(BlockState.Ok) +
+                   L.T(", pomalé ", ", slow ") + r.RetestCount(BlockState.Slow) + L.T(", chybné ", ", bad ") + r.RetestCount(BlockState.Bad) +
+                   (untried > 0 ? L.T(", nezkoušené ", ", not tried ") + untried : "");
+        }
+
+        /// <summary>
+        /// Verdikt po opakování pomalých a chybných bloků. Říká, co opakování ukázalo, a nezamlčuje, co našel
+        /// předchozí test: blok, který jednou selže a podruhé projde, není totéž co blok bez nálezu.
+        /// </summary>
+        void ShowRetestVerdict(TestResult r, string notes)
+        {
+            int n = r.RetestSpots.Length;
+            int bad = r.RetestCount(BlockState.Bad), slow = r.RetestCount(BlockState.Slow);
+            string times = TestResult.RetestPasses + "×";
+            string head = L.T("Opakování pomalých a chybných bloků (", "Retest of slow and bad blocks (") + n + "): ";
+            if (r.Aborted)
+            {
+                SetStatus((bad > 0 ? "✖  " : "⚠  ") + L.T("Opakování bylo přerušeno – ", "The retest was aborted – ") + RetestCounts(r) + "." + notes, bad > 0 ? Theme.Bad : Theme.Warn, true);
+                return;
+            }
+            if (bad > 0)
+                SetStatus("✖  " + head + L.T("chybné ", "bad ") + bad + L.T(", pomalé ", ", slow ") + slow +
+                          L.T(". Chyba se na stejném místě opakuje, disk není spolehlivý.", ". The error repeats at the same place; the disk is not reliable.") + notes, Theme.Bad, true);
+            else if (slow > 0)
+                SetStatus("⚠  " + head + L.T("znovu pomalé ", "slow again ") + slow + L.T(", chybné žádné. Pomalá odezva se na stejném místě opakuje, disk tam má nejspíš slabé místo. Sledujte SMART a důležitá data mějte zálohovaná.",
+                                                                                         ", none bad. The slow response repeats at the same place, so the disk probably has a weak spot there. Keep an eye on SMART and keep important data backed up.") + notes, Theme.Warn, true);
+            else if (r.RetestWasBad > 0)
+                SetStatus("⚠  " + head + L.T("tentokrát prošly všechny (každý ", "all passed this time (each ") + times + L.T("), i ty, které předtím hlásily chybu (", "), including those that reported an error before (") + r.RetestWasBad +
+                          L.T("). Blok, který jednou selže a jindy projde, je nestabilní – na disk se nespoléhejte a sledujte SMART.", "). A block that fails once and passes another time is unstable – do not rely on the disk and keep an eye on SMART.") + notes, Theme.Warn, true);
+            else if (notes.Length > 0)
+                SetStatus("⚠  " + head + L.T("tentokrát prošly všechny bez zpoždění (každý ", "all passed without delay this time (each ") + times + ")." + notes, Theme.Warn, true);
+            else
+                SetStatus("✔  " + head + L.T("tentokrát prošly všechny bez zpoždění (každý ", "all passed without delay this time (each ") + times +
+                          L.T("). Pomalá odezva v předchozím testu byla nejspíš chvilkové zdržení, ne vadné místo na disku.", "). The slow response in the previous test was most likely a momentary delay, not a faulty spot on the disk."), Theme.Good, true);
+        }
+
         void ShowVerdict(TestResult last)
         {
             if (last.FatalError != null)
@@ -1315,6 +1453,11 @@ namespace TotalDiskTest
             string smartNote = worse != null ? L.T(" Během testu se navíc zhoršily údaje SMART: ", " In addition, SMART data got worse during the test: ") + worse + "." : "";
             string cause = L.T(" Disk je vadný, nebo je špatně připojený (kabel, rámeček, port).", " The disk is faulty or badly connected (cable, enclosure, port).");
 
+            if (last.IsRetest)
+            {
+                ShowRetestVerdict(last, dropNote + smartNote);
+                return;
+            }
             if (last.GaveUp)
             {
                 string why = last.BadCells >= TestResult.GiveUpBadCells
@@ -1438,6 +1581,7 @@ namespace TotalDiskTest
                 progress.Value = Math.Max(0, Math.Min(1000, (int)(last.Progress * 1000)));
                 ShowVerdict(last);
             }
+            UpdateButtons();      // výsledky jsou zpět, takže může být k dispozici i opakování pomalých a chybných bloků
         }
 
         void AutomationFailed(string reason)

@@ -64,6 +64,24 @@ A disk on a USB cable, in an enclosure or in a dock can drop out for a moment an
 
 A test during which the disk disconnected never counts as clean, even when every place passed in the end. The result says how many times the disk dropped out and where. The cause may be the disk, but just as well its connection, so repeat the test with another cable, enclosure or port.
 
+### Retesting slow and bad blocks
+
+When a test ends with a few slow or bad blocks, you do not have to run it all again. The **Retest slow and bad blocks** button repeats the test only at the places the finished test marked. The number on the button says how many there are.
+
+- It belongs to the test shown in the map (**Show map: read / write**, under the map) and is the same kind of test: after a read test it reads, after a write test it writes. A write retest asks for the same confirmation as a write test and, like it, removes all partitions.
+- Each place is tried three times and the worst result counts. A place that fails is not tried again: waiting for an unreadable sector takes long, and the result is already clear. On an SSD every attempt writes differently marked data, reads it back and compares it.
+- The map keeps the rest of the original test and repaints only the retested blocks. The report contains both the original test and the retest.
+- If some places are slow or bad again, the button stays available for another round.
+
+| Result of the retest | What it means |
+|---|---|
+| All places passed, and the first test found them only slow | Most likely a momentary delay (the disk or the computer was busy), not a faulty spot. |
+| Slow again at the same place | The disk probably has a weak spot there. Keep an eye on SMART and keep a backup. |
+| Bad again | The disk is not reliable. |
+| Passed now, but the first test reported an error there | A place that fails once and passes another time is unstable. Do not rely on the disk. |
+
+The program remembers the places (up to 5,000 per test) only while the disk stays selected. They are forgotten when you select another disk, reload the list of disks or close the program.
+
 ### Read test
 
 Reads the data and reports places that cannot be read or that respond slowly. It changes nothing on the disk and also works on the disk Windows runs from.
@@ -97,6 +115,7 @@ Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, whic
 2. Run the **quick read test**. Red blocks or many orange ones mean the disk is damaged. If the test ends early by itself, the disk is faulty or badly connected: try another cable, enclosure or port once, and if the result is the same, stop using the disk.
 3. If the quick test is clean and you want to be sure, run the **full read test**.
 4. For an empty disk, or one you are about to wipe anyway, the **write test** is the most thorough check.
+5. If a test ends with only a few slow or bad blocks, use **Retest slow and bad blocks** to see whether they repeat.
 
 **Save report…** writes a text report with the disk's details, SMART attributes and test results.
 
@@ -166,6 +185,7 @@ This is an early version. What has been checked so far, and what has not:
 | Full write test over a whole real disk | Checked on a real 160 GB hard disk: the whole surface was written in 1 h 42 min without an error (hard disk mode, so without read-back comparison) |
 | SSD life and total written on SATA SSDs (the meaning of these attributes differs between manufacturers) | Checked on two real SATA SSDs (a Kingston and a Samsung made for PC manufacturers, which reports both values differently from retail Samsung disks). On a third one (2-Power) life remaining is worked out indirectly and the unit of total written was measured with a full write test, see below. Other manufacturers only against made-up data |
 | Continuing a test after the disk disconnects and returns | Checked with simulated disconnections only: on test image files (read test, write test, write test with read-back comparison, a disk that does not return, a disk that returns with different contents) and in quick read tests of two real internal disks (an NVMe SSD and a SATA hard disk), where finding the disk again and checking its contents ran against real hardware. A real disconnection of a USB disk has not been seen with this version yet. |
+| Retest of slow and bad blocks | Checked on test image files with simulated slow and bad places only: read test, write test, write test with read-back comparison, a retest stopped halfway, a disconnection during a retest, a retest of a retest. Not tried on a real disk with real slow or bad blocks yet. |
 | Links in the bottom line of the window (updates, project page, support) | Appearance checked. Opening them in a browser has not been tried yet. |
 | USB 2.0 warning on a real slow port | Not checked yet, only simulated |
 | Windows 10, display scaling other than 100 % | Not checked yet |

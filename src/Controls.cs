@@ -338,7 +338,8 @@ namespace TotalDiskTest
     /// <summary>Potvrzení testu zápisu, který smaže data.</summary>
     internal sealed class WriteConfirmDialog : Form
     {
-        public WriteConfirmDialog(DiskInfo d, bool quick, bool afterRead, float k)
+        /// <param name="retestSpots">Opakovaný test: kolik pomalých a chybných bloků se přepíše; 0 = běžný test zápisu.</param>
+        public WriteConfirmDialog(DiskInfo d, bool quick, bool afterRead, float k, int retestSpots = 0)
         {
             Text = L.T("Test zápisu – potvrzení", "Write test – confirmation");
             Font = new Font("Segoe UI", 9f);
@@ -369,14 +370,18 @@ namespace TotalDiskTest
                   (d.Serial.Length > 0 ? L.T("   ·   sériové číslo: ", "   ·   serial number: ") + d.Serial : "") +
                   L.T("\r\nSvazky na disku: ", "\r\nVolumes on the disk: ") + d.VolumeList;
             text += "\r\n\r\n";
+            string partial = retestSpots > 0
+                ? L.T("Opakovaný test přepíše jen bloky, které byly při předchozím testu pomalé nebo chybné (", "The retest overwrites only the blocks that were slow or bad in the previous test (") + retestSpots +
+                  L.T("), ale i tak zruší všechny oddíly a souborový systém. Data na disku budou ztracena.", "), but it still removes all partitions and the file system. The data on the disk will be lost.")
+                : L.T("Rychlý test přepíše jen vzorky rozložené po celém disku, ale i tak zruší všechny oddíly a souborový systém. Data na disku budou ztracena.", "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost.");
             if (d.IsSsd)
                 text += (quick
-                    ? L.T("Rychlý test přepíše jen vzorky rozložené po celém disku, ale i tak zruší všechny oddíly a souborový systém. Data na disku budou ztracena.", "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost.")
+                    ? partial
                     : L.T("Budou zrušeny všechny oddíly a celý disk bude přepsán. Data nepůjde obnovit. Úplný zápis spotřebuje jeden přepisovací cyklus SSD z několika set až tisíců, které disk vydrží.", "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take.")) +
                     L.T("\r\n\r\nNa SSD se zapisují náhodná data, která se hned poté přečtou a porovnají. Nakonec se celý disk uvolní příkazem TRIM.", "\r\n\r\nOn an SSD, random data is written and then immediately read back and compared. Finally the whole disk is released with the TRIM command.");
             else
                 text += quick
-                    ? L.T("Rychlý test přepíše jen vzorky rozložené po celém disku, ale i tak zruší všechny oddíly a souborový systém. Data na disku budou ztracena.", "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost.")
+                    ? partial
                     : L.T("Budou zrušeny všechny oddíly a celý povrch disku bude přepsán nulami. Data nepůjde obnovit.", "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered.");
             text += L.T("\r\n\r\nPo testu bude disk prázdný. Před dalším použitím jej inicializujte a naformátujte ve Správě disků.", "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management.");
             if (afterRead) text += L.T("\r\n\r\nNejprve proběhne test čtení, zápis začne automaticky po něm.", "\r\n\r\nThe read test runs first; the write test starts automatically after it.");

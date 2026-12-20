@@ -86,6 +86,8 @@ Development options:
 | `--simdroptwice` | With `--simdrop`: the disk drops out again when the place is retried, so the place ends as bad |
 | `--simdropgone` | With `--simdrop`: the disk does not return, so the test ends after the wait |
 | `--returnwait <s>` | Sets how long a test waits for a disconnected disk to return (default 60) |
+| `--autoretest` | With `--autostart`: when the test finishes with slow or bad blocks, retests them right away, as the **Retest slow and bad blocks** button would. A write retest started this way skips the confirmation dialog, like `--autostart write` does. |
+| `--simretest` | With `--simulate` and `--autoretest`: the made-up errors appear in the retest too, so the same places fail again. Without it the retest runs clean. |
 | `--disk <N>` | Preselects disk N |
 | `--tab <N>` | Opens tab N (0 = surface test, 1 = SMART, 2 = log) |
 | `--autostart read\|write\|both` | Starts a test right after launch |
