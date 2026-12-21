@@ -36,6 +36,8 @@ namespace TotalDiskTest
         BlockMapControl map;
         LegendControl legend;
         BufferedListView lvSmart;
+        List<Health> smartStates = new List<Health>();     // stav jednotlivých řádků tabulky SMART, pro barevný příznak
+        const int SmartStatusColumn = 6;
         Label lblSmartHdr;
         TextBox txtLog;
         System.Windows.Forms.Timer uiTimer;
@@ -59,7 +61,8 @@ namespace TotalDiskTest
         readonly List<TestResult> runResults = new List<TestResult>();
         readonly ToolTip tip = NewTip();
         string healthHint = "";
-        bool writePending, runQuick;
+        bool runQuick;
+        TestKind? pendingKind;      // oba testy po sobě: test, který se spustí po právě běžícím; null = žádný
         int tick;
 
         public MainForm(Options options, bool admin, SessionState restored)
@@ -421,7 +424,7 @@ namespace TotalDiskTest
                                           "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."));
             btnRead.Click += delegate { StartTest(TestKind.Read, false, false); };
             btnWrite.Click += delegate { StartTest(TestKind.Write, false, false); };
-            btnBoth.Click += delegate { StartTest(TestKind.Read, true, false); };
+            btnBoth.Click += delegate { StartTest(BothFirst(), true, false); };
             btnStop.Click += delegate { StopTest(); };
             btnRetest.Click += delegate { StartRetest(false); };
             buttons.Controls.Add(btnRead);
@@ -524,6 +527,11 @@ namespace TotalDiskTest
             lvSmart.Columns.Add(L.T("Práh", "Thresh."), S(64), HorizontalAlignment.Right);
             lvSmart.Columns.Add(L.T("Naměřený údaj", "Raw value"), S(170), HorizontalAlignment.Right);
             lvSmart.Columns.Add(L.T("Stav", "Status"), S(120));
+            // Sloupec Stav má před textem barevný čtvereček ve stejných barvách jako mapa povrchu. Ostatní sloupce kreslí Windows.
+            lvSmart.OwnerDraw = true;
+            lvSmart.DrawColumnHeader += SmartHeaderDraw;
+            lvSmart.DrawItem += SmartItemDraw;
+            lvSmart.DrawSubItem += SmartCellDraw;
             t.Controls.Add(lvSmart, 0, 1);
 
             Label help = new Label();
@@ -874,6 +882,29 @@ namespace TotalDiskTest
             else tileHours.Set(L.T("Hodiny provozu", "Power-on hours"), "—", L.T("není k dispozici", "not available"), Theme.Gray, Theme.Muted);
         }
 
+        void SmartHeaderDraw(object sender, DrawListViewColumnHeaderEventArgs e) { e.DrawDefault = true; }
+
+        void SmartItemDraw(object sender, DrawListViewItemEventArgs e) { }      // řádek se kreslí po buňkách
+
+        /// <summary>Buňka sloupce Stav: barevný čtvereček (zelený, oranžový, červený jako v mapě povrchu) a za ním text.</summary>
+        void SmartCellDraw(object sender, DrawListViewSubItemEventArgs e)
+        {
+            if (e.ColumnIndex != SmartStatusColumn || e.ItemIndex < 0 || e.ItemIndex >= smartStates.Count) { e.DrawDefault = true; return; }
+            Health h = smartStates[e.ItemIndex];
+            bool selected = e.Item.Selected && lvSmart.Focused;
+            Color back = selected ? SystemColors.Highlight : e.SubItem.BackColor;
+            Color fore = selected ? SystemColors.HighlightText : e.SubItem.ForeColor;
+            Rectangle cell = e.Bounds;
+            using (SolidBrush b = new SolidBrush(back)) e.Graphics.FillRectangle(b, cell);
+            int side = S(11);
+            Rectangle box = new Rectangle(cell.Left + S(6), cell.Top + (cell.Height - side) / 2, side, side);
+            Color mark = h == Health.Bad ? Theme.CellBad : h == Health.Caution ? Theme.CellSlow : Theme.CellOk;
+            using (SolidBrush b = new SolidBrush(mark)) e.Graphics.FillRectangle(b, box);
+            Rectangle text = new Rectangle(box.Right + S(5), cell.Top, Math.Max(0, cell.Right - box.Right - S(7)), cell.Height);
+            TextRenderer.DrawText(e.Graphics, e.SubItem.Text, lvSmart.Font, text, fore,
+                TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
+        }
+
         void UpdateSmartList()
         {
             SmartData s = smart;
@@ -897,6 +928,7 @@ namespace TotalDiskTest
                 }
             }
 
+            smartStates = states;
             lvSmart.BeginUpdate();
             if (lvSmart.Items.Count != rows.Count)
             {
@@ -910,6 +942,9 @@ namespace TotalDiskTest
                     if (it.SubItems[c].Text != rows[i][c]) it.SubItems[c].Text = rows[i][c];
                 Color back = states[i] == Health.Bad ? Theme.RowBad : states[i] == Health.Caution ? Theme.RowWarn : Theme.Card;
                 if (it.BackColor != back) it.BackColor = back;
+                // Při vlastním kreslení bere tabulka barvu z každé buňky zvlášť, ne z celého řádku.
+                for (int c = 1; c < it.SubItems.Count; c++)
+                    if (it.SubItems[c].BackColor != back) it.SubItems[c].BackColor = back;
             }
             lvSmart.EndUpdate();
 
@@ -928,6 +963,8 @@ namespace TotalDiskTest
             btnRead.Enabled = can && !running;
             btnWrite.Enabled = writable && !running;
             btnBoth.Enabled = writable && !running;
+            string bothText = BothText();
+            if (btnBoth.Text != bothText) btnBoth.Text = bothText;
             btnStop.Enabled = running;
             // Opakování se týká testu, který je právě vidět v mapě.
             TestResult shown = rbMapWrite.Checked ? writeResult : readResult;
@@ -1077,13 +1114,13 @@ namespace TotalDiskTest
                 if (current.IsSystem || current.HostsProgram) return;
                 if (!automatic)   // automatické spuštění navazuje na test, který pojistkou už prošel
                 {
-                    using (WriteConfirmDialog dlg = new WriteConfirmDialog(current, true, false, k, spots))
+                    using (WriteConfirmDialog dlg = new WriteConfirmDialog(current, true, null, k, spots))
                         if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 }
             }
 
             runQuick = src.Quick;
-            writePending = false;
+            pendingKind = null;
             runResults.Clear();
             TestResult r = new TestResult(src);
             Log("――― " + current.Title);
@@ -1099,11 +1136,30 @@ namespace TotalDiskTest
             Launch(r, line);
         }
 
-        void StartTest(TestKind first, bool thenWrite, bool automatic)
+        /// <summary>
+        /// Kterým testem začínají oba testy po sobě. Na plotnovém disku zápisem: po něm jsou data na všech místech,
+        /// takže navazující test čtení opravdu přečte celý povrch (disk, který umí TRIM, na prázdná místa odpovídá bez
+        /// čtení). Na SSD čtením: test zápisu tam zapsaná data sám přečte a porovná a nakonec disk uvolní příkazem TRIM,
+        /// takže čtení po něm by nemělo co číst.
+        /// </summary>
+        TestKind BothFirst()
+        {
+            return current != null && !current.IsSsd ? TestKind.Write : TestKind.Read;
+        }
+
+        string BothText()
+        {
+            return BothFirst() == TestKind.Write
+                ? L.T("▶  Oba testy po sobě (zápis, pak čtení)", "▶  Both tests in sequence (write, then read)")
+                : L.T("▶  Oba testy po sobě (čtení, pak zápis)", "▶  Both tests in sequence (read, then write)");
+        }
+
+        /// <param name="both">Po testu <paramref name="first"/> se sám spustí i ten druhý.</param>
+        void StartTest(TestKind first, bool both, bool automatic)
         {
             if (current == null || tester != null) return;
             bool quick = rbQuick.Checked;
-            bool willWrite = first == TestKind.Write || thenWrite;
+            bool willWrite = first == TestKind.Write || both;
 
             if (!ConfirmDiskInPlace(automatic)) return;
 
@@ -1118,15 +1174,15 @@ namespace TotalDiskTest
                 if (current.IsSystem || current.HostsProgram) return;
                 if (!automatic)   // automatické spuštění má vlastní pojistku (zkušební soubor, nebo shoda sériového čísla)
                 {
-                    using (WriteConfirmDialog dlg = new WriteConfirmDialog(current, quick, thenWrite, k))
+                    using (WriteConfirmDialog dlg = new WriteConfirmDialog(current, quick, both ? first : (TestKind?)null, k))
                         if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 }
             }
 
             runQuick = quick;
-            writePending = thenWrite;
+            pendingKind = both ? (first == TestKind.Read ? TestKind.Write : TestKind.Read) : (TestKind?)null;
             runResults.Clear();
-            if (first == TestKind.Read) readResult = null;
+            if (first == TestKind.Read || both) readResult = null;
             if (willWrite) writeResult = null;
             Log("――― " + current.Title);
             Log(L.T("SMART před testem: ", "SMART before the test: ") + SmartSummary());
@@ -1164,6 +1220,8 @@ namespace TotalDiskTest
                 t.SimDropGone = opt.SimDropGone;
             }
             if (opt.ReturnWait > 0) t.ReturnWaitSeconds = opt.ReturnWait;
+            t.SimEmptyMs = opt.SimEmptyMs;
+            t.SimDataMs = opt.SimDataMs;
             tester = t;
             if (kind == TestKind.Read) rbMapRead.Checked = true; else rbMapWrite.Checked = true;
             tabs.SelectedIndex = opt.Tab >= 0 ? opt.Tab : 0;
@@ -1176,7 +1234,7 @@ namespace TotalDiskTest
         {
             SurfaceTester t = tester;
             if (t == null) return;
-            writePending = false;
+            pendingKind = null;
             t.Stop();
             SetStatus(L.T("Zastavuji test…", "Stopping the test…"), Theme.Muted, false);
         }
@@ -1223,7 +1281,13 @@ namespace TotalDiskTest
                 UpdateSpeedChart(shown);
             }
             SurfaceTester t = tester;
-            if (t == null) return;
+            if (t == null)
+            {
+                // Typ disku se může upřesnit až po načtení SMART (otáčky), a s ním i pořadí obou testů.
+                string bothText = BothText();
+                if (btnBoth.Text != bothText) btnBoth.Text = bothText;
+                return;
+            }
             TestResult r = t.Result;
             int pv = (int)(r.Progress * 1000);
             progress.Value = Math.Max(0, Math.Min(1000, pv));
@@ -1304,11 +1368,23 @@ namespace TotalDiskTest
                    L.T("× odpojil a znovu připojil.", drops == 1 ? " time during the test." : " times during the test.");
         }
 
+        /// <summary>Nastaví ukazatel průběhu hned. Windows ho jinak na novou hodnotu posouvají plynule a se zpožděním,
+        /// takže po krátkém testu zůstal viditelně nedotažený; krok zpět se vykreslí okamžitě.</summary>
+        void ShowProgressNow(double fraction)
+        {
+            int v = Math.Max(0, Math.Min(1000, (int)Math.Round(fraction * 1000)));
+            progress.Maximum = 1001;
+            progress.Value = v + 1;
+            progress.Value = v;
+            progress.Maximum = 1000;
+        }
+
         void PhaseFinished(SurfaceTester t)
         {
             TestResult r = t.Result;
             tester = null;
             LogMessages(r);
+            ShowProgressNow(r.Progress);
             map.ActiveCell = -1;
             map.Invalidate();
             if (map.Result == r) UpdateSpeedChart(r);
@@ -1343,6 +1419,8 @@ namespace TotalDiskTest
                 Log(L.T("Ověření zpětným čtením: porovnáno ", "Read-back check: compared ") + Fmt.Bytes(r.VerifyBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
                     L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors + L.T(", průměrná rychlost ", ", average speed ") + Fmt.Speed(r.VerifySpeed));
             if (r.Note != null) Log(r.Note);
+            string emptyText = r.EmptyText;
+            if (emptyText != null) Log(L.T("Prázdná místa: ", "Empty space: ") + emptyText);
             Log(L.T("SMART po testu: ", "SMART after the test: ") + SmartSummary());
             r.SmartAfter = SmartCounters();
             string worse = SmartChange(r.SmartBefore, r.SmartAfter);
@@ -1356,19 +1434,24 @@ namespace TotalDiskTest
                 UpdateInfo();
             }
 
-            bool ok = r.FatalError == null && !r.Aborted && !r.GaveUp;    // po vzdaném testu čtení se zápis nespouští
-            if (r.GaveUp && writePending) Log(L.T("Test zápisu se proto nespustil.", "The write test was therefore not started."));
-            if (ok && writePending)
+            bool ok = r.FatalError == null && !r.Aborted && !r.GaveUp;    // po vzdaném testu se ten druhý nespouští
+            if (r.GaveUp && pendingKind != null)
+                Log(pendingKind == TestKind.Write ? L.T("Test zápisu se proto nespustil.", "The write test was therefore not started.")
+                                                  : L.T("Test čtení se proto nespustil.", "The read test was therefore not started."));
+            if (ok && pendingKind != null)
             {
-                writePending = false;
+                TestKind next = pendingKind.Value;
+                pendingKind = null;
                 if (DiskStillInPlace())
                 {
-                    BeginPhase(TestKind.Write);
+                    BeginPhase(next);
                     return;
                 }
-                Log(L.T("Test zápisu se nespustil: disk už není tam, kde ho program naposledy viděl.", "The write test was not started: the disk is no longer where the program last saw it."));
+                Log(next == TestKind.Write
+                    ? L.T("Test zápisu se nespustil: disk už není tam, kde ho program naposledy viděl.", "The write test was not started: the disk is no longer where the program last saw it.")
+                    : L.T("Test čtení se nespustil: disk už není tam, kde ho program naposledy viděl.", "The read test was not started: the disk is no longer where the program last saw it."));
             }
-            writePending = false;
+            pendingKind = null;
             ShowVerdict(r);
             UpdateButtons();
             if (opt.AutoRetest && opt.AutoStart != null && !autoRetestDone && !r.IsRetest && btnRetest.Enabled)
@@ -1486,6 +1569,18 @@ namespace TotalDiskTest
                 return;
             }
             string quickNote = last.Quick ? L.T(" Rychlý test prošel jen vzorky – pro jistotu spusťte i úplný test.", " The quick test only checked samples – to be sure, run the full test as well.") : "";
+            // Prázdná místa, na která disk při testu čtení odpověděl bez čtení, a jak je prověřit.
+            TestResult unread = UncheckedRead();
+            string empty = unread != null ? EmptyPhrase(unread) : null;
+            bool wrote = false;
+            foreach (TestResult x in runResults) if (x.Kind == TestKind.Write) wrote = true;
+            // Na disku se systémem nebo s tímto programem test zápisu spustit nejde, rada by tam jen mátla.
+            bool noWrite = current != null && (current.IsSystem || current.HostsProgram);
+            // Na SSD s oddíly jsou prázdná místa prostě volné místo; radit tam test, který disk smaže, nedává smysl.
+            bool ssdInUse = unread != null && unread.Ssd && !unread.EmptyMostly && current != null && current.Volumes.Count > 0;
+            string advice = unread == null || wrote || noWrite || ssdInUse ? ""
+                          : unread.Ssd ? L.T(" Celý disk prověří test zápisu, ten ho ale smaže.", " The write test checks the whole disk, but it erases it.")
+                                       : L.T(" Celý povrch prověří oba testy po sobě (zápis, pak čtení); zápis ale disk smaže.", " Both tests in sequence (write, then read) check the whole surface, but the write erases the disk.");
             if (bad > 0)
                 SetStatus(L.T("✖  Test našel chyby – ", "✖  The test found errors – ") + counts + L.T(". Disk není spolehlivý.", ". The disk is not reliable.") + dropNote + smartNote, Theme.Bad, true);
             else if (slow > 0 && heavy)
@@ -1499,14 +1594,50 @@ namespace TotalDiskTest
                               ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection.") +
                           smartNote, Theme.Warn, true);
             else if (slow > 0)
-                SetStatus(L.T("⚠  Bez chyb, ale s pomalou odezvou (pomalé bloky: ", "⚠  No errors, but slow response (slow blocks: ") + slow + L.T("). Sledujte SMART a test zopakujte.", "). Keep an eye on SMART and repeat the test.") + smartNote + quickNote, Theme.Warn, true);
+                SetStatus(L.T("⚠  Bez chyb, ale s pomalou odezvou (pomalé bloky: ", "⚠  No errors, but slow response (slow blocks: ") + slow + L.T("). Sledujte SMART a test zopakujte.", "). Keep an eye on SMART and repeat the test.") + smartNote +
+                          (empty != null ? " " + empty + L.T("; ta test neprověřil.", "; the test did not check it.") : "") + quickNote, Theme.Warn, true);
             else if (worse != null)
                 SetStatus(L.T("⚠  Test proběhl bez chyb, ale během něj se zhoršily údaje SMART: ", "⚠  The test found no errors, but SMART data got worse during it: ") + worse + L.T(". Disk sledujte a test zopakujte.", ". Keep an eye on the disk and repeat the test."), Theme.Warn, true);
+            else if (unread != null && unread.EmptyMostly)
+                // Verdikt „bez chyb“ by tu říkal víc, než test zjistil: většinu disku vůbec nečetl.
+                SetStatus(L.T("⚠  Test nenašel chyby, ale většinu ", "⚠  The test found no errors, but it did not check most ") +
+                          (unread.Quick ? L.T("vzorků", "of the sampled area") : L.T("disku", "of the disk")) + L.T(" neprověřil: ", ": ") + empty + "." + advice + quickNote, Theme.Warn, true);
             else
             {
                 bool verified = last.Verify && last.VerifyBytes >= last.WorkBytes;
-                SetStatus(L.T("✔  Test dokončen bez chyb", "✔  Test finished without errors") + (verified ? L.T(", zapsaná data se přečetla správně.", ", the written data was read back correctly.") : ".") + quickNote, Theme.Good, true);
+                bool wroteThenRead = unread == null && !last.IsRetest && last.Kind == TestKind.Read && runResults.Count == 2 && runResults[0].Kind == TestKind.Write;
+                string how = verified ? L.T(", zapsaná data se přečetla správně.", ", the written data was read back correctly.")
+                           : !wroteThenRead ? "."
+                           : last.Quick ? L.T(": vzorky se zapsaly a pak přečetly.", ": the samples were written and then read.")
+                                        : L.T(": celý disk se zapsal a pak přečetl.", ": the whole disk was written and then read.");
+                SetStatus(L.T("✔  Test dokončen bez chyb", "✔  Test finished without errors") + how +
+                          (empty != null ? L.T(" Ale ", " However, ") + empty + L.T("; ta test neprověřil.", "; the test did not check it.") + advice : "") + quickNote, Theme.Good, true);
             }
+        }
+
+        /// <summary>
+        /// Test čtení z tohoto běhu, který část disku neprověřil, protože na ni disk odpověděl bez čtení. Null, když takový
+        /// není, nebo když celý disk ve stejném běhu prověřil test zápisu s ověřením zpětným čtením.
+        /// </summary>
+        TestResult UncheckedRead()
+        {
+            TestResult found = null;
+            foreach (TestResult r in runResults)
+            {
+                if (r.EmptyUnchecked) found = r;
+                if (r.Kind == TestKind.Write && r.Verify && !r.IsRetest && r.VerifyBytes >= r.WorkBytes) return null;
+            }
+            return found;
+        }
+
+        /// <summary>Část věty verdiktu: jak velkou část disku tvoří prázdná místa a proč je test neprověřil.</summary>
+        static string EmptyPhrase(TestResult r)
+        {
+            string of = r.Quick ? L.T("vzorků", "of the sampled area") : L.T("disku", "of the disk");
+            string why = r.EmptyMeasured ? L.T("na která disk odpověděl bez čtení ploten", "that the disk answered for without reading its platters")
+                       : r.Ssd ? L.T("která SSD zpravidla vrací bez čtení paměti", "that an SSD normally returns without reading its memory cells")
+                               : L.T("která disk zpravidla vrací, aniž by je četl", "that the disk normally returns without reading it");
+            return r.EmptyPercent + " % " + of + L.T(" jsou prázdná místa, ", " is empty space ") + why;
         }
 
         // ------------------------------------------------------------------ zpráva, zavření, vývojové pomůcky
@@ -1641,7 +1772,7 @@ namespace TotalDiskTest
                     if (opt.Full) rbFull.Checked = true; else rbQuick.Checked = true;
                     if (a == "read") StartTest(TestKind.Read, false, true);
                     else if (a == "write") StartTest(TestKind.Write, false, true);
-                    else if (a == "both") StartTest(TestKind.Read, true, true);
+                    else if (a == "both") StartTest(BothFirst(), true, true);
                     if (tester == null) AutomationFailed(L.T("Test se nepodařilo spustit.", "The test could not be started."));
                 };
                 t.Start();

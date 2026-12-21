@@ -39,6 +39,7 @@ namespace TotalDiskTest
         public int ReturnWait;        // --returnwait s: jak dlouho čekat na návrat odpojeného disku (jinak 60 s)
         public bool AutoRetest;       // --autoretest: po automaticky spuštěném testu hned zopakovat jeho pomalá a chybná místa
         public bool SimRetest;        // --simretest: umělé chyby (--simulate) vkládat i při opakování, takže se místa projeví znovu
+        public double SimEmptyMs = -1, SimDataMs = -1;   // --simempty 0.3,12: předstíraná odezva disku na prázdných místech a na místech s daty (ms)
 
         public static Options Parse(string[] a)
         {
@@ -74,6 +75,16 @@ namespace TotalDiskTest
                                 if (double.TryParse(part, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out pct)) at.Add(pct);
                             }
                             if (at.Count > 0) o.SimDrop = at.ToArray();
+                        }
+                        i++;
+                        break;
+                    case "--simempty":
+                        if (next != null)
+                        {
+                            string[] ms = next.Split(',');
+                            double v;
+                            if (double.TryParse(ms[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v)) o.SimEmptyMs = v;
+                            if (ms.Length > 1 && double.TryParse(ms[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v)) o.SimDataMs = v;
                         }
                         i++;
                         break;
@@ -305,6 +316,8 @@ namespace TotalDiskTest
                               L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors +
                               (r.VerifySpeed > 0 ? L.T(", průměrně ", ", average ") + Fmt.Speed(r.VerifySpeed) : ""));
             if (r.Note != null) sb.AppendLine(Lbl("Poznámka", "Note") + r.Note);
+            string emptyText = r.EmptyText;
+            if (emptyText != null) sb.AppendLine(Lbl("Prázdná místa", "Empty space") + emptyText);
             sb.AppendLine();
         }
 

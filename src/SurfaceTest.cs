@@ -72,6 +72,71 @@ namespace TotalDiskTest
         public int VerifyErrors;               // úseky, které při ověření nešly přečíst nebo obsahovaly jiná data
         public double VerifySpeed;             // průměrná rychlost ověřovacího čtení, bajty za sekundu
 
+        // Test čtení: prázdná místa. Disk, který umí TRIM (SSD, ale i řada plotnových disků se šindelovým zápisem),
+        // vrací místa bez dat jako nuly, aniž by je četl. Test čtení je tedy neprověří a výsledek to musí říct.
+        public long ZeroBytes;                 // kolik přečtených bajtů tvořily samé nuly
+        public double EmptyProbeMs = -1;       // plotnový disk: odezva na prázdných místech (medián v ms); -1 = neměřeno
+        public double DataProbeMs = -1;        // totéž na místech s daty, pro srovnání
+        public volatile bool EmptySkipped;     // prázdná místa disk vrátil bez čtení (plotnový disk: změřeno; SSD: obvyklé chování řadiče)
+        /// <summary>Odezva kratší než tolik ms znamená, že plotnový disk kvůli čtení nepřestavoval hlavy ani nečekal na otočení ploten.</summary>
+        public const double SkippedBelowMs = 2.0;
+        /// <summary>Mez použitá při tomto testu, viz <see cref="SkipLimit"/>.</summary>
+        public double SkipLimitMs = SkippedBelowMs;
+        /// <summary>
+        /// Mez pro disk s danými otáčkami. Skutečné čtení na náhodném místě čeká v průměru půl otáčky ploten, než se
+        /// sektor dostane pod hlavu (4,2 ms při 7200 ot./min, 5,6 ms při 5400), a k tomu přestavuje hlavy. Medián odezvy
+        /// pod 60 % té půlotáčky proto z ploten pocházet nemůže. Bez známých otáček platí <see cref="SkippedBelowMs"/>.
+        /// </summary>
+        public static double SkipLimit(int rpm)
+        {
+            return rpm >= 3000 && rpm <= 20000 ? 0.6 * 30000.0 / rpm : SkippedBelowMs;
+        }
+        /// <summary>Menší podíl prázdných míst nestojí za zmínku.</summary>
+        public const double EmptyNoteShare = 0.01;
+        /// <summary>Podíl přečtených dat, který tvořily samé nuly (0–1).</summary>
+        public double EmptyShare { get { return DoneBytes > 0 ? Math.Min(1.0, ZeroBytes / (double)DoneBytes) : 0; } }
+        /// <summary>Test čtení část disku neprověřil, protože na ni disk odpověděl bez čtení.</summary>
+        public bool EmptyUnchecked { get { return Kind == TestKind.Read && !IsRetest && EmptySkipped && EmptyShare >= EmptyNoteShare; } }
+        /// <summary>
+        /// Výsledek „bez chyb“ by tu říkal víc, než test zjistil. U pevného disku tehdy, když disk nečetl většinu povrchu.
+        /// SSD pro volné místo žádné paměťové buňky nedrží, není tam tedy co číst a uložená data se přečetla všechna;
+        /// varování proto až tehdy, když je prázdný celý disk a test neprověřil nic.
+        /// </summary>
+        public bool EmptyMostly { get { return EmptyUnchecked && EmptyShare >= (Ssd ? 1.0 : 0.5); } }
+        /// <summary>Podíl prázdných míst v procentech pro zobrazení: 100 jen tehdy, když nebylo nic jiného, a nikdy 0.</summary>
+        public int EmptyPercent
+        {
+            get
+            {
+                double s = EmptyShare;
+                return s >= 1.0 ? 100 : (int)Math.Max(1, Math.Min(99, Math.Round(100 * s)));
+            }
+        }
+        /// <summary>
+        /// O prázdných místech rozhodlo měření na plotnách. Neplatí pro SSD ani pro disk, který se sice hlásí jako plotnový,
+        /// ale okamžitě odpovídá i na místech s daty: u těch se vychází jen z toho, že disk umí TRIM.
+        /// </summary>
+        public bool EmptyMeasured { get { return !Ssd && EmptyProbeMs >= 0 && !(DataProbeMs >= 0 && DataProbeMs < SkipLimitMs); } }
+
+        /// <summary>Věta do protokolu a do zprávy o prázdných místech při testu čtení; null, když není co říct.</summary>
+        public string EmptyText
+        {
+            get
+            {
+                if (Kind != TestKind.Read || IsRetest || EmptyShare < EmptyNoteShare) return null;
+                string s = EmptyPercent + " % " + L.T("přečtených dat tvořily samé nuly. ", "of the data read was all zeros. ");
+                string assumed = L.T("Disk, který umí TRIM, taková místa zpravidla vrací, aniž by je četl, test je tedy neprověřil.",
+                                     "A disk that supports TRIM normally returns such places without reading them, so the test did not check them.");
+                if (Ssd) return EmptySkipped ? s + assumed : null;
+                if (EmptyProbeMs < 0) return s + L.T("Jestli je disk opravdu četl, se nepodařilo změřit.", "Whether the disk really read them could not be measured.");
+                s += L.T("Odezva disku na těchto místech: ", "Response of the disk in these places: ") + EmptyProbeMs.ToString("0.0") + " ms" +
+                     (DataProbeMs >= 0 ? L.T(", na místech s daty: ", ", in places with data: ") + DataProbeMs.ToString("0.0") + " ms" : "") + ". ";
+                if (!EmptyMeasured) return EmptySkipped ? s + assumed : s.TrimEnd();
+                return s + (EmptySkipped ? L.T("Disk je vrátil bez čtení ploten, test je tedy neprověřil.", "The disk returned them without reading its platters, so the test did not check them.")
+                                         : L.T("Disk je opravdu četl.", "The disk really read them."));
+            }
+        }
+
         // Jak moc je disk poškozený – počítáno po blocích mapy, tedy tak, jak to uživatel vidí.
         public int TestedCells;                // bloky mapy, které už test celé prošel
         public int ProblemCells;               // z nich pomalé nebo chybné
@@ -325,6 +390,15 @@ namespace TotalDiskTest
         // Vývojový režim: úseky obsahující tyto pozice dopadnou jako pomalé, respektive chybné.
         public long[] SimSlowAt, SimBadAt;
         public long[] SimVerifyBadAt;        // totéž při ověřovacím čtení: zapsaná data „nesouhlasí“
+        // Vývojový režim: předstíraná odezva disku na prázdných místech a na místech s daty (ms). Záporná hodnota = měřit
+        // doopravdy; u zkušebního souboru se pak prázdná místa nesledují vůbec (soubor není disk, nic by to neřeklo).
+        public double SimEmptyMs = -1, SimDataMs = -1;
+        public bool ProbeAlways;             // zkouška samotného měření: sledovat prázdná místa i u zkušebního souboru a odezvu měřit, i když jich je zanedbatelně
+
+        // Test čtení: po jednom místě se samými nulami a po jednom s daty z každého dílu disku, pro měření odezvy na konci.
+        const int ProbeSlices = 64;
+        readonly long[] zeroSpot = new long[ProbeSlices];
+        readonly long[] dataSpot = new long[ProbeSlices];
 
         byte lastState;              // jak dopadl naposledy zpracovaný úsek (BlockState)
 
@@ -359,6 +433,7 @@ namespace TotalDiskTest
         {
             Disk = disk;
             Result = result;
+            for (int i = 0; i < ProbeSlices; i++) { zeroSpot[i] = -1; dataSpot[i] = -1; }
         }
 
         public void Start()
@@ -426,6 +501,9 @@ namespace TotalDiskTest
                 if (r.IsRetest) RunRetest();
                 else if (r.Quick) RunQuick();
                 else RunFull();
+
+                // handle == null: test skončil ve chvíli, kdy byl disk odpojený
+                if (r.Kind == TestKind.Read && !r.IsRetest && r.FatalError == null && !Halted && handle != null) JudgeEmpty();
 
                 if (r.Verify && !r.IsRetest && r.FatalError == null && !Halted)
                 {
@@ -776,6 +854,7 @@ namespace TotalDiskTest
             {
                 fastFailures = 0;
                 if (fpPos < 0) TakeFingerprint(pos, n);
+                if (r.Kind == TestKind.Read && !r.IsRetest) NoteContent(pos, n);
                 if (sec * 1000.0 > SlowMs)
                 {
                     state = BlockState.Slow;
@@ -824,6 +903,102 @@ namespace TotalDiskTest
             r.Elapsed = total.Elapsed;
             if (ThrottleMs > 0) Thread.Sleep(ThrottleMs);
             return true;
+        }
+
+        // ------------------------------------------------------------------ prázdná místa při testu čtení
+
+        /// <summary>Test čtení: zapamatuje si, jestli právě přečtený úsek obsahuje data, nebo samé nuly.</summary>
+        void NoteContent(long pos, int n)
+        {
+            if (Disk.IsImageFile && SimEmptyMs < 0 && !ProbeAlways) return;
+            TestResult r = Result;
+            int slice = (int)Math.Max(0, Math.Min(ProbeSlices - 1, pos / Math.Max(1, r.TotalBytes / ProbeSlices)));
+            if (IsZero(n))
+            {
+                r.ZeroBytes += n;
+                if (zeroSpot[slice] < 0) zeroSpot[slice] = pos;
+            }
+            else if (dataSpot[slice] < 0) dataSpot[slice] = pos;
+        }
+
+        /// <summary>
+        /// Jsou v bufferu samé nuly? Kontrolují se dvě osmice bajtů z každých 512 bajtů: úplná kontrola by rychlé disky
+        /// brzdila a úsek s daty, který by na všech těchto místech měl nuly, prakticky neexistuje.
+        /// </summary>
+        bool IsZero(int n)
+        {
+            if (n < 512) return false;
+            for (int i = 0; i + 512 <= n; i += 512)
+                if (Marshal.ReadInt64(buffer, i) != 0 || Marshal.ReadInt64(buffer, i + 248) != 0) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// Po testu čtení rozhodne, jestli disk místa se samými nulami opravdu četl. Disk, který umí TRIM, na místa bez
+        /// dat odpoví nulami, aniž by je četl, a test čtení je pak neprověří. U SSD je to běžné chování řadiče. U plotnového
+        /// disku se to změří: skutečné čtení na vzdáleném místě znamená přestavit hlavy a počkat na otočení ploten, což
+        /// trvá několik milisekund. Odpověď za zlomek té doby z ploten nepochází. Samé nuly samy nic neznamenají, jsou
+        /// i na disku, který právě prošel testem zápisu – a ten je disk čte doopravdy.
+        /// </summary>
+        void JudgeEmpty()
+        {
+            TestResult r = Result;
+            if (r.EmptyShare < TestResult.EmptyNoteShare && !ProbeAlways) return;
+            bool trim = Disk.TrimSupported == true || SimEmptyMs >= 0;
+            if (r.Ssd) { r.EmptySkipped = trim; return; }
+
+            r.SkipLimitMs = TestResult.SkipLimit(Disk.RotationRate);
+            r.Phase = L.T("zjišťuji, jestli disk prázdná místa opravdu četl…", "checking whether the disk really read the empty areas…");
+            r.EmptyProbeMs = Probe(zeroSpot, 24, SimEmptyMs);
+            r.DataProbeMs = Probe(dataSpot, 12, SimDataMs);
+            r.Phase = null;
+            if (r.EmptyProbeMs < 0) return;                 // nepodařilo se změřit: o prázdných místech se nic netvrdí
+            if (r.DataProbeMs >= 0 && r.DataProbeMs < r.SkipLimitMs)
+                r.EmptySkipped = trim;                      // i data odpovídají okamžitě: disk se chová jako SSD, platí pro něj totéž
+            else
+                r.EmptySkipped = r.EmptyProbeMs < r.SkipLimitMs;
+        }
+
+        /// <summary>
+        /// Změří odezvu disku na krátké čtení na zapamatovaných místech; vrací medián v ms, nebo -1, když měřit nejde.
+        /// Místa se střídají tak, aby mezi dvěma po sobě jdoucími ležela asi polovina jejich rozsahu.
+        /// </summary>
+        double Probe(long[] spots, int max, double simulated)
+        {
+            List<long> at = new List<long>();
+            foreach (long p in spots) if (p >= 0) at.Add(p);
+            if (at.Count < 4) return -1;
+            if (simulated >= 0) return simulated;
+
+            int half = at.Count / 2;
+            List<long> order = new List<long>();
+            for (int i = 0; i < half || half + i < at.Count; i++)
+            {
+                if (i < half) order.Add(at[i]);
+                if (half + i < at.Count) order.Add(at[half + i]);
+            }
+            TestResult r = Result;
+            int sector = Math.Max(1, Disk.LogicalSector);
+            int size = Math.Min(r.ChunkBytes, Math.Max(sector, 4096));
+            long inside = r.ChunkBytes >= 2 * size ? (long)(r.ChunkBytes / 2 / sector) * sector : 0;   // uprostřed úseku, mimo dosah čtení napřed
+            List<double> ms = new List<double>();
+            Stopwatch sw = new Stopwatch();
+            foreach (long p in order)
+            {
+                if (ms.Count >= max || stop) break;
+                long where = p + inside;
+                if (where + size > r.TotalBytes) where = p;
+                long np;
+                int got;
+                sw.Restart();
+                bool ok = Native.SetFilePointerEx(handle, where, out np, 0) && Native.ReadFile(handle, buffer, size, out got, IntPtr.Zero);
+                sw.Stop();
+                if (!ok) return -1;
+                ms.Add(sw.Elapsed.TotalMilliseconds);
+            }
+            if (ms.Count < 4) return -1;
+            ms.Sort();
+            return ms[ms.Count / 2];
         }
 
         /// <summary>Leží některá ze zadaných pozic v úseku? (vývojové pomůcky)</summary>

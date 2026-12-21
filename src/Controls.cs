@@ -338,8 +338,9 @@ namespace TotalDiskTest
     /// <summary>Potvrzení testu zápisu, který smaže data.</summary>
     internal sealed class WriteConfirmDialog : Form
     {
+        /// <param name="bothFirst">Oba testy po sobě: kterým se začíná; null = jen test zápisu.</param>
         /// <param name="retestSpots">Opakovaný test: kolik pomalých a chybných bloků se přepíše; 0 = běžný test zápisu.</param>
-        public WriteConfirmDialog(DiskInfo d, bool quick, bool afterRead, float k, int retestSpots = 0)
+        public WriteConfirmDialog(DiskInfo d, bool quick, TestKind? bothFirst, float k, int retestSpots = 0)
         {
             Text = L.T("Test zápisu – potvrzení", "Write test – confirmation");
             Font = new Font("Segoe UI", 9f);
@@ -384,7 +385,11 @@ namespace TotalDiskTest
                     ? partial
                     : L.T("Budou zrušeny všechny oddíly a celý povrch disku bude přepsán nulami. Data nepůjde obnovit.", "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered.");
             text += L.T("\r\n\r\nPo testu bude disk prázdný. Před dalším použitím jej inicializujte a naformátujte ve Správě disků.", "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management.");
-            if (afterRead) text += L.T("\r\n\r\nNejprve proběhne test čtení, zápis začne automaticky po něm.", "\r\n\r\nThe read test runs first; the write test starts automatically after it.");
+            if (bothFirst == TestKind.Read) text += L.T("\r\n\r\nNejprve proběhne test čtení, zápis začne automaticky po něm.", "\r\n\r\nThe read test runs first; the write test starts automatically after it.");
+            else if (bothFirst == TestKind.Write)
+                text += quick
+                    ? L.T("\r\n\r\nPo zápisu se sám spustí test čtení, který zapsané vzorky přečte.", "\r\n\r\nAfter the write, the read test starts on its own and reads the written samples.")
+                    : L.T("\r\n\r\nPo zápisu se sám spustí test čtení, který zapsaný disk celý přečte.", "\r\n\r\nAfter the write, the read test starts on its own and reads the whole written disk.");
             info.Text = text;
             info.SetBounds((int)(66 * k), (int)(56 * k), (int)(476 * k), (int)((196 + extra) * k));
 
