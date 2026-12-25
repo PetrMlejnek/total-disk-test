@@ -20,7 +20,11 @@ namespace TotalDiskTest
         public bool Simulate;         // --simulate: uměle vkládat chyby (jen ukázka)
         public bool FakeUsb2;         // --fakeusb2: předstírat, že USB disky běží na USB 2.0 (jen ukázka upozornění)
         public bool FakeSsd;          // --ssd: zacházet se zkušebním souborem jako s SSD (náhodná data a ověření čtením)
+        public bool FakeNoCache;      // --nocache: předstírat, že má disk vypnutou vyrovnávací paměť zápisu (jen ukázka upozornění)
+        public string Look;           // --theme light|dark|system: vzhled okna pro toto spuštění (neukládá se)
         public string Lang;           // --lang cs|en: jazyk rozhraní pro toto spuštění (jinak uložená volba nebo jazyk Windows)
+        public string SelfTest;       // --selftest short|extended|stop|watch: vývojová zkouška vlastního testu disku
+        public bool SwitchTheme;      // --switchtheme: po prodlevě --shotdelay přepnout vzhled (zkouška přepínání)
         public bool SwitchLang;       // --switchlang: po prodlevě --shotdelay přepnout jazyk (zkouška přepínání)
         public int ThrottleMs;        // --throttle ms: zpomalit test
         public int SlowMs = -1;       // --slowms ms: od kolika ms se úsek počítá jako pomalý (0 = každý; zkouška chování na vadném disku)
@@ -30,16 +34,27 @@ namespace TotalDiskTest
         public int Tab = -1;          // --tab N
         public string Shot;           // --shot soubor.png
         public int ShotDelayMs = 4000;
+        public int ScreenW, ScreenH;  // --screen ŠxV: okno se chová, jako by pracovní plocha měla tuto velikost (zkouška malého monitoru)
         public bool ExitAfterShot;    // --exit
         public bool ExitWhenDone;     // --exitdone
         public string DoneShot;       // --doneshot soubor.png: snímek a zpráva po dokončení testu
         public double[] SimDrop;      // --simdrop 30,60: předstírat odpojení disku na těchto místech (procenta kapacity)
         public bool SimDropTwice;     // --simdroptwice: disk se „odpojí“ i při opakovaném pokusu na stejném místě
+        public string DevSwitches = "";  // přepínače z příkazové řádky, které mění průběh nebo výsledek testu; uvádějí se v protokolu
+        public bool FakeFlash;        // --flash: zacházet se zkušebním souborem jako s flash diskem (pomalé médium, náhodná data a ověření čtením)
+        public long SimFakeBytes;     // --simfake 8: napodobit disk s nepravdivou kapacitou, který má ve skutečnosti jen tolik MiB
+        public bool SimFakeDrop;      // --simfakedrop: …a zápisy za skutečnou kapacitu zahazuje (jinak je ukládá znovu od začátku)
+        public long SimCylinderBytes; // --simcyl 416: napodobit disk, který zapíše jen na válec, na kterém má hlavy; velikost válce v kB
+        public long SimTrackBytes;    // --simtrack 104: velikost stopy v kB, kterou má test u zkušebního souboru brát jako známou
         public bool SimDropGone;      // --simdropgone: „odpojený“ disk se už nevrátí
         public int ReturnWait;        // --returnwait s: jak dlouho čekat na návrat odpojeného disku (jinak 60 s)
         public bool AutoRetest;       // --autoretest: po automaticky spuštěném testu hned zopakovat jeho pomalá a chybná místa
         public bool SimRetest;        // --simretest: umělé chyby (--simulate) vkládat i při opakování, takže se místa projeví znovu
         public double SimEmptyMs = -1, SimDataMs = -1;   // --simempty 0.3,12: předstíraná odezva disku na prázdných místech a na místech s daty (ms)
+        public double SimRefMbps = -1;                   // --simref 180: předstíraná rychlost čtení pro srovnání se zápisem (MB/s na začátku disku)
+        public bool SimNeighbour;                        // --simneighbour: předstírat, že ve stejném rámečku pracuje další disk
+        public double SimMbps = -1;                      // --simspeed 60: předstíraná rychlost testu v blocích mapy (MB/s)
+        public int SimMaxRequest;                        // --simmaxreq 4: požadavek delší než tolik kB skončí chybou (disk, který nezvládá velké požadavky)
 
         public static Options Parse(string[] a)
         {
@@ -48,6 +63,8 @@ namespace TotalDiskTest
             {
                 string s = a[i].ToLowerInvariant();
                 string next = i + 1 < a.Length ? a[i + 1] : null;
+                if (s.StartsWith("--sim") || s == "--throttle" || s == "--slowms" || s == "--fakeusb2" || s == "--ssd" || s == "--flash" || s == "--nocache")
+                    o.DevSwitches += (o.DevSwitches.Length > 0 ? " " : "") + s;
                 int n;
                 switch (s)
                 {
@@ -55,14 +72,35 @@ namespace TotalDiskTest
                     case "--simulate": o.Simulate = true; break;
                     case "--fakeusb2": o.FakeUsb2 = true; break;
                     case "--ssd": o.FakeSsd = true; break;
+                    case "--flash": o.FakeFlash = true; break;
+                    case "--simfake": if (int.TryParse(next, out n) && n > 0) o.SimFakeBytes = n * 1048576L; i++; break;
+                    case "--simfakedrop": o.SimFakeDrop = true; break;
+                    case "--nocache": o.FakeNoCache = true; break;
+                    case "--simneighbour": o.SimNeighbour = true; break;
+                    case "--simref":
+                    case "--simspeed":
+                        {
+                            double mb;
+                            if (next != null && double.TryParse(next, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out mb))
+                            {
+                                if (s == "--simref") o.SimRefMbps = mb; else o.SimMbps = mb;
+                            }
+                            i++;
+                        }
+                        break;
                     case "--switchlang": o.SwitchLang = true; break;
+                    case "--switchtheme": o.SwitchTheme = true; break;
+                    case "--selftest": o.SelfTest = next; if (next == "watchext") SmartReader.ForceExtLog = true; i++; break;
                     case "--lang": o.Lang = next; i++; break;
+                    case "--theme": o.Look = next; i++; break;
                     case "--full": o.Full = true; break;
                     case "--exit": o.ExitAfterShot = true; break;
                     case "--exitdone": o.ExitWhenDone = true; break;
                     case "--autoretest": o.AutoRetest = true; break;
                     case "--simretest": o.SimRetest = true; break;
                     case "--simdroptwice": o.SimDropTwice = true; break;
+                    case "--simcyl": if (int.TryParse(next, out n) && n > 0) o.SimCylinderBytes = n * 1024L; i++; break;
+                    case "--simtrack": if (int.TryParse(next, out n) && n > 0) o.SimTrackBytes = n * 1024L; i++; break;
                     case "--simdropgone": o.SimDropGone = true; break;
                     case "--returnwait": if (int.TryParse(next, out n)) o.ReturnWait = n; i++; break;
                     case "--simdrop":
@@ -97,8 +135,17 @@ namespace TotalDiskTest
                     case "--disk": if (int.TryParse(next, out n)) o.Disk = n; i++; break;
                     case "--throttle": if (int.TryParse(next, out n)) o.ThrottleMs = n; i++; break;
                     case "--slowms": if (int.TryParse(next, out n)) o.SlowMs = n; i++; break;
+                    case "--simmaxreq": if (int.TryParse(next, out n) && n > 0) o.SimMaxRequest = n * 1024; i++; break;
                     case "--tab": if (int.TryParse(next, out n)) o.Tab = n; i++; break;
                     case "--shotdelay": if (int.TryParse(next, out n)) o.ShotDelayMs = n; i++; break;
+                    case "--screen":
+                        {
+                            string[] wh = (next ?? "").ToLowerInvariant().Split('x');
+                            int sw, sh;
+                            if (wh.Length == 2 && int.TryParse(wh[0], out sw) && int.TryParse(wh[1], out sh) && sw >= 640 && sh >= 480) { o.ScreenW = sw; o.ScreenH = sh; }
+                            i++;
+                            break;
+                        }
                 }
             }
             return o;
@@ -129,11 +176,29 @@ namespace TotalDiskTest
             catch (Exception) { return false; }
         }
 
+        /// <summary>Proč se program nepodařilo spustit jako správce (null = spustil se, nebo uživatel dotaz odmítl).</summary>
+        public static string ElevationError;
+
+        static void ReportCrash(Exception ex, bool fatal)
+        {
+            try
+            {
+                string what = ex != null ? ex.GetType().Name + ": " + ex.Message : L.T("neznámá chyba", "unknown error");
+                string text = L.T("V programu došlo k neočekávané chybě:", "An unexpected error occurred in the program:") + "\r\n\r\n" + what + "\r\n\r\n" +
+                              (fatal ? L.T("Program se teď ukončí. Běžící test tím končí; na disk se už nic dalšího nezapíše.", "The program will now close. A running test ends with it; nothing more will be written to the disk.")
+                                     : L.T("Program běží dál. Kdyby se choval divně, zavřete ho a spusťte znovu.", "The program keeps running. If it behaves oddly, close it and start it again.")) +
+                              "\r\n\r\n" + L.T("Chybu prosím nahlaste na stránce projektu (odkaz je dole v okně programu).", "Please report the error on the project page (the link is at the bottom of the program window).");
+                MessageBox.Show(text, App.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception) { }
+        }
+
         [STAThread]
         static int Main(string[] args)
         {
             Options opt = Options.Parse(args);
             L.Init(opt.Lang);
+            Theme.Init(opt.Look);
             bool admin = IsAdmin();
 
             // SMART i přímý přístup k disku vyžadují oprávnění správce – požádáme o ně hned při startu.
@@ -147,7 +212,10 @@ namespace TotalDiskTest
                     Process.Start(psi);
                     return 0;
                 }
-                catch (Win32Exception) { }   // uživatel dotaz odmítl – poběžíme v omezeném režimu
+                // 1223 = uživatel dotaz na oprávnění odmítl: program poběží v omezeném režimu a řekne to v okně.
+                // Jiná chyba znamená, že se program jako správce spustit nepodařilo (například ze síťové jednotky,
+                // kterou správce nevidí); i tehdy poběží v omezeném režimu, ale s pravdivým vysvětlením.
+                catch (Win32Exception ex) { if (ex.NativeErrorCode != 1223) ElevationError = ex.Message; }
             }
 
             if (opt.Report != null)
@@ -160,6 +228,11 @@ namespace TotalDiskTest
                 catch (Exception) { return 1; }
             }
 
+            // Neošetřená chyba v okně by jinak skončila systémovým dialogem .NET; chyba v jiném vlákně by program ukončila
+            // beze slova. Obojí se ohlásí srozumitelně a program, pokud to jde, běží dál.
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += delegate(object sender, System.Threading.ThreadExceptionEventArgs e) { ReportCrash(e.Exception, false); };
+            AppDomain.CurrentDomain.UnhandledException += delegate(object sender, UnhandledExceptionEventArgs e) { ReportCrash(e.ExceptionObject as Exception, true); };
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             SessionState state = null;
@@ -247,7 +320,9 @@ namespace TotalDiskTest
                               (d.Usb != null && d.Usb.IsSlow ? L.T("  (POMALÉ – testy potrvají zbytečně dlouho)", "  (SLOW – tests will take needlessly long)") : ""));
                 sb.AppendLine(Lbl("Kapacita", "Capacity") + Fmt.Bytes(d.Size) + " (" + d.Size.ToString("N0") + L.T(" bajtů)", " bytes)"));
                 sb.AppendLine(Lbl("Sektor", "Sector") + d.LogicalSector + L.T(" B logický, ", " B logical, ") + d.PhysicalSector + L.T(" B fyzický", " B physical"));
-                sb.AppendLine(Lbl("Svazky", "Volumes") + d.VolumeList + (d.IsSystem ? L.T("  (systémový disk)", "  (system disk)") : ""));
+                if (d.WriteCache.HasValue)
+                    sb.AppendLine(Lbl("Paměť zápisu", "Write cache") + (d.WriteCache.Value ? L.T("zapnutá", "on") : L.T("vypnutá – disk proto zapisuje pomaleji, než čte", "off – so the disk writes more slowly than it reads")));
+                sb.AppendLine(Lbl("Svazky", "Volumes") + d.VolumeList + (d.IsSystem ? L.T("  (systémový disk)", "  (system disk)") : d.IsBoot ? L.T("  (disk se spouštěcím oddílem počítače)", "  (disk with the computer's boot partition)") : ""));
             }
             if (s == null) return;
             sb.AppendLine(Lbl("Stav (SMART)", "Status (SMART)") + SmartData.HealthText(s.Health) + (s.Notes.Count > 0 ? " – " + string.Join("; ", s.Notes.ToArray()) : ""));
@@ -255,10 +330,12 @@ namespace TotalDiskTest
                 foreach (string line in Fmt.Wrap(detail, 90).Split('\n'))
                     sb.AppendLine(new string(' ', 22) + line.TrimEnd('\r'));
             sb.AppendLine(Lbl("Zdroj SMART", "SMART source") + (s.Available ? s.Source : L.T("nedostupné – ", "unavailable – ") + s.Error));
+            if (s.Available && s.SelfTest != null && s.SelfTest.Supported)
+                sb.AppendLine(Lbl("Vlastní test disku", "Disk self-test") + SelfTestText.Status(s.SelfTest, s.PowerOnHours) + (s.SelfTest.Note != null ? " [" + s.SelfTest.Note + "]" : ""));
             sb.AppendLine(Lbl("Teplota", "Temperature") + (s.HasTemperature ? s.Temperature + " °C" : NotAvailable));
             sb.AppendLine(Lbl("Počet zapnutí", "Power-on count") + (s.PowerCycles >= 0 ? s.PowerCycles.ToString("N0") : NotAvailable));
             sb.AppendLine(Lbl("Hodiny provozu", "Power-on hours") + (s.PowerOnHours >= 0 ? s.PowerOnHours.ToString("N0") + " h" : NotAvailable));
-            if (d.IsSsd)
+            if (d.IsSsd && !d.IsFlash)       // flash disk údaje o životnosti nemá
             {
                 string unknown = s.Available ? NotReported : NotAvailable;     // bez dat SMART není co vyhodnocovat
                 sb.AppendLine(Lbl("Zbývá životnosti", "Life remaining") + (s.LifePercent >= 0 ? s.LifePercent + " %  (" + s.LifeSource + ")" : unknown));
@@ -315,7 +392,10 @@ namespace TotalDiskTest
                 sb.AppendLine(Lbl("Ověření čtením", "Read-back check") + L.T("porovnáno ", "compared ") + Fmt.Bytes(r.VerifyBytes) + L.T(" z ", " of ") + Fmt.Bytes(r.WorkBytes) +
                               L.T(", neshody a chyby čtení: ", ", mismatches and read errors: ") + r.VerifyErrors +
                               (r.VerifySpeed > 0 ? L.T(", průměrně ", ", average ") + Fmt.Speed(r.VerifySpeed) : ""));
+            if (r.FakeCapacity) sb.AppendLine(Lbl("Nepravdivá kapacita", "False capacity") + MainForm.FakeText(r));
             if (r.Note != null) sb.AppendLine(Lbl("Poznámka", "Note") + r.Note);
+            string speedText = r.SpeedText;
+            if (speedText != null) sb.AppendLine(Lbl("Rychlost", "Speed") + speedText);
             string emptyText = r.EmptyText;
             if (emptyText != null) sb.AppendLine(Lbl("Prázdná místa", "Empty space") + emptyText);
             sb.AppendLine();

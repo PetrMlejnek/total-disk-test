@@ -1,0 +1,2541 @@
+# Українська translation of Total Disk Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: uk\n"
+"X-Native-Name: Українська\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LegendControl.OnPaint
+msgid "not tested"
+msgstr "не перевірено"
+
+#: LegendControl.OnPaint
+msgid "OK"
+msgstr "у нормі"
+
+#: LegendControl.OnPaint
+msgid "slow response"
+msgstr "повільний відгук"
+
+#: LegendControl.OnPaint
+msgid "error"
+msgstr "помилка"
+
+#: LegendControl.OnPaint
+msgid "being tested now"
+msgstr "зараз перевіряється"
+
+#: WriteConfirmDialog..ctor
+msgid "Write test – confirmation"
+msgstr "Тест запису – підтвердження"
+
+#: WriteConfirmDialog..ctor
+msgid "The write test erases all data on the disk"
+msgstr "Тест запису стирає всі дані на диску"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nCapacity: "
+msgstr "\r\nЄмність: "
+
+#: WriteConfirmDialog..ctor
+msgid "   ·   serial number: "
+msgstr "   ·   серійний номер: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nVolumes on the disk: "
+msgstr "\r\nТоми на диску: "
+
+#: WriteConfirmDialog..ctor
+msgid "File: "
+msgstr "Файл: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nSize: "
+msgstr "\r\nРозмір: "
+
+#: WriteConfirmDialog..ctor
+msgid "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "Швидкий тест перезаписує лише зразки, розподілені по всьому диску, але все одно видаляє всі розділи та файлову систему. Дані на диску буде втрачено."
+
+#: WriteConfirmDialog..ctor
+msgid "The retest overwrites only the blocks that were slow or bad in the previous test ("
+msgstr "Повторний тест перезаписує лише блоки, які в попередньому тесті були повільними або збійними ("
+
+#: WriteConfirmDialog..ctor
+msgid "), but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "), але все одно видаляє всі розділи та файлову систему. Дані на диску буде втрачено."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles the memory can take."
+msgstr "Усі розділи буде видалено, а весь диск перезаписано. Відновити дані буде неможливо. Повний запис витрачає один із кількох сотень або тисяч циклів перезапису, на які розрахована пам’ять."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and, once the whole disk has been written, read back and compared. This also reveals a disk that reports more capacity than it has."
+msgstr "\r\n\r\nЗаписуються випадкові дані, а після запису всього диска вони зчитуються й порівнюються. Так можна виявити й диск, який повідомляє більшу ємність, ніж має насправді."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and then read back and compared. Only the full test reliably checks that the disk really has the capacity it reports."
+msgstr "\r\n\r\nЗаписуються випадкові дані, які потім зчитуються й порівнюються. Чи справді диск має заявлену ємність, надійно перевіряє лише повний тест."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take."
+msgstr "Усі розділи буде видалено, а весь диск перезаписано. Відновити дані буде неможливо. Повний запис витрачає один із кількох сотень або тисяч циклів перезапису, на які розрахований SSD."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nOn an SSD, random data is written and then immediately read back and compared. Finally the whole disk is released with the TRIM command."
+msgstr "\r\n\r\nНа SSD записуються випадкові дані, які відразу зчитуються й порівнюються. Наприкінці весь диск звільняється командою TRIM."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered."
+msgstr "Усі розділи буде видалено, а всю поверхню диска перезаписано нулями. Відновити дані буде неможливо."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management."
+msgstr "\r\n\r\nПісля тесту диск буде порожнім. Перш ніж знову ним користуватися, ініціалізуйте та відформатуйте його в засобі «Керування дисками»."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nThe read test runs first; the write test starts automatically after it."
+msgstr "\r\n\r\nСпочатку виконується тест читання; тест запису почнеться автоматично після нього."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the whole written disk."
+msgstr "\r\n\r\nПісля запису автоматично почнеться тест читання, який прочитає весь записаний диск."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the written samples."
+msgstr "\r\n\r\nПісля запису автоматично почнеться тест читання, який прочитає записані зразки."
+
+#: WriteConfirmDialog..ctor
+msgid "I understand that all data on this disk will be permanently erased."
+msgstr "Я розумію, що всі дані на цьому диску буде безповоротно стерто."
+
+#: WriteConfirmDialog..ctor
+msgid "Erase the disk and start the test"
+msgstr "Стерти диск і почати тест"
+
+#: WriteConfirmDialog..ctor
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: VolumeInfo.get_Label
+msgid "(no letter)"
+msgstr "(без літери)"
+
+#: DiskInfo.get_InterfaceName
+msgid "unknown"
+msgstr "невідомий"
+
+#: DiskInfo.get_BusName
+msgid "virtual"
+msgstr "віртуальний"
+
+#: DiskInfo.get_BusName
+msgid "Storage Spaces"
+msgstr "Дискові простори"
+
+#: DiskInfo.get_KindName
+msgid "file"
+msgstr "файл"
+
+#: DiskInfo.get_KindName
+msgid "flash drive or card"
+msgstr "флеш-накопичувач або карта пам’яті"
+
+#: DiskInfo.get_KindName
+msgid "memory card"
+msgstr "карта пам’яті"
+
+#: DiskInfo.get_KindName
+msgid "USB storage of unknown kind"
+msgstr "USB-накопичувач невідомого типу"
+
+#: DiskInfo.get_KindName
+msgid " rpm"
+msgstr " об/хв"
+
+#: DiskInfo.get_VolumeList
+msgid "none"
+msgstr "немає"
+
+#: DiskInfo.get_VolumeList
+msgid " without a letter"
+msgstr " без літери"
+
+#: DiskInfo.get_Title
+msgid "  (system)"
+msgstr "  (системний)"
+
+#: DiskInfo.get_Title
+msgid "  (the computer's boot partition)"
+msgstr "  (завантажувальний розділ комп’ютера)"
+
+#: DiskEnumerator.Probe
+msgid "Unknown disk"
+msgstr "Невідомий диск"
+
+#: DiskPrep.PrepareForWrite
+msgid "This disk holds Windows – a write test cannot be run on it."
+msgstr "На цьому диску встановлено Windows – тест запису на ньому виконати не можна."
+
+#: DiskPrep.PrepareForWrite
+msgid "The computer starts from this disk (it holds the boot partition) – a write test cannot be run on it."
+msgstr "З цього диска запускається комп’ютер (на ньому завантажувальний розділ) – тест запису на ньому виконати не можна."
+
+#: DiskPrep.PrepareForWrite
+msgid "This program runs from this disk – a write test cannot be run on it."
+msgstr "З цього диска запущено цю програму – тест запису на ньому виконати не можна."
+
+#: DiskPrep.PrepareForWrite
+msgid "Volume "
+msgstr "Том "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be opened: "
+msgstr " не вдалося відкрити: "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be dismounted (it is probably in use by the system): "
+msgstr " не вдалося відключити (імовірно, його використовує система): "
+
+#: DiskPrep.PrepareForWrite
+msgid "The disk could not be opened for writing: "
+msgstr "Не вдалося відкрити диск для запису: "
+
+#: App.get_Title
+msgid " – HDD and SSD health check"
+msgstr " – перевірка стану HDD і SSD"
+
+#: MainForm.BuildUi
+msgid "Reload disks"
+msgstr "Оновити список дисків"
+
+#: MainForm.BuildUi
+msgid "Save report…"
+msgstr "Зберегти звіт…"
+
+#: MainForm.BuildUi
+msgid "temperature not available"
+msgstr "температура недоступна"
+
+#: MainForm.BuildUi
+msgid "Surface test"
+msgstr "Тест поверхні"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "Журнал"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "вільне програмне забезпечення (ліцензія MIT), без гарантії"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "Завантажити оновлення"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "Сторінка проєкту (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "Підтримати автора"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nАдресу скопійовано в буфер обміну."
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "Не вдалося відкрити посилання:\n"
+
+#: MainForm.BuildTestTab
+msgid "Quick – samples spread across the whole disk (minutes)"
+msgstr "Швидкий – зразки по всьому диску (хвилини)"
+
+#: MainForm.BuildTestTab
+msgid "Full – entire surface (hours)"
+msgstr "Повний – уся поверхня (години)"
+
+#: MainForm.BuildTestTab
+msgid "Test scope:"
+msgstr "Обсяг тесту:"
+
+#: MainForm.BuildTestTab
+msgid "▶  Read test"
+msgstr "▶  Тест читання"
+
+#: MainForm.BuildTestTab
+msgid "▶  Write test"
+msgstr "▶  Тест запису"
+
+#: MainForm.BuildTestTab
+msgid "▶  Both tests in sequence (read, then write)"
+msgstr "▶  Обидва тести поспіль (читання, потім запис)"
+
+#: MainForm.BuildTestTab
+msgid "■  Stop"
+msgstr "■  Зупинити"
+
+#: MainForm.BuildTestTab
+msgid "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."
+msgstr "Повторно перевіряє лише блоки, які тест, показаний на карті, позначив як повільні або збійні.\r\nКожен блок перевіряється тричі, зараховується найгірший результат."
+
+#: MainForm.BuildTestTab
+msgid "Show map:"
+msgstr "Показати карту:"
+
+#: MainForm.BuildTestTab
+msgid "read"
+msgstr "читання"
+
+#: MainForm.BuildTestTab
+msgid "write"
+msgstr "запису"
+
+#: MainForm.BuildTestTab
+msgid "the chart is drawn during the test"
+msgstr "графік будується під час тесту"
+
+#: MainForm.BuildSmartTab
+msgid "Attribute"
+msgstr "Атрибут"
+
+#: MainForm.BuildSmartTab
+msgid "Value"
+msgstr "Значення"
+
+#: MainForm.BuildSmartTab
+msgid "Worst"
+msgstr "Найгірше"
+
+#: MainForm.BuildSmartTab
+msgid "Thresh."
+msgstr "Поріг"
+
+#: MainForm.BuildSmartTab
+msgid "Raw value"
+msgstr "Необроблене значення"
+
+#: MainForm.BuildSmartTab
+msgid "Status"
+msgstr "Стан"
+
+#: MainForm.BuildSmartTab
+msgid "Value and Worst are the manufacturer's normalized scores – the higher, the better. When Value drops to Threshold, the disk itself reports a failure. "
+msgstr "«Значення» і «Найгірше» – це нормалізовані оцінки виробника: що вищі, то краще. Коли «Значення» падає до порога, диск сам повідомляє про несправність. "
+
+#: MainForm.BuildSmartTab
+msgid "For hard disks the most important attributes are 05, C5 and C6: their raw value should be 0."
+msgstr "Для жорстких дисків найважливіші атрибути 05, C5 і C6: їхнє необроблене значення має дорівнювати 0."
+
+#: MainForm.DisksScanned
+msgid "Disk disconnected: "
+msgstr "Диск від’єднано: "
+
+#: MainForm.DisksScanned
+msgid "New disk connected: "
+msgstr "Під’єднано новий диск: "
+
+#: MainForm.SelectDisk
+msgid "Disk temperature"
+msgstr "Температура диска"
+
+#: MainForm.SelectDisk
+msgid "Disk load"
+msgstr "Навантаження диска"
+
+#: MainForm.SelectDisk
+msgid "Choose the scope and start a test."
+msgstr "Виберіть обсяг і запустіть тест."
+
+#: MainForm.SelectDisk
+msgid "No disk was found."
+msgstr "Не знайдено жодного диска."
+
+#: MainForm.UpdateInfo
+msgid "Test file: "
+msgstr "Тестовий файл: "
+
+#: MainForm.UpdateInfo
+msgid "size "
+msgstr "розмір "
+
+#: MainForm.UpdateInfo
+msgid "Type: "
+msgstr "Тип: "
+
+#: MainForm.UpdateInfo
+msgid "interface: "
+msgstr "інтерфейс: "
+
+#: MainForm.UpdateInfo
+msgid "capacity: "
+msgstr "ємність: "
+
+#: MainForm.UpdateInfo
+msgid "serial number: "
+msgstr "серійний номер: "
+
+#: MainForm.UpdateInfo
+msgid "sector: "
+msgstr "сектор: "
+
+#: MainForm.UpdateInfo
+msgid " (physical "
+msgstr " (фізичний "
+
+#: MainForm.UpdateInfo
+msgid "no"
+msgstr "ні"
+
+#: MainForm.UpdateInfo
+msgid "yes"
+msgstr "так"
+
+#: MainForm.UpdateInfo
+msgid "volumes: "
+msgstr "томи: "
+
+#: MainForm.UpdateInfo
+msgid "shares its enclosure with: "
+msgstr "в одному корпусі з: "
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program could not be started as administrator ("
+msgstr "⚠  Програму не вдалося запустити від імені адміністратора ("
+
+#: MainForm.UpdateInfo
+msgid "), so it cannot run surface tests or, for most disks, read SMART data. Copy it to a local disk and start it from there."
+msgstr "), тому вона не може виконувати тести поверхні, а для більшості дисків – і читати дані SMART. Скопіюйте її на локальний диск і запустіть звідти."
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program is not running as administrator, so it cannot run surface tests or, for most disks, read SMART data. "
+msgstr "⚠  Програму запущено без прав адміністратора, тому вона не може виконувати тести поверхні, а для більшості дисків – і читати дані SMART. "
+
+#: MainForm.UpdateInfo
+msgid "Close it, start it again and confirm the Windows permission prompt."
+msgstr "Закрийте її, запустіть знову й підтвердьте запит Windows на дозвіл."
+
+#: MainForm.HoursText
+msgid " days)"
+msgstr " дн.)"
+
+#: MainForm.WriteCacheWarning
+msgid "The disk has its write cache turned off, so it writes much more slowly than it reads and write tests will take longer. "
+msgstr "Кеш запису диска вимкнено, тому диск записує значно повільніше, ніж читає, і тести запису триватимуть довше. "
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault: on USB it can be turned off by the default Windows policy \"Quick removal\". To turn it on, open Device Manager → the disk → Properties → Policies and choose \"Better performance\" with \"Enable write caching on the device\"; after that always remove the disk safely before unplugging it."
+msgstr "Це налаштування, а не несправність: для USB кеш може вимикати стандартна політика Windows «Швидке видалення». Щоб увімкнути його, відкрийте Диспетчер пристроїв → диск → Властивості → Політики й виберіть «Краща продуктивність» і «Увімкнути кешування запису на пристрої»; після цього завжди безпечно вилучайте диск, перш ніж від’єднати його."
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault. To turn it on, open Device Manager → the disk → Properties → Policies and tick \"Enable write caching on the device\"."
+msgstr "Це налаштування, а не несправність. Щоб увімкнути кеш, відкрийте Диспетчер пристроїв → диск → Властивості → Політики й установіть прапорець «Увімкнути кешування запису на пристрої»."
+
+#: MainForm.UsbWarning
+msgid "The flash drive or card reader supports USB 3, but it is connected through the slower "
+msgstr "Флеш-накопичувач або пристрій читання карт підтримує USB 3, але під’єднаний через повільніший інтерфейс "
+
+#: MainForm.UsbWarning
+msgid ". Plug it into a USB 3 port (usually blue) and the tests will run faster."
+msgstr ". Під’єднайте пристрій до порту USB 3 (зазвичай синій), і тести виконуватимуться швидше."
+
+#: MainForm.UsbWarning
+msgid "The disk is connected through the slow interface "
+msgstr "Диск під’єднано через повільний інтерфейс "
+
+#: MainForm.UsbWarning
+msgid ", which in practice transfers only around "
+msgstr ", який на практиці передає лише близько "
+
+#: MainForm.UsbWarning
+msgid ". The disk itself is usually faster, often several times, so the tests will take needlessly long"
+msgstr ". Сам диск зазвичай швидший, часто в кілька разів, тому тести триватимуть невиправдано довго"
+
+#: MainForm.UsbWarning
+msgid " – a full read test about "
+msgstr " – повний тест читання приблизно "
+
+#: MainForm.UsbWarning
+msgid "The enclosure or adapter does support USB 3: plug it into a USB 3 port (usually blue) with a USB 3 cable."
+msgstr "Корпус або адаптер підтримує USB 3: під’єднайте його до порту USB 3 (зазвичай синій) кабелем USB 3."
+
+#: MainForm.UsbWarning
+msgid "We recommend connecting through USB 3 (blue port, USB 3 enclosure and cable) or directly through SATA."
+msgstr "Радимо під’єднати диск через USB 3 (синій порт, корпус і кабель USB 3) або безпосередньо через SATA."
+
+#: MainForm.NeighbourName
+msgid "disk "
+msgstr "диск "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: "
+msgstr "Температура диска: "
+
+#: MainForm.OnSmart
+msgid " °C over "
+msgstr " °C за "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: not available"
+msgstr "Температура диска: недоступна"
+
+#: MainForm.OnLoad
+msgid "Disk load: the disk is not connected right now"
+msgstr "Навантаження диска: диск зараз не під’єднано"
+
+#: MainForm.OnLoad
+msgid "Disk load: measuring…"
+msgstr "Навантаження диска: вимірювання…"
+
+#: MainForm.OnLoad
+msgid "Disk load: not measured for a file"
+msgstr "Навантаження диска: для файлу не вимірюється"
+
+#: MainForm.OnLoad
+msgid "Disk load: "
+msgstr "Навантаження диска: "
+
+#: MainForm.OnLoad
+msgid " %   (read "
+msgstr " %   (читання "
+
+#: MainForm.OnLoad
+msgid ", write "
+msgstr ", запис "
+
+#: MainForm.UpdateLifeTile
+msgid "SSD life remaining"
+msgstr "Залишковий ресурс SSD"
+
+#: MainForm.UpdateLifeTile
+msgid "loading…"
+msgstr "завантаження…"
+
+#: MainForm.UpdateLifeTile
+msgid "not known for this disk model"
+msgstr "невідомо для цієї моделі диска"
+
+#: MainForm.UpdateLifeTile
+msgid "SMART is not available"
+msgstr "SMART недоступний"
+
+#: MainForm.UpdateLifeTile
+msgid "as reported by the disk"
+msgstr "за даними диска"
+
+#: MainForm.UpdateLifeTile
+msgid "total written "
+msgstr "усього записано "
+
+#: MainForm.UpdateTiles
+msgid "Disk status (SMART)"
+msgstr "Стан диска (SMART)"
+
+#: MainForm.UpdateTiles
+msgid "Temperature"
+msgstr "Температура"
+
+#: MainForm.UpdateTiles
+msgid "Power-on count"
+msgstr "Число ввімкнень"
+
+#: MainForm.UpdateTiles
+msgid "Power-on hours"
+msgstr "Години роботи"
+
+#: MainForm.UpdateTiles
+msgid " more)"
+msgstr " ін.)"
+
+#: MainForm.UpdateTiles
+msgid "SMART reports no problem"
+msgstr "SMART не повідомляє про проблеми"
+
+#: MainForm.UpdateTiles
+msgid "normal"
+msgstr "у нормі"
+
+#: MainForm.UpdateTiles
+msgid "elevated"
+msgstr "підвищена"
+
+#: MainForm.UpdateTiles
+msgid "too high – provide cooling"
+msgstr "зависока – забезпечте охолодження"
+
+#: MainForm.UpdateTiles
+msgid "not available"
+msgstr "недоступно"
+
+#: MainForm.UpdateTiles
+msgid "number of power-ups"
+msgstr "скільки разів диск вмикали"
+
+#: MainForm.UpdateTiles
+msgid " days of continuous use"
+msgstr " дн. безперервної роботи"
+
+#: MainForm.UpdateTiles
+msgid " years of continuous use"
+msgstr " року безперервної роботи"
+
+#: MainForm.UpdateSmartList
+msgid "bad"
+msgstr "погано"
+
+#: MainForm.UpdateSmartList
+msgid "caution"
+msgstr "увага"
+
+#: MainForm.UpdateSmartList
+msgid "Loading SMART data…"
+msgstr "Завантаження даних SMART…"
+
+#: MainForm.UpdateSmartList
+msgid "SMART data is not available: "
+msgstr "Дані SMART недоступні: "
+
+#: MainForm.UpdateSmartList
+msgid "unknown reason"
+msgstr "невідома причина"
+
+#: MainForm.UpdateSmartList
+msgid "Overall status: "
+msgstr "Загальний стан: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   data source: "
+msgstr "   ·   джерело даних: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   refreshed every 5 s"
+msgstr "   ·   оновлюється кожні 5 с"
+
+#: MainForm.UpdateButtons
+msgid "This disk holds Windows – it can only be tested by reading."
+msgstr "На цьому диску встановлено Windows – його можна перевіряти лише читанням."
+
+#: MainForm.UpdateButtons
+msgid "The computer starts from this disk (it holds the boot partition) – it can only be tested by reading."
+msgstr "З цього диска запускається комп’ютер (на ньому завантажувальний розділ) – його можна перевіряти лише читанням."
+
+#: MainForm.UpdateButtons
+msgid "The program runs from this disk – it can only be tested by reading."
+msgstr "З цього диска запущено програму – його можна перевіряти лише читанням."
+
+#: MainForm.RetestText
+msgid "↻  Retest slow and bad blocks"
+msgstr "↻  Повторити повільні та збійні блоки"
+
+#: MainForm.JudgeSpeed
+msgid "disk 9 (demo)"
+msgstr "диск 9 (демо)"
+
+#: MainForm.SmartSummary
+msgid "status "
+msgstr "стан: "
+
+#: MainForm.SmartSummary
+msgid "temperature "
+msgstr "температура "
+
+#: MainForm.SmartSummary
+msgid "reallocated sectors"
+msgstr "перепризначені сектори"
+
+#: MainForm.SmartSummary
+msgid "pending sectors"
+msgstr "сектори, що очікують перепризначення"
+
+#: MainForm.SmartSummary
+msgid "uncorrectable sectors"
+msgstr "невиправні сектори"
+
+#: MainForm.CounterName
+msgid "uncorrectable errors"
+msgstr "невиправні помилки"
+
+#: MainForm.CounterName
+msgid "data integrity errors"
+msgstr "помилки цілісності даних"
+
+#: MainForm.LogRunHeader
+msgid "The program is running with development switches ("
+msgstr "Програму запущено з ключами для розробки ("
+
+#: MainForm.LogRunHeader
+msgid "); the result may differ from a normal test."
+msgstr "); результат може відрізнятися від звичайного тесту."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started."
+msgstr "Вибраного диска вже немає там, де програма бачила його востаннє. Імовірно, його було від’єднано й під’єднано знову, і Windows надала йому інший номер. Тому тест не розпочато."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."
+msgstr "\r\n\r\nСписок дисків зараз буде завантажено знову. Перевірте, чи вибрано правильний диск, і запустіть тест ще раз."
+
+#: MainForm.StartRetest
+msgid "SMART before the test: "
+msgstr "SMART до тесту: "
+
+#: MainForm.StartRetest
+msgid "There were more slow and bad blocks than the program remembers. The first "
+msgstr "Повільних і збійних блоків було більше, ніж програма запам’ятовує. Повторно перевіряються перші "
+
+#: MainForm.StartRetest
+msgid " are tested again."
+msgstr "."
+
+#: MainForm.StartRetest
+msgid "Started "
+msgstr "Розпочато "
+
+#: MainForm.StartRetest
+msgid "blocks: "
+msgstr "блоків: "
+
+#: MainForm.StartRetest
+msgid " (in the previous test slow: "
+msgstr " (у попередньому тесті повільних: "
+
+#: MainForm.StartRetest
+msgid ", bad: "
+msgstr ", збійних: "
+
+#: MainForm.StartRetest
+msgid "), "
+msgstr "), усього "
+
+#: MainForm.StartRetest
+msgid " in total; each is tried "
+msgstr "; кожен перевіряється до "
+
+#: MainForm.StartRetest
+msgid " times"
+msgstr " разів"
+
+#: MainForm.StartRetest
+msgid "; random data is written, then read back and compared"
+msgstr "; записуються випадкові дані, які потім зчитуються й порівнюються"
+
+#: MainForm.BothText
+msgid "▶  Both tests in sequence (write, then read)"
+msgstr "▶  Обидва тести поспіль (запис, потім читання)"
+
+#: MainForm.StartTest
+msgid "\r\n\r\nDo you want to start the full test anyway?"
+msgstr "\r\n\r\nУсе одно почати повний тест?"
+
+#: MainForm.StartTest
+msgid "Slow disk connection"
+msgstr "Повільне під’єднання диска"
+
+#: MainForm.StartTest
+msgid "The disk has its write cache turned off, so writing will be much slower than reading."
+msgstr "Кеш запису диска вимкнено, тому запис буде значно повільнішим за читання."
+
+#: MainForm.BeginPhase
+msgid " – entire surface, "
+msgstr " – уся поверхня, "
+
+#: MainForm.BeginPhase
+msgid " samples of "
+msgstr " зразків по "
+
+#: MainForm.BeginPhase
+msgid " (total "
+msgstr " (усього "
+
+#: MainForm.BeginPhase
+msgid "The disk is so small that a quick test would not be faster than a full one. The whole surface is tested instead."
+msgstr "Диск такий малий, що швидкий тест не був би швидшим за повний. Тому перевіряється вся поверхня."
+
+#: MainForm.StopTest
+msgid "Stopping the test…"
+msgstr "Зупинення тесту…"
+
+#: MainForm.StatusLine
+msgid ":  block "
+msgstr ":  блок "
+
+#: MainForm.StatusLine
+msgid " of "
+msgstr " з "
+
+#: MainForm.StatusLine
+msgid ", attempt "
+msgstr ", спроба "
+
+#: MainForm.StatusLine
+msgid "   ·   position "
+msgstr "   ·   позиція "
+
+#: MainForm.StatusLine
+msgid "   ·   elapsed "
+msgstr "   ·   минуло "
+
+#: MainForm.StatusLine
+msgid "   ·   bad: "
+msgstr "   ·   збійні: "
+
+#: MainForm.StatusLine
+msgid "   ·   slow: "
+msgstr "   ·   повільні: "
+
+#: MainForm.StatusLine
+msgid "   ·   disconnections: "
+msgstr "   ·   від’єднання диска: "
+
+#: MainForm.StatusLine
+msgid "   ·   remaining about "
+msgstr "   ·   залишилося близько "
+
+#: MainForm.StatusLine
+msgid " + read-back check"
+msgstr " + перевірка читанням"
+
+#: MainForm.StatusLine
+msgid "   ·   bad blocks: "
+msgstr "   ·   збійні блоки: "
+
+#: MainForm.StatusLine
+msgid "   ·   ⚠ the disk is clearly damaged, you can stop the test"
+msgstr "   ·   ⚠ диск явно пошкоджений, тест можна зупинити"
+
+#: MainForm.OnUiTick
+msgid "The disk is clearly damaged (many slow or bad blocks). The full test keeps running, but you can stop it – the result is already clear."
+msgstr "Диск явно пошкоджений (багато повільних або збійних блоків). Повний тест триває, але його можна зупинити – результат уже зрозумілий."
+
+#: MainForm.UpdateSpeedChart
+msgid "Speed along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr "Швидкість по диску (MB/s) – ліворуч початок диска, праворуч кінець"
+
+#: MainForm.UpdateSpeedChart
+msgid "Write speed"
+msgstr "Швидкість запису"
+
+#: MainForm.UpdateSpeedChart
+msgid "Read speed"
+msgstr "Швидкість читання"
+
+#: MainForm.UpdateSpeedChart
+msgid " along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr " по диску (MB/s) – ліворуч початок диска, праворуч кінець"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   average "
+msgstr "   ·   середня "
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   dashed: reading, for comparison"
+msgstr "   ·   пунктир: читання для порівняння"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   orange: slower than the disk can go"
+msgstr "   ·   помаранчевий: повільніше, ніж здатен диск"
+
+#: MainForm.OnMapHover
+msgid "Blocks "
+msgstr "Блоки "
+
+#: MainForm.OnMapHover
+msgid "Block "
+msgstr "Блок "
+
+#: MainForm.OnMapHover
+msgid ", OK"
+msgstr ", у нормі"
+
+#: MainForm.OnMapHover
+msgid ", slow response"
+msgstr ", повільний відгук"
+
+#: MainForm.OnMapHover
+msgid ", ERROR"
+msgstr ", ПОМИЛКА"
+
+#: MainForm.OnMapHover
+msgid ", not tested"
+msgstr ", не перевірено"
+
+#: MainForm.OnMapHover
+msgid " (partly not tested)"
+msgstr " (частково не перевірено)"
+
+#: MainForm.DropNote
+msgid " In addition, the disk was disconnected and reconnected "
+msgstr " Крім того, під час тесту диск від’єднувався й під’єднувався знову, разів: "
+
+#: MainForm.DropNote
+msgid " times during the test."
+msgstr "."
+
+#: MainForm.DropNote
+msgid " time during the test."
+msgstr "."
+
+#: MainForm.PhaseFinished
+msgid "  write error"
+msgstr "  помилка запису"
+
+#: MainForm.PhaseFinished
+msgid "  read error"
+msgstr "  помилка читання"
+
+#: MainForm.PhaseFinished
+msgid " at position "
+msgstr " на позиції "
+
+#: MainForm.PhaseFinished
+msgid ", length "
+msgstr ", довжина "
+
+#: MainForm.PhaseFinished
+msgid "  verification error"
+msgstr "  помилка перевірки"
+
+#: MainForm.PhaseFinished
+msgid "the data read back does not match the data written"
+msgstr "прочитані дані не збігаються із записаними"
+
+#: MainForm.PhaseFinished
+msgid "the written data cannot be read – "
+msgstr "записані дані неможливо прочитати – "
+
+#: MainForm.PhaseFinished
+msgid "  … and "
+msgstr "  … і ще "
+
+#: MainForm.PhaseFinished
+msgid " more errors"
+msgstr " пом."
+
+#: MainForm.PhaseFinished
+msgid " failed: "
+msgstr " не вдався: "
+
+#: MainForm.PhaseFinished
+msgid " ended early at "
+msgstr " достроково завершено на "
+
+#: MainForm.PhaseFinished
+msgid " because the disk is clearly faulty"
+msgstr ", бо диск явно несправний"
+
+#: MainForm.PhaseFinished
+msgid " aborted at "
+msgstr " перервано на "
+
+#: MainForm.PhaseFinished
+msgid " finished"
+msgstr " завершено"
+
+#: MainForm.PhaseFinished
+msgid ", disconnections: "
+msgstr ", від’єднання диска: "
+
+#: MainForm.PhaseFinished
+msgid " (positions: "
+msgstr " (позиції: "
+
+#: MainForm.PhaseFinished
+msgid ", time "
+msgstr ", час "
+
+#: MainForm.PhaseFinished
+msgid " – bad blocks: "
+msgstr " – збійні блоки: "
+
+#: MainForm.PhaseFinished
+msgid ", slow blocks: "
+msgstr ", повільні блоки: "
+
+#: MainForm.PhaseFinished
+msgid ", average speed "
+msgstr ", середня швидкість "
+
+#: MainForm.PhaseFinished
+msgid "Read-back check: compared "
+msgstr "Перевірка читанням: порівняно "
+
+#: MainForm.PhaseFinished
+msgid ", mismatches and read errors: "
+msgstr ", розбіжності та помилки читання: "
+
+#: MainForm.PhaseFinished
+msgid "Speed: "
+msgstr "Швидкість: "
+
+#: MainForm.PhaseFinished
+msgid "Empty space: "
+msgstr "Порожні ділянки: "
+
+#: MainForm.PhaseFinished
+msgid "SMART after the test: "
+msgstr "SMART після тесту: "
+
+#: MainForm.PhaseFinished
+msgid "CAUTION: SMART data got worse during the test – "
+msgstr "УВАГА: під час тесту погіршилися дані SMART – "
+
+#: MainForm.PhaseFinished
+msgid "The read test was therefore not started."
+msgstr "Тому тест читання не розпочато."
+
+#: MainForm.PhaseFinished
+msgid "The write test was therefore not started."
+msgstr "Тому тест запису не розпочато."
+
+#: MainForm.PhaseFinished
+msgid "The read test was not started: the disk is no longer where the program last saw it."
+msgstr "Тест читання не розпочато: диска вже немає там, де програма бачила його востаннє."
+
+#: MainForm.PhaseFinished
+msgid "The write test was not started: the disk is no longer where the program last saw it."
+msgstr "Тест запису не розпочато: диска вже немає там, де програма бачила його востаннє."
+
+#: MainForm.RetestCounts
+msgid ", OK "
+msgstr ", у нормі: "
+
+#: MainForm.RetestCounts
+msgid ", slow "
+msgstr ", повільних: "
+
+#: MainForm.RetestCounts
+msgid ", bad "
+msgstr ", збійних: "
+
+#: MainForm.RetestCounts
+msgid ", not tried "
+msgstr ", не перевірено: "
+
+#: MainForm.ShowRetestVerdict
+msgid "Retest of slow and bad blocks ("
+msgstr "Повторний тест повільних і збійних блоків ("
+
+#: MainForm.ShowRetestVerdict
+msgid "The retest was aborted – "
+msgstr "Повторний тест перервано – "
+
+#: MainForm.ShowRetestVerdict
+msgid "bad "
+msgstr "збійних: "
+
+#: MainForm.ShowRetestVerdict
+msgid ". The error repeats at the same place; the disk is not reliable."
+msgstr ". Помилка повторюється в тому самому місці, диск ненадійний."
+
+#: MainForm.ShowRetestVerdict
+msgid "slow again "
+msgstr "знову повільних: "
+
+#: MainForm.ShowRetestVerdict
+msgid ", none bad. The slow response repeats at the same place, so the disk probably has a weak spot there. Keep an eye on SMART and keep important data backed up."
+msgstr ", збійних немає. Повільний відгук повторюється в тому самому місці, тож, імовірно, там у диска слабке місце. Стежте за SMART і тримайте резервну копію важливих даних."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed this time (each "
+msgstr "цього разу всі блоки пройшли перевірку (кожен "
+
+#: MainForm.ShowRetestVerdict
+msgid "), including those that reported an error before ("
+msgstr "), зокрема й ті, що раніше повідомляли про помилку ("
+
+#: MainForm.ShowRetestVerdict
+msgid "). A block that fails once and passes another time is unstable – do not rely on the disk and keep an eye on SMART."
+msgstr "). Блок, який одного разу дає збій, а іншого проходить перевірку, нестабільний – не покладайтеся на диск і стежте за SMART."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed without delay this time (each "
+msgstr "цього разу всі блоки пройшли перевірку без затримки (кожен "
+
+#: MainForm.ShowRetestVerdict
+msgid "). The slow response in the previous test was most likely a momentary delay, not a faulty spot on the disk."
+msgstr "). Повільний відгук у попередньому тесті, найімовірніше, був тимчасовою затримкою, а не дефектом диска."
+
+#: MainForm.ShowVerdict
+msgid "bad blocks: "
+msgstr "збійні блоки: "
+
+#: MainForm.ShowVerdict
+msgid ", slow: "
+msgstr ", повільні: "
+
+#: MainForm.ShowVerdict
+msgid " In addition, SMART data got worse during the test: "
+msgstr " Крім того, під час тесту погіршилися дані SMART: "
+
+#: MainForm.ShowVerdict
+msgid " The disk is faulty or badly connected (cable, enclosure, port)."
+msgstr " Диск несправний або погано під’єднаний (кабель, корпус, порт)."
+
+#: MainForm.ShowVerdict
+msgid " In addition, the disk status according to SMART is "
+msgstr " Крім того, стан диска за даними SMART: "
+
+#: MainForm.ShowVerdict
+msgid " Do not store anything on such a disk."
+msgstr " Не зберігайте нічого на такому диску."
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk responds extremely slowly"
+msgstr "✖  Диск відповідає вкрай повільно"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk has too many unreadable places"
+msgstr "✖  На диску забагато місць, які не читаються"
+
+#: MainForm.ShowVerdict
+msgid "), so the test ended early."
+msgstr "), тому тест завершено достроково."
+
+#: MainForm.ShowVerdict
+msgid "The test was aborted."
+msgstr "Тест перервано."
+
+#: MainForm.ShowVerdict
+msgid " Until then it found errors ("
+msgstr " До цього він виявив помилки ("
+
+#: MainForm.ShowVerdict
+msgid "). The disk is not reliable."
+msgstr "). Диск ненадійний."
+
+#: MainForm.ShowVerdict
+msgid " Until then the disk responded very slowly ("
+msgstr " До цього диск відповідав дуже повільно ("
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples – to be sure, run the full test as well."
+msgstr " Швидкий тест перевірив лише зразки – для певності виконайте й повний тест."
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples. Only the full write test makes sure the disk really has the capacity it reports."
+msgstr " Швидкий тест перевірив лише зразки. Переконатися, що диск справді має заявлену ємність, дає змогу тільки повний тест запису."
+
+#: MainForm.ShowVerdict
+msgid " Both tests in sequence (write, then read) check the whole surface, but the write erases the disk."
+msgstr " Усю поверхню перевіряють обидва тести поспіль (запис, потім читання), але запис стирає всі дані на диску."
+
+#: MainForm.ShowVerdict
+msgid " The write test checks the whole disk, but it erases it."
+msgstr " Увесь диск перевіряє тест запису, але він стирає всі дані на диску."
+
+#: MainForm.ShowVerdict
+msgid "✖  The test found errors – "
+msgstr "✖  Тест виявив помилки – "
+
+#: MainForm.ShowVerdict
+msgid ". The disk is not reliable."
+msgstr ". Диск ненадійний."
+
+#: MainForm.ShowVerdict
+msgid "✖  No errors, but the disk responds very slowly (slow blocks: "
+msgstr "✖  Помилок немає, але диск відповідає дуже повільно (повільні блоки: "
+
+#: MainForm.ShowVerdict
+msgid "⚠  The disk was disconnected and reconnected "
+msgstr "⚠  Диск під час тесту від’єднувався й під’єднувався знову, разів: "
+
+#: MainForm.ShowVerdict
+msgid " times during the test. Every place passed without an error in the end"
+msgstr ". Зрештою всі місця пройшли перевірку без помилок"
+
+#: MainForm.ShowVerdict
+msgid " time during the test. Every place passed without an error in the end"
+msgstr ". Зрештою всі місця пройшли перевірку без помилок"
+
+#: MainForm.ShowVerdict
+msgid " (slow blocks: "
+msgstr " (повільні блоки: "
+
+#: MainForm.ShowVerdict
+msgid ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection."
+msgstr ", але такий тест не можна вважати бездоганним. Причиною може бути диск або його під’єднання: кабель, корпус, порт чи інший диск у тому самому корпусі. Повторіть тест з іншим під’єднанням."
+
+#: MainForm.ShowVerdict
+msgid "⚠  No errors, but slow response (slow blocks: "
+msgstr "⚠  Помилок немає, але відгук повільний (повільні блоки: "
+
+#: MainForm.ShowVerdict
+msgid "). Keep an eye on SMART and repeat the test."
+msgstr "). Стежте за SMART і повторіть тест."
+
+#: MainForm.ShowVerdict
+msgid "). On flash drives and cards an occasional delay need not be a fault. Retest the slow blocks: if the same ones stay slow, the medium is weakening there."
+msgstr "). Для флеш-накопичувачів і карт пам’яті поодинока затримка не обов’язково означає несправність. Повторіть тест повільних блоків: якщо повільними залишаться ті самі, носій у цих місцях слабшає."
+
+#: MainForm.ShowVerdict
+msgid "; the test did not check it."
+msgstr "; тест їх не перевірив."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but SMART data got worse during it: "
+msgstr "⚠  Тест не виявив помилок, але під час нього погіршилися дані SMART: "
+
+#: MainForm.ShowVerdict
+msgid ". Keep an eye on the disk and repeat the test."
+msgstr ". Стежте за диском і повторіть тест."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but it did not check most "
+msgstr "⚠  Тест не виявив помилок, але більшу частину "
+
+#: MainForm.ShowVerdict
+msgid "of the disk"
+msgstr "диска"
+
+#: MainForm.ShowVerdict
+msgid "of the sampled area"
+msgstr "зразків"
+
+#: MainForm.ShowVerdict
+msgid ": "
+msgstr " не перевірив: "
+
+#: MainForm.ShowVerdict
+msgid ": the whole disk was written and then read."
+msgstr ": увесь диск було записано, а потім прочитано."
+
+#: MainForm.ShowVerdict
+msgid ": the samples were written and then read."
+msgstr ": зразки було записано, а потім прочитано."
+
+#: MainForm.ShowVerdict
+msgid ", the written data was read back correctly."
+msgstr ", записані дані прочитано правильно."
+
+#: MainForm.ShowVerdict
+msgid " However, something held the test speed back; the log says what."
+msgstr " Проте щось обмежувало швидкість тесту; що саме, вказано в журналі."
+
+#: MainForm.ShowVerdict
+msgid " However, the disk status according to SMART is "
+msgstr " Проте стан диска за даними SMART: "
+
+#: MainForm.ShowVerdict
+msgid ". A clean test does not change that: do not rely on the disk and keep important data backed up."
+msgstr ". Тест без помилок цього не змінює: не покладайтеся на диск і тримайте резервну копію важливих даних."
+
+#: MainForm.ShowVerdict
+msgid "Test finished without errors"
+msgstr "Тест завершено без помилок"
+
+#: MainForm.ShowVerdict
+msgid " However, "
+msgstr " Проте "
+
+#: MainForm.ShowVerdict
+msgid " In addition, "
+msgstr " Крім того, "
+
+#: MainForm.FakeText
+msgid "The disk reports a false capacity: it claims "
+msgstr "Диск повідомляє фальшиву ємність: заявлено "
+
+#: MainForm.FakeText
+msgid ", but written data does not stay where it belongs."
+msgstr ", але записані дані не залишаються там, де мають бути."
+
+#: MainForm.FakeText
+msgid ", but it keeps data on only about "
+msgstr ", але дані він зберігає лише приблизно на "
+
+#: MainForm.FakeText
+msgid " At position "
+msgstr " На позиції "
+
+#: MainForm.FakeText
+msgid " it returned the data the program had written at position "
+msgstr " він повернув дані, які програма записала на позиції "
+
+#: MainForm.FakeText
+msgid " (such places: "
+msgstr " (таких місць: "
+
+#: MainForm.FakeText
+msgid " From position "
+msgstr " Від позиції "
+
+#: MainForm.FakeText
+msgid " to the end of the disk the written data did not come back."
+msgstr " до кінця диска записані дані не повернулися."
+
+#: MainForm.SmartBadReason
+msgid " and more"
+msgstr " та ін."
+
+#: MainForm.EmptyPhrase
+msgid "that the disk normally returns without reading it"
+msgstr "які диск зазвичай повертає без читання"
+
+#: MainForm.EmptyPhrase
+msgid "that an SSD normally returns without reading its memory cells"
+msgstr "які SSD зазвичай повертає, не читаючи комірок пам’яті"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk answered for without reading its platters"
+msgstr "які диск повернув, не читаючи пластин"
+
+#: MainForm.EmptyPhrase
+msgid " is empty space "
+msgstr " – це порожні ділянки, "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "Текстовий файл (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "Не вдалося зберегти звіт: "
+
+#: MainForm.OnClosing
+msgid "A disk test is running. Do you really want to stop it and close the program?"
+msgstr "Триває тест диска. Справді зупинити його й закрити програму?"
+
+#: MainForm.AutomationFailed
+msgid "AUTOMATIC START CANCELLED: "
+msgstr "АВТОМАТИЧНИЙ ЗАПУСК СКАСОВАНО: "
+
+#: Native.ErrorText
+msgid " (code "
+msgstr " (код "
+
+#: Program.ReportCrash
+msgid "unknown error"
+msgstr "невідома помилка"
+
+#: Program.ReportCrash
+msgid "An unexpected error occurred in the program:"
+msgstr "У програмі сталася неочікувана помилка:"
+
+#: Program.ReportCrash
+msgid "The program keeps running. If it behaves oddly, close it and start it again."
+msgstr "Програма продовжує працювати. Якщо вона поводитиметься дивно, закрийте її та запустіть знову."
+
+#: Program.ReportCrash
+msgid "The program will now close. A running test ends with it; nothing more will be written to the disk."
+msgstr "Зараз програма закриється. Поточний тест на цьому завершується; на диск більше нічого не буде записано."
+
+#: Program.ReportCrash
+msgid "Please report the error on the project page (the link is at the bottom of the program window)."
+msgstr "Повідомте про помилку на сторінці проєкту (посилання внизу вікна програми)."
+
+#: Report.get_NotReported
+msgid "the program cannot tell for this disk model"
+msgstr "програма не може визначити для цієї моделі диска"
+
+#: Report.BuildAll
+msgid " – overview of all disks"
+msgstr " – огляд усіх дисків"
+
+#: Report.BuildAll
+msgid "Created: "
+msgstr "Створено: "
+
+#: Report.BuildAll
+msgid "Administrator rights: "
+msgstr "Права адміністратора: "
+
+#: Report.BuildAll
+msgid "Load"
+msgstr "Навантаження"
+
+#: Report.BuildAll
+msgid "could not be measured"
+msgstr "не вдалося виміряти"
+
+#: Report.BuildOne
+msgid " – report"
+msgstr " – звіт"
+
+#: Report.AppendDisk
+msgid "Model"
+msgstr "Модель"
+
+#: Report.AppendDisk
+msgid "Serial number"
+msgstr "Серійний номер"
+
+#: Report.AppendDisk
+msgid "Firmware"
+msgstr "Мікропрограма"
+
+#: Report.AppendDisk
+msgid "Type"
+msgstr "Тип"
+
+#: Report.AppendDisk
+msgid "Interface"
+msgstr "Інтерфейс"
+
+#: Report.AppendDisk
+msgid "  (SLOW – tests will take needlessly long)"
+msgstr "  (ПОВІЛЬНИЙ – тести триватимуть невиправдано довго)"
+
+#: Report.AppendDisk
+msgid "Capacity"
+msgstr "Ємність"
+
+#: Report.AppendDisk
+msgid " bytes)"
+msgstr " байтів)"
+
+#: Report.AppendDisk
+msgid "Sector"
+msgstr "Сектор"
+
+#: Report.AppendDisk
+msgid " B logical, "
+msgstr " B логічний, "
+
+#: Report.AppendDisk
+msgid " B physical"
+msgstr " B фізичний"
+
+#: Report.AppendDisk
+msgid "Write cache"
+msgstr "Кеш запису"
+
+#: Report.AppendDisk
+msgid "off – so the disk writes more slowly than it reads"
+msgstr "вимкнено – тому диск записує повільніше, ніж читає"
+
+#: Report.AppendDisk
+msgid "on"
+msgstr "увімкнено"
+
+#: Report.AppendDisk
+msgid "Volumes"
+msgstr "Томи"
+
+#: Report.AppendDisk
+msgid "  (disk with the computer's boot partition)"
+msgstr "  (диск із завантажувальним розділом комп’ютера)"
+
+#: Report.AppendDisk
+msgid "  (system disk)"
+msgstr "  (системний диск)"
+
+#: Report.AppendDisk
+msgid "Status (SMART)"
+msgstr "Стан (SMART)"
+
+#: Report.AppendDisk
+msgid "SMART source"
+msgstr "Джерело SMART"
+
+#: Report.AppendDisk
+msgid "unavailable – "
+msgstr "недоступно – "
+
+#: Report.AppendDisk
+msgid "Life remaining"
+msgstr "Залишок ресурсу"
+
+#: Report.AppendDisk
+msgid "Total written"
+msgstr "Усього записано"
+
+#: Report.AppendDisk
+msgid "TRIM"
+msgstr "TRIM"
+
+#: Report.AppendDisk
+msgid "Value Worst   Thr  "
+msgstr "Знач. Найг. Поріг  "
+
+#: Report.AppendDisk
+msgid "  Status"
+msgstr "  Стан"
+
+#: Report.AppendDisk
+msgid "BAD"
+msgstr "ПОГАНО"
+
+#: Report.AppendDisk
+msgid "CAUTION"
+msgstr "УВАГА"
+
+#: Report.AppendTest
+msgid "finished"
+msgstr "завершено"
+
+#: Report.AppendTest
+msgid "aborted"
+msgstr "перервано"
+
+#: Report.AppendTest
+msgid "ended early – the disk is clearly faulty ("
+msgstr "завершено достроково – диск явно несправний ("
+
+#: Report.AppendTest
+msgid " tested blocks slow or bad)"
+msgstr " перевірених блоків повільні або збійні)"
+
+#: Report.AppendTest
+msgid "failed: "
+msgstr "помилка: "
+
+#: Report.AppendTest
+msgid "running"
+msgstr "виконується"
+
+#: Report.AppendTest
+msgid "Started"
+msgstr "Розпочато"
+
+#: Report.AppendTest
+msgid "Duration"
+msgstr "Тривалість"
+
+#: Report.AppendTest
+msgid "Processed"
+msgstr "Оброблено"
+
+#: Report.AppendTest
+msgid "  (samples of "
+msgstr "  (зразки по "
+
+#: Report.AppendTest
+msgid " at "
+msgstr " у "
+
+#: Report.AppendTest
+msgid " places on the disk)"
+msgstr " місцях диска)"
+
+#: Report.AppendTest
+msgid "; skipped "
+msgstr "; пропущено "
+
+#: Report.AppendTest
+msgid " after slow or bad places"
+msgstr " після повільних або збійних місць"
+
+#: Report.AppendTest
+msgid "Average speed"
+msgstr "Середня швидкість"
+
+#: Report.AppendTest
+msgid "Bad blocks"
+msgstr "Збійні блоки"
+
+#: Report.AppendTest
+msgid "Slow blocks"
+msgstr "Повільні блоки"
+
+#: Report.AppendTest
+msgid "Disconnections"
+msgstr "Від’єднання диска"
+
+#: Report.AppendTest
+msgid "Read-back check"
+msgstr "Перевірка читанням"
+
+#: Report.AppendTest
+msgid "compared "
+msgstr "порівняно "
+
+#: Report.AppendTest
+msgid ", average "
+msgstr ", у середньому "
+
+#: Report.AppendTest
+msgid "False capacity"
+msgstr "Фальшива ємність"
+
+#: Report.AppendTest
+msgid "Note"
+msgstr "Примітка"
+
+#: Report.AppendTest
+msgid "Speed"
+msgstr "Швидкість"
+
+#: Report.AppendTest
+msgid "Empty space"
+msgstr "Порожні ділянки"
+
+#: Report.AppendRetest
+msgid " (slow and bad blocks only)"
+msgstr " (лише повільні та збійні блоки)"
+
+#: Report.AppendRetest
+msgid "Blocks retested"
+msgstr "Блоків повторно"
+
+#: Report.AppendRetest
+msgid "), each tried up to "
+msgstr "), кожен перевіряється до "
+
+#: Report.AppendRetest
+msgid "Result"
+msgstr "Результат"
+
+#: Report.AppendRetest
+msgid "OK "
+msgstr "у нормі: "
+
+#: Report.AppendRetest
+msgid "mismatches and read errors: "
+msgstr "розбіжності та помилки читання: "
+
+#: SmartData.HealthText
+msgid "Good"
+msgstr "Добре"
+
+#: SmartData.HealthText
+msgid "Caution"
+msgstr "Увага"
+
+#: SmartData.HealthText
+msgid "Bad"
+msgstr "Погано"
+
+#: SmartData.HealthText
+msgid "Unknown"
+msgstr "Невідомо"
+
+#: SmartReader.Read
+msgid "A file has no SMART data."
+msgstr "Файл не має даних SMART."
+
+#: SmartReader.ReadCore
+msgid "The NVMe disk did not provide health data."
+msgstr "Диск NVMe не надав даних про стан."
+
+#: SmartReader.ReadCore
+msgid "Reading SMART requires running as administrator."
+msgstr "Для читання SMART програму потрібно запустити від імені адміністратора."
+
+#: SmartReader.ReadCore
+msgid "SMART data could not be read right now."
+msgstr "Зараз не вдалося прочитати дані SMART."
+
+#: SmartReader.NoSmartText
+msgid "The disk has no SMART function. Only a surface test can show its condition."
+msgstr "Диск не має функції SMART. Його стан може показати лише тест поверхні."
+
+#: SmartReader.NoSmartText
+msgid "SMART is switched off on this disk. It is usually switched on in the BIOS setup."
+msgstr "Функцію SMART на цьому диску вимкнено. Зазвичай її вмикають у налаштуваннях BIOS."
+
+#: SmartReader.NoSmartText
+msgid "The disk or its USB adapter does not allow reading SMART."
+msgstr "Диск або його USB-адаптер не дає змоги читати SMART."
+
+#: SmartReader.NoSmartText
+msgid "The disk is connected through a RAID controller (for example Intel RST) and its driver does not pass SMART data on to the program. The controller maker's tool shows the disk's condition."
+msgstr "Диск під’єднано через контролер RAID (наприклад, Intel RST), драйвер якого не передає програмі дані SMART. Стан диска покаже утиліта виробника контролера."
+
+#: SmartReader.NoSmartText
+msgid "SAS disks have their own counterpart of SMART, which this program does not read."
+msgstr "Диски SAS мають власний аналог SMART, який ця програма не читає."
+
+#: SmartReader.NoSmartText
+msgid "A virtual disk has no SMART data."
+msgstr "Віртуальний диск не має даних SMART."
+
+#: SmartReader.NoSmartText
+msgid "The disk does not provide SMART data."
+msgstr "Диск не надає даних SMART."
+
+#: SmartReader.FlashNoSmart
+msgid "Flash drives and memory cards do not provide SMART data. Only a surface test can show their condition."
+msgstr "Флеш-накопичувачі та карти пам’яті не надають даних SMART. Їхній стан може показати лише тест поверхні."
+
+#: SmartReader.MethodName
+msgid "ATA (legacy interface)"
+msgstr "ATA (застарілий інтерфейс)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 16)"
+msgstr "ATA через USB (SAT 16)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 12)"
+msgstr "ATA через USB (SAT 12)"
+
+#: SmartReader.ParseForTest
+msgid "test data"
+msgstr "тестові дані"
+
+#: SmartReader.ParseAta
+msgid " below the manufacturer's threshold"
+msgstr " – нижче порога виробника"
+
+#: SmartReader.ParseAta
+msgid "Number of times in its whole life that the disk reported a read error it could not correct: "
+msgstr "Скільки разів за весь час роботи диск повідомив про помилку читання, яку не зміг виправити: "
+
+#: SmartReader.ParseAta
+msgid "The disk stores two numbers side by side here (the whole value is "
+msgstr "Диск зберігає тут два числа поруч (повне значення – "
+
+#: SmartReader.ParseAta
+msgid "). The program takes the first of them as the number of errors, because the disk itself rates this attribute at "
+msgstr "). За кількість помилок програма бере перше з них, бо оцінка цього атрибута самим диском – "
+
+#: SmartReader.ParseAta
+msgid " points out of 100, which does not fit so large a number of errors. "
+msgstr " зі 100, а це не відповідає такій великій кількості помилок. "
+
+#: SmartReader.ParseAta
+msgid "Uncorrectable errors are growing: "
+msgstr "Кількість невиправних помилок зростає: "
+
+#: SmartReader.ParseAta
+msgid "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."
+msgstr "Відколи програма стежить за диском, додалися нові помилки. Це ознака пошкодження: створіть резервну копію даних і заплануйте заміну диска."
+
+#: SmartReader.ParseAta
+msgid "Repeated errors are a sign of damage: back up your data and plan a replacement."
+msgstr "Повторювані помилки – ознака пошкодження: створіть резервну копію даних і заплануйте заміну диска."
+
+#: SmartReader.ParseAta
+msgid "Isolated uncorrectable errors: "
+msgstr "Поодинокі невиправні помилки: "
+
+#: SmartReader.ParseAta
+msgid "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."
+msgstr "Лічильник ніколи не обнуляється, тож це може бути давня подія. Поодинока помилка – не причина міняти диск; важливо, чи зростає це число. Майте резервну копію та виконайте повний тест читання."
+
+#: SmartReader.ParseAta
+msgid "sectors read: "
+msgstr "прочитано секторів: "
+
+#: SmartReader.ParseAta
+msgid "whole value: "
+msgstr "повне значення: "
+
+#: SmartReader.LifeNote
+msgid "Life remaining: "
+msgstr "Залишковий ресурс: "
+
+#: SmartReader.LifeNote
+msgid "Only "
+msgstr "Залишилося лише "
+
+#: SmartReader.LifeNote
+msgid " % of life left"
+msgstr " % ресурсу"
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9"
+msgstr "атрибут A9"
+
+#: SmartReader.InterpretSsd
+msgid "attribute "
+msgstr "атрибут "
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9, agrees with the erase counts"
+msgstr "атрибут A9, узгоджується з кількістю циклів стирання"
+
+#: SmartReader.ParseNvme
+msgid "Percentage Used value"
+msgstr "показник Percentage Used"
+
+#: SmartReader.ParseNvme
+msgid "spare capacity is running out"
+msgstr "вичерпується резервна ємність"
+
+#: SmartReader.ParseNvme
+msgid "temperature out of limits"
+msgstr "температура поза допустимими межами"
+
+#: SmartReader.ParseNvme
+msgid "reduced reliability"
+msgstr "знижена надійність"
+
+#: SmartReader.ParseNvme
+msgid "disk is read-only"
+msgstr "диск доступний лише для читання"
+
+#: SmartReader.ParseNvme
+msgid "memory backup failed"
+msgstr "збій резервного живлення пам’яті"
+
+#: SmartReader.ParseNvme
+msgid "Critical warning: "
+msgstr "Критичне попередження: "
+
+#: SmartReader.ParseNvme
+msgid "Spare capacity below the threshold"
+msgstr "Резервна ємність нижче порога"
+
+#: SmartReader.ParseNvme
+msgid "Number of times in its whole life that the disk could not read data back correctly: "
+msgstr "Скільки разів за весь час роботи диск не зміг правильно прочитати дані: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors are growing: "
+msgstr "Кількість помилок цілісності даних зростає: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors: "
+msgstr "Помилки цілісності даних: "
+
+#: SmartReader.ParseNvme
+msgid "Isolated data integrity errors: "
+msgstr "Поодинокі помилки цілісності даних: "
+
+#: SpeedJudge.PossibleCauses
+msgid "possible causes: "
+msgstr "можливі причини: "
+
+#: SpeedJudge.PossibleCauses
+msgid "a write cache that is turned off, "
+msgstr "вимкнений кеш запису, "
+
+#: SpeedJudge.PossibleCauses
+msgid "shingled recording (SMR) or another program working with the disk"
+msgstr "черепичний запис (SMR) або інша програма, що працює з диском"
+
+#: SpeedJudge.UsbLimit
+msgid " is slow"
+msgstr " повільне"
+
+#: SpeedJudge.UsbLimit
+msgid " carries only around "
+msgstr " передає лише близько "
+
+#: SpeedJudge.Judge
+msgid "the connection through "
+msgstr "під’єднання через "
+
+#: SpeedJudge.Judge
+msgid "in the same enclosure "
+msgstr "у тому самому корпусі "
+
+#: SpeedJudge.Judge
+msgid " is working at the same time and both disks share one chip"
+msgstr " працює одночасно, і обидва диски використовують один чип"
+
+#: SpeedJudge.Judge
+msgid "writing runs at "
+msgstr "запис виконується на рівні "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place"
+msgstr " % швидкості читання в цьому місці"
+
+#: SpeedJudge.Judge
+msgid "the disk has its write cache turned off"
+msgstr "кеш запису диска вимкнено"
+
+#: SpeedJudge.Judge
+msgid "The speed is most likely limited by the connection: "
+msgstr "Швидкість, найімовірніше, обмежує під’єднання: "
+
+#: SpeedJudge.Judge
+msgid "Slower than the disk can go: "
+msgstr "Повільніше, ніж здатен диск: "
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing runs at "
+msgstr "Швидкість нормальна: запис виконується на рівні "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place."
+msgstr " % швидкості читання в цьому місці."
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing is as fast as reading here."
+msgstr "Швидкість нормальна: запис тут такий самий швидкий, як читання."
+
+#: TestResult.get_SpeedText
+msgid "On average, writing ran at "
+msgstr "У середньому запис виконувався на рівні "
+
+#: TestResult.get_SpeedText
+msgid " % of the read speed in the same places on the disk."
+msgstr " % швидкості читання в тих самих місцях диска."
+
+#: TestResult.get_SpeedText
+msgid "Writing was as fast as reading in the same places on the disk."
+msgstr "Запис був таким самим швидким, як читання в тих самих місцях диска."
+
+#: TestResult.get_SpeedText
+msgid "The test speed was most likely limited by the slow USB port (in "
+msgstr "Швидкість тесту, найімовірніше, обмежував повільний порт USB (для "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested)."
+msgstr " % перевірених блоків)."
+
+#: TestResult.get_SpeedText
+msgid "The test ran slower than the disk can go in "
+msgstr "Тест виконувався повільніше, ніж здатен диск, для "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested."
+msgstr " % перевірених блоків."
+
+#: TestResult.get_SpeedText
+msgid "The disk was connected through a slow USB port."
+msgstr "Диск був під’єднаний через повільний порт USB."
+
+#: TestResult.get_SpeedText
+msgid "In the same enclosure, "
+msgstr "У тому самому корпусі "
+
+#: TestResult.get_SpeedText
+msgid "another disk"
+msgstr "інший диск"
+
+#: TestResult.get_SpeedText
+msgid " was working at the same time; both disks share one chip."
+msgstr " працював одночасно; обидва диски використовують один чип."
+
+#: TestResult.get_SpeedText
+msgid "The disk has its write cache turned off."
+msgstr "Кеш запису диска вимкнено."
+
+#: TestResult.get_EmptyText
+msgid "of the data read was all zeros. "
+msgstr "прочитаних даних – самі нулі. "
+
+#: TestResult.get_EmptyText
+msgid "A disk that supports TRIM normally returns such places without reading them, so the test did not check them."
+msgstr "Диск із підтримкою TRIM зазвичай повертає такі місця, не читаючи їх, тому тест їх не перевірив."
+
+#: TestResult.get_EmptyText
+msgid "Whether the disk really read them could not be measured."
+msgstr "Чи справді диск їх читав, виміряти не вдалося."
+
+#: TestResult.get_EmptyText
+msgid "Response of the disk in these places: "
+msgstr "Відгук диска в цих місцях: "
+
+#: TestResult.get_EmptyText
+msgid ", in places with data: "
+msgstr ", у місцях із даними: "
+
+#: TestResult.get_EmptyText
+msgid "The disk really read them."
+msgstr "Диск справді їх читав."
+
+#: TestResult.get_EmptyText
+msgid "The disk returned them without reading its platters, so the test did not check them."
+msgstr "Диск повернув їх, не читаючи пластин, тому тест їх не перевірив."
+
+#: TestResult.get_DropoutPlaces
+msgid " and "
+msgstr " і "
+
+#: TestResult.get_Title
+msgid "Write retest"
+msgstr "Повторний тест запису"
+
+#: TestResult.get_Title
+msgid "Read retest"
+msgstr "Повторний тест читання"
+
+#: TestResult.get_Title
+msgid "Quick write test"
+msgstr "Швидкий тест запису"
+
+#: TestResult.get_Title
+msgid "Quick read test"
+msgstr "Швидкий тест читання"
+
+#: TestResult.get_Title
+msgid "Full write test"
+msgstr "Повний тест запису"
+
+#: TestResult.get_Title
+msgid "Full read test"
+msgstr "Повний тест читання"
+
+#: SurfaceTester.Run
+msgid "The disk is no longer where the program last saw it: it was disconnected, or Windows gave it a different number. The test did not start and nothing was written to any disk."
+msgstr "Диска вже немає там, де програма бачила його востаннє: його від’єднано або Windows надала йому інший номер. Тест не розпочато, на жоден диск нічого не записано."
+
+#: SurfaceTester.Run
+msgid "dismounting volumes and preparing the disk…"
+msgstr "відключення томів і підготовка диска…"
+
+#: SurfaceTester.Run
+msgid "The disk could not be opened: "
+msgstr "Не вдалося відкрити диск: "
+
+#: SurfaceTester.Run
+msgid "Access to the disk was denied. The program must run as administrator."
+msgstr "У доступі до диска відмовлено. Програму потрібно запустити від імені адміністратора."
+
+#: SurfaceTester.Run
+msgid "Out of memory."
+msgstr "Недостатньо пам’яті."
+
+#: SurfaceTester.Run
+msgid "A disk this old may not manage a write for which it has to move its heads. Before each write the program therefore briefly reads the start of the track it writes to, so that the heads move during the read."
+msgstr "Такий старий диск може не впоратися із записом, для якого потрібно перемістити головки. Тому перед кожним записом програма коротко читає початок доріжки, на яку записує, щоб головки перемістилися ще під час читання."
+
+#: SurfaceTester.Run
+msgid " Windows does not give the track size, so the place of the write itself is read."
+msgstr " Windows не повідомляє розмір доріжки, тому читається саме місце запису."
+
+#: SurfaceTester.Run
+msgid " Disk geometry according to Windows (cylinders/heads/sectors per track): "
+msgstr " Геометрія диска за даними Windows (циліндри/головки/сектори на доріжку): "
+
+#: SurfaceTester.Run
+msgid "waiting for Windows to finish working with the disk after preparing it…"
+msgstr "очікування, доки Windows завершить роботу з диском після його підготовки…"
+
+#: SurfaceTester.Run
+msgid "preparing random data…"
+msgstr "підготовка випадкових даних…"
+
+#: SurfaceTester.Run
+msgid "verifying the written data by reading it back…"
+msgstr "перевірка записаних даних читанням…"
+
+#: SurfaceTester.Run
+msgid "At some places the write did not succeed at first and the program repeated it after a short pause (repeats: "
+msgstr "У деяких місцях запис не вдався з першого разу, і програма повторила його після короткої паузи (повторів: "
+
+#: SurfaceTester.Run
+msgid "; most attempts for one place that was written: "
+msgstr "; найбільше спроб для одного записаного місця: "
+
+#: SurfaceTester.Run
+msgid "finishing the write…"
+msgstr "завершення запису…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk predates LBA addressing. Disks this old may not handle large requests, so the test works in pieces of "
+msgstr "Диск випущено до появи адресації LBA. Такі старі диски можуть не впоратися з великими запитами, тому тест працює частинами по "
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk cannot handle requests of "
+msgstr "Диск не може обробляти запити розміром "
+
+#: SurfaceTester.CheckRequestSize
+msgid " (found during the previous test). The test therefore works in pieces of "
+msgstr " (виявлено під час попереднього тесту). Тому тест працює частинами по "
+
+#: SurfaceTester.CheckRequestSize
+msgid "checking how large requests the disk can handle (this can take several minutes on a very old disk)…"
+msgstr "перевірка, наскільки великі запити може обробляти диск (для дуже старого диска це може тривати кілька хвилин)…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "A stretch of "
+msgstr "Ділянку розміром "
+
+#: SurfaceTester.CheckRequestSize
+msgid " at the start of the disk could not be read in one request ("
+msgstr " на початку диска не вдалося прочитати одним запитом ("
+
+#: SurfaceTester.CheckRequestSize
+msgid "), but in pieces of "
+msgstr "), але частинами по "
+
+#: SurfaceTester.CheckRequestSize
+msgid " all of it was read. Some very old disks behave this way. The test therefore works in smaller pieces."
+msgstr " її прочитано повністю. Так поводяться деякі дуже старі диски. Тому тест працює меншими частинами."
+
+#: SurfaceTester.WarmUp
+msgid "waking the disk…"
+msgstr "пробудження диска…"
+
+#: SurfaceTester.MeasureReference
+msgid "measuring the read speed for comparison…"
+msgstr "вимірювання швидкості читання для порівняння…"
+
+#: SurfaceTester.MeasureReference
+msgid "Read speed for comparison with writing: "
+msgstr "Швидкість читання для порівняння із записом: "
+
+#: SurfaceTester.MeasureReference
+msgid " at the start of the disk, "
+msgstr " на початку диска, "
+
+#: SurfaceTester.MeasureReference
+msgid " at the end."
+msgstr " у кінці."
+
+#: SurfaceTester.FinishSsd
+msgid "The disk does not report TRIM support, so its blocks were not released after the test."
+msgstr "Диск не повідомляє про підтримку TRIM, тому його блоки після тесту не звільнено."
+
+#: SurfaceTester.FinishSsd
+msgid "zeroing the start and end of the disk…"
+msgstr "обнулення початку та кінця диска…"
+
+#: SurfaceTester.TrimAll
+msgid "releasing SSD blocks with TRIM – "
+msgstr "звільнення блоків SSD командою TRIM – "
+
+#: SurfaceTester.TrimAll
+msgid "The TRIM command failed after the test ("
+msgstr "Після тесту не вдалося виконати команду TRIM ("
+
+#: SurfaceTester.TrimAll
+msgid "). The disk is usable; the blocks will be released when it is formatted."
+msgstr "). Диск придатний до використання; блоки буде звільнено під час форматування."
+
+#: SurfaceTester.TrimAll
+msgid "After the test the whole disk was released with the TRIM command."
+msgstr "Після тесту весь диск звільнено командою TRIM."
+
+#: SurfaceTester.DoChunk
+msgid "The disk stopped responding (a long run of instant errors) at position "
+msgstr "Диск перестав відповідати (довга низка миттєвих помилок) на позиції "
+
+#: SurfaceTester.DoChunk
+msgid ". Last error: "
+msgstr ". Остання помилка: "
+
+#: SurfaceTester.JudgeEmpty
+msgid "checking whether the disk really read the empty areas…"
+msgstr "перевірка, чи справді диск читав порожні ділянки…"
+
+#: SurfaceTester.VerifyChunk
+msgid "verifying the written data by reading it back – "
+msgstr "перевірка записаних даних читанням – "
+
+#: SurfaceTester.WriteWithSeek
+msgid "  the write at position "
+msgstr "  запис на позиції "
+
+#: SurfaceTester.WriteWithSeek
+msgid " succeeded only on attempt "
+msgstr " вдався лише зі спроби № "
+
+#: SurfaceTester.WriteWithSeek
+msgid "."
+msgstr "."
+
+#: SurfaceTester.Transfer
+msgid "The place where the disk was disconnected ("
+msgstr "Місце, на якому диск від’єднався ("
+
+#: SurfaceTester.Transfer
+msgid ") was read successfully after the disk returned."
+msgstr "), після повернення диска успішно прочитано."
+
+#: SurfaceTester.Transfer
+msgid ") was written successfully after the disk returned."
+msgstr "), після повернення диска успішно записано."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected "
+msgstr "Від’єднання диска під час тесту: "
+
+#: SurfaceTester.Reconnect
+msgid " times during the test, most recently at position "
+msgstr ", останнє на позиції "
+
+#: SurfaceTester.Reconnect
+msgid ". The test therefore ended."
+msgstr ". Тому тест завершено."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected at position "
+msgstr "Диск від’єднався на позиції "
+
+#: SurfaceTester.Reconnect
+msgid ". Waiting for it to return, at most "
+msgstr ". Очікування його повернення, щонайбільше "
+
+#: SurfaceTester.Reconnect
+msgid " and did not return within "
+msgstr " і не повернувся протягом "
+
+#: SurfaceTester.Reconnect
+msgid " s ("
+msgstr " s ("
+
+#: SurfaceTester.Reconnect
+msgid "the disk was disconnected, waiting for it to return ("
+msgstr "диск від’єднався, очікування його повернення (ще"
+
+#: SurfaceTester.Reconnect
+msgid " s left)…"
+msgstr " s)…"
+
+#: SurfaceTester.Reconnect
+msgid " (now as Disk "
+msgstr " (тепер як Disk "
+
+#: SurfaceTester.Reconnect
+msgid "The disk returned after "
+msgstr "Диск повернувся через "
+
+#: SurfaceTester.Reconnect
+msgid " s"
+msgstr " s"
+
+#: SurfaceTester.Reconnect
+msgid "; the test continues."
+msgstr "; тест триває."
+
+#: SurfaceTester.TryReattach
+msgid "Several disks with the same identification are connected now, so the tested one cannot be told apart safely. The test therefore does not continue."
+msgstr "Зараз під’єднано кілька дисків з однаковим ідентифікатором, тому безпечно визначити, який із них перевірявся, неможливо. Тому тест не продовжується."
+
+#: SurfaceTester.TryReattach
+msgid "The disk reports no serial number by which it could be recognised safely after it returns. The write test therefore does not continue."
+msgstr "Диск не повідомляє серійний номер, за яким його можна було б безпечно розпізнати після повернення. Тому тест запису не продовжується."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, the program did not find the data that was on it before the disconnection, so it cannot be sure this is the same disk. The test therefore does not continue."
+msgstr "Після повернення диска програма не знайшла на ньому даних, які були там до від’єднання, тож не може бути певна, що це той самий диск. Тому тест не продовжується."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, it could not be prepared for writing again: "
+msgstr "Після повернення диска не вдалося знову підготувати його до запису: "
+
+#: SurfaceTester.FatalText
+msgid "Windows did not allow writing to the disk (access denied). A volume on the disk could not be dismounted."
+msgstr "Windows не дозволила запис на диск (у доступі відмовлено). Один із томів на диску не вдалося відключити."
+
+#: SurfaceTester.FatalText
+msgid "The disk is write-protected."
+msgstr "Диск захищено від запису."
+
+#: SurfaceTester.FatalText
+msgid "The disk was disconnected or stopped responding during the test: "
+msgstr "Диск від’єднався або перестав відповідати під час тесту: "
+
+#: SurfaceTester.FatalText
+msgid "The test cannot continue: "
+msgstr "Неможливо продовжити тест: "
+
+#: UsbLink.get_Name
+msgid "USB 1.x (1.5 Mb/s)"
+msgstr "USB 1.x (1,5 Mb/s)"
+
+#: UsbLink.get_Name
+msgid "USB 3.1/3.2 (10 Gb/s or more)"
+msgstr "USB 3.1/3.2 (10 Gb/s або більше)"
+
+#: MainForm.StartAutomation
+msgid "Automatic writing to a real disk requires the --erase-serial parameter."
+msgstr "Для автоматичного запису на справжній диск потрібен параметр --erase-serial."
+
+#: MainForm.StartAutomation
+msgid "The disk's SMART data could not be read, so the serial number cannot be verified."
+msgstr "Не вдалося прочитати дані SMART диска, тому перевірити серійний номер неможливо."
+
+#: MainForm.StartAutomation
+msgid "The serial number of the selected disk ("
+msgstr "Серійний номер вибраного диска ("
+
+#: MainForm.StartAutomation
+msgid ") does not match the one given ("
+msgstr ") не збігається із зазначеним ("
+
+#: MainForm.StartAutomation
+msgid "). Nothing was written."
+msgstr "). Нічого не записано."
+
+#: MainForm.StartAutomation
+msgid "The test could not be started."
+msgstr "Не вдалося розпочати тест."
+
+#: DiskInfo.get_Title
+msgid "Disk "
+msgstr "Диск "
+
+#: MainForm.BuildUi
+msgid "Disk:"
+msgstr "Диск:"
+
+#: MainForm.ShowDisk
+msgid "firmware: "
+msgstr "прошивка: "
+
+#: SmartHelp.Realloc
+msgid "Places the disk could no longer use and has replaced with spare ones. A healthy disk has 0. A number that keeps growing means the disk is wearing out: back up your data and plan a replacement."
+msgstr "Місця, які диск більше не міг використовувати й замінив резервними. Справний диск має 0. Якщо число постійно зростає, диск зношується: створіть резервну копію даних і заплануйте заміну."
+
+#: SmartHelp.Pending
+msgid "Places the disk could not read and has set aside. The next write to them either repairs them or replaces them with spare ones. Anything above 0 means that some data may be unreadable; a full write test shows whether the places recover."
+msgstr "Місця, які диск не зміг прочитати і взяв на облік. Наступний запис або виправить їх, або замінить резервними. Будь-яке число понад 0 означає, що частина даних може не читатися; повний тест запису покаже, чи відновляться ці місця."
+
+#: SmartHelp.OfflineBad
+msgid "Unreadable places the disk found during its own background check. They may mean lost data; a full write test shows whether they recover."
+msgstr "Нечитабельні місця, які диск знайшов під час власної фонової перевірки. Вони можуть означати втрату даних; повний тест запису покаже, чи вони відновляться."
+
+#: SmartHelp.Uncorrectable
+msgid "How many times the disk failed to read or write data even with its own error correction. The counter never goes back down, so a small number may be years old. A number that grows is a bad sign."
+msgstr "Скільки разів диск не зміг прочитати або записати дані навіть із власною корекцією помилок. Лічильник ніколи не зменшується, тож невелике число може бути багаторічної давності. Якщо число зростає, це погана ознака."
+
+#: SmartHelp.Crc
+msgid "Errors on the way between the disk and the computer, not on the disk itself. The usual cause is a poor or loose cable, enclosure or port. The counter never resets; if it keeps growing, replace the cable."
+msgstr "Помилки на шляху між диском і комп’ютером, а не на самому диску. Звичайна причина – поганий або нещільно під’єднаний кабель, корпус чи порт. Лічильник ніколи не обнуляється; якщо він і далі зростає, замініть кабель."
+
+#: SmartHelp.MakerFigure
+msgid "Every maker counts this figure in its own way and a large raw number is often normal, on Seagate disks for example. Only the Value and Threshold columns matter here."
+msgstr "Кожен виробник рахує цей показник по-своєму, і велике необроблене значення часто є нормальним, наприклад у дисків Seagate. Тут важливі лише стовпці «Значення» та «Поріг»."
+
+#: SmartHelp.Unknown
+msgid "The maker does not publish what this number means. Only the Value and Threshold columns matter here."
+msgstr "Виробник не розкриває, що означає це число. Тут важливі лише стовпці «Значення» та «Поріг»."
+
+#: SmartHelp.Hours
+msgid "How long the disk has been switched on in its whole life. It tells you how old the disk is, not how healthy."
+msgstr "Скільки часу диск був увімкнений за весь термін служби. Це говорить про вік диска, а не про його справність."
+
+#: SmartHelp.Cycles
+msgid "How many times the disk has been switched on or started spinning."
+msgstr "Скільки разів диск вмикався або розкручувався."
+
+#: SmartHelp.SpinRetry
+msgid "How many times the disk needed more than one attempt to get its platters up to speed. Anything above 0 points to a worn motor or a weak power supply."
+msgstr "Скільки разів диску знадобилося більше однієї спроби, щоб розкрутити пластини. Будь-яке число понад 0 вказує на зношений двигун або слабкий блок живлення."
+
+#: SmartHelp.Parking
+msgid "How many times the heads have parked. Disks are built for hundreds of thousands of such cycles, so a high number alone is not a fault."
+msgstr "Скільки разів паркувалися головки. Диски розраховані на сотні тисяч таких циклів, тому саме по собі велике число не є несправністю."
+
+#: SmartHelp.PowerLoss
+msgid "How many times the disk lost power without being shut down properly. It is not a fault of the disk, but data being written at that moment can be lost."
+msgstr "Скільки разів диск втрачав живлення без належного вимкнення. Це не несправність диска, але дані, які записувалися в цей момент, можуть бути втрачені."
+
+#: SmartHelp.Temperature
+msgid "The temperature of the disk now. Long-term heat shortens a disk's life; good airflow around the disk helps."
+msgstr "Поточна температура диска. Тривале нагрівання скорочує термін служби диска; допомагає добра циркуляція повітря навколо нього."
+
+#: SmartHelp.Life
+msgid "How much of the life in writes that the SSD was designed for is used up or left. An SSD usually keeps working past the end of it, but then it should be replaced."
+msgstr "Яка частина ресурсу запису, на який розраховано SSD, використана або залишилася. SSD зазвичай працює й після його вичерпання, але тоді його слід замінити."
+
+#: SmartHelp.Cells
+msgid "Memory cells that have failed, or the spare ones that stand in for them. A few failures over the years are normal. A number that grows quickly, or a reserve that is running out, means the SSD is wearing out."
+msgstr "Комірки пам’яті, що відмовили, або резервні, які їх замінюють. Кілька відмов за роки – це нормально. Число, що швидко зростає, або резерв, що вичерпується, означає, що SSD зношується."
+
+#: SmartHelp.Totals
+msgid "How much the disk has read or written in its whole life. It is a measure of use, not of health."
+msgstr "Скільки даних диск прочитав або записав за весь термін служби. Це показник використання, а не справності."
+
+#: SmartHelp.Timeout
+msgid "Commands the disk did not finish in time. The cause is often a cable or the power supply; together with other errors it points to the disk itself."
+msgstr "Команди, які диск не виконав вчасно. Причиною часто є кабель або живлення; разом з іншими помилками це вказує на сам диск."
+
+#: SmartHelp.EndToEnd
+msgid "Data that got damaged inside the disk on its way to or from the platters. Anything above 0 is a serious fault of the disk."
+msgstr "Дані, які пошкодилися всередині диска на шляху до пластин або від них. Будь-яке число понад 0 – серйозна несправність диска."
+
+#: SmartHelp.Shocks
+msgid "Shocks or falls the disk registered while it was running."
+msgstr "Удари або падіння, які диск зафіксував під час роботи."
+
+#: SmartHelp.CriticalWarning
+msgid "Warnings the SSD raises about itself: little spare capacity, overheating, lost reliability, read-only mode or a failed backup of its memory. Any warning is a reason to back up at once."
+msgstr "Попередження, які SSD видає про себе: мала резервна ємність, перегрів, знижена надійність, режим лише для читання або збій резервного живлення пам’яті. Будь-яке попередження – привід негайно створити резервну копію."
+
+#: SmartHelp.ErrorLog
+msgid "How many entries the SSD has in its error log. Many of them are harmless, such as a command the SSD does not support, so the number alone says little."
+msgstr "Скільки записів має SSD у журналі помилок. Багато з них нешкідливі, наприклад команда, яку SSD не підтримує, тому саме число мало про що говорить."
+
+#: MainForm.BuildSmartTab
+msgid "Click a row to see what it means."
+msgstr "Клацніть рядок, щоб побачити, що означає показник."
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "Режим оформлення: світлий, темний або як у системі"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "Як у системі"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "Світлий"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "Темний"
+
+#: SelfTest
+msgid "Stop"
+msgstr "Зупинити"
+
+#: SelfTest
+msgid "Stops the self-test that is running on the disk."
+msgstr "Зупиняє самотестування, яке зараз виконується на диску."
+
+#: SelfTest
+msgid "Disk self-test: "
+msgstr "Самотестування диска: "
+
+#: SelfTest
+msgid "Disk self-test"
+msgstr "Самотестування диска"
+
+#: SelfTest
+msgid "Short"
+msgstr "Короткий"
+
+#: SelfTest
+msgid "Short (about {0})"
+msgstr "Короткий (близько {0})"
+
+#: SelfTest
+msgid "Extended"
+msgstr "Розширений"
+
+#: SelfTest
+msgid "Extended (about {0})"
+msgstr "Розширений (близько {0})"
+
+#: SelfTest
+msgid "electronics"
+msgstr "електроніка"
+
+#: SelfTest
+msgid "the disk's mechanics"
+msgstr "механіка диска"
+
+#: SelfTest
+msgid "reading data"
+msgstr "читання даних"
+
+#: SelfTest
+msgid "the disk shows signs of a knock or a fall"
+msgstr "диск має ознаки удару або падіння"
+
+#: SelfTest
+msgid "controller memory"
+msgstr "пам’ять контролера"
+
+#: SelfTest
+msgid "SMART data"
+msgstr "дані SMART"
+
+#: SelfTest
+msgid "memory backup"
+msgstr "резервне живлення пам’яті"
+
+#: SelfTest
+msgid "the disk's internal records"
+msgstr "внутрішні записи диска"
+
+#: SelfTest
+msgid "remaining life"
+msgstr "ресурс"
+
+#: SelfTest
+msgid "the disk did not say which part"
+msgstr "диск не повідомив, яка частина"
+
+#: SelfTest
+msgid "This disk or its adapter offers no self-test."
+msgstr "Цей диск або його адаптер не підтримує самотестування."
+
+#: SelfTest
+msgid "Test running: {0} % done."
+msgstr "Триває тест: виконано {0} %."
+
+#: SelfTest
+msgid "Extended test running: {0} % done."
+msgstr "Триває розширений тест: виконано {0} %."
+
+#: SelfTest
+msgid "Short test running: {0} % done."
+msgstr "Триває короткий тест: виконано {0} %."
+
+#: SelfTest
+msgid "The disk has no test on record."
+msgstr "На диску немає записів про тести."
+
+#: SelfTest
+msgid "Results of earlier tests cannot be read from this disk."
+msgstr "Результати попередніх тестів не вдається прочитати з цього диска."
+
+#: SelfTest
+msgid "Last test: "
+msgstr "Останній тест: "
+
+#: SelfTest
+msgid "Last extended test: "
+msgstr "Останній розширений тест: "
+
+#: SelfTest
+msgid "Last short test: "
+msgstr "Останній короткий тест: "
+
+#: SelfTest
+msgid "no errors"
+msgstr "без помилок"
+
+#: SelfTest
+msgid "stopped before it finished"
+msgstr "зупинений до завершення"
+
+#: SelfTest
+msgid "interrupted by a power-off or a reset"
+msgstr "перерваний вимкненням живлення або скиданням"
+
+#: SelfTest
+msgid "the disk could not finish it"
+msgstr "диск не зміг його завершити"
+
+#: SelfTest
+msgid "FAILED – {0}"
+msgstr "НЕ ПРОЙДЕНО – {0}"
+
+#: SelfTest
+msgid "within the last power-on hour"
+msgstr "протягом останньої години роботи"
+
+#: SelfTest
+msgid "{0} power-on hours ago"
+msgstr "{0} год роботи тому"
+
+#: SelfTest
+msgid "First unreadable place: sector {0}."
+msgstr "Перше нечитабельне місце: сектор {0}."
+
+#: SelfTest
+msgid "The disk runs the self-test itself, with its own electronics, and stores the result in its own memory. The short test checks the electronics, the mechanics and a small part of the surface. The extended test reads the whole surface. The data on the disk is not changed. The test runs inside the disk: you can close the program, but switching the computer off interrupts the test. Do not run it together with a surface test, they would only slow each other down."
+msgstr "Самотестування диск виконує сам, за допомогою власної електроніки, і зберігає результат у своїй пам’яті. Короткий тест перевіряє електроніку, механіку та невелику частину поверхні. Розширений тест читає всю поверхню. Дані на диску не змінюються. Тест триває всередині диска: програму можна закрити, але вимкнення комп’ютера перерве тест. Не запускайте його одночасно з тестом поверхні – вони лише сповільнюватимуть один одного."
+
+#: SelfTest
+msgid "The disk or its adapter refused the command."
+msgstr "Диск або його адаптер відхилив команду."
+
+#: SelfTest
+msgid "The disk refused the command. For NVMe disks Windows allows it only from version 10 1903."
+msgstr "Диск відхилив команду. Для дисків NVMe Windows дозволяє її лише починаючи з версії 10 1903."
+
+#: SelfTest
+msgid "The test could not be started. "
+msgstr "Не вдалося запустити тест. "
+
+#: SelfTest
+msgid "The test could not be stopped. "
+msgstr "Не вдалося зупинити тест. "
+
+#: SelfTest
+msgid "test stopped."
+msgstr "тест зупинено."
+
+#: SelfTest
+msgid "extended test started. It runs inside the disk, the data is not changed."
+msgstr "запущено розширений тест. Він триває всередині диска, дані не змінюються."
+
+#: SelfTest
+msgid "short test started. It runs inside the disk, the data is not changed."
+msgstr "запущено короткий тест. Він триває всередині диска, дані не змінюються."
+
+#: SelfTest
+msgid "Windows allows the next self-test of an NVMe disk only about ten minutes after the previous one. Try again in a while."
+msgstr "Windows дозволяє наступне самотестування диска NVMe лише приблизно через десять хвилин після попереднього. Спробуйте ще раз трохи згодом."
+
+#: SurfaceTest
+msgid " Geometry according to the disk itself (cylinders/heads/sectors per track): "
+msgstr " Геометрія за даними самого диска (циліндри/головки/сектори на доріжку): "

@@ -54,7 +54,8 @@ namespace TotalDiskTest
         [STAThread]
         static int Main(string[] args)
         {
-            if (args.Length < 2 || (args[0] != "hdd" && args[0] != "ssd")) return 2;     // usage: DemoShot hdd|ssd picture.png
+            // usage: DemoShot hdd|ssd picture.png [language [tab [light|dark]]]   (language: en, cs, de…; tab: 0 = surface test, 1 = SMART, 2 = log)
+            if (args.Length < 2 || (args[0] != "hdd" && args[0] != "ssd")) return 2;
             bool ssd = args[0] == "ssd";
             string png = Path.GetFullPath(args[1]);
             string image = Path.Combine(Path.GetTempPath(), "TotalDiskTest-demo-" + Guid.NewGuid().ToString("N") + ".img");
@@ -62,7 +63,10 @@ namespace TotalDiskTest
             try
             {
                 File.WriteAllBytes(image, new byte[1 << 20]);
-                Options opt = Options.Parse(new string[] { "--noelevate", "--lang", "en", "--image", image });
+                List<string> o = new List<string>(new string[] { "--noelevate", "--lang", args.Length > 2 ? args[2] : "en", "--image", image });
+                if (args.Length > 3) { o.Add("--tab"); o.Add(args[3]); }
+                if (args.Length > 4) { o.Add("--theme"); o.Add(args[4]); Theme.Init(args[4]); }
+                Options opt = Options.Parse(o.ToArray());
                 L.Init(opt.Lang);
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
@@ -145,6 +149,17 @@ namespace TotalDiskTest
             Set("tempMin", tMin);
             Set("tempMax", tMax);
             SmartData s = ssd ? SsdSmart(d, tLast) : HddSmart(d, tLast);
+            // The disk's own self-test: the failing hard disk could not read a place, the SSD passed.
+            SelfTestInfo self = new SelfTestInfo();
+            self.Supported = true;
+            self.ShortMinutes = 2;
+            self.ExtendedMinutes = ssd ? 30 : 255;
+            self.LastKind = ssd ? 1 : 2;
+            self.Last = ssd ? SelfTestOutcome.Passed : SelfTestOutcome.Failed;
+            self.LastPart = ssd ? 0 : 3;
+            self.LastHours = s.PowerOnHours >= 0 ? s.PowerOnHours - (ssd ? 3 : 212) : -1;
+            self.LastLba = ssd ? -1 : 1953406112L;
+            s.SelfTest = self;
             Call("OnSmart", gen, s);
 
             // Disk load in the last minute: the test was running and ended a moment ago.

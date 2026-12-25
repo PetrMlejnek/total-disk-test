@@ -1,0 +1,2541 @@
+# 日本語 translation of Total Disk Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"X-Native-Name: 日本語\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LegendControl.OnPaint
+msgid "not tested"
+msgstr "未テスト"
+
+#: LegendControl.OnPaint
+msgid "OK"
+msgstr "OK"
+
+#: LegendControl.OnPaint
+msgid "slow response"
+msgstr "応答が遅い"
+
+#: LegendControl.OnPaint
+msgid "error"
+msgstr "エラー"
+
+#: LegendControl.OnPaint
+msgid "being tested now"
+msgstr "テスト中"
+
+#: WriteConfirmDialog..ctor
+msgid "Write test – confirmation"
+msgstr "書き込みテスト – 確認"
+
+#: WriteConfirmDialog..ctor
+msgid "The write test erases all data on the disk"
+msgstr "書き込みテストはディスク上のすべてのデータを消去します"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nCapacity: "
+msgstr "\r\n容量: "
+
+#: WriteConfirmDialog..ctor
+msgid "   ·   serial number: "
+msgstr "   ·   シリアル番号: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nVolumes on the disk: "
+msgstr "\r\nディスク上のボリューム: "
+
+#: WriteConfirmDialog..ctor
+msgid "File: "
+msgstr "ファイル: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nSize: "
+msgstr "\r\nサイズ: "
+
+#: WriteConfirmDialog..ctor
+msgid "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "クイックテストで上書きするのはディスク全体に分散したサンプルだけですが、それでもすべてのパーティションとファイルシステムが削除されます。ディスク上のデータは失われます。"
+
+#: WriteConfirmDialog..ctor
+msgid "The retest overwrites only the blocks that were slow or bad in the previous test ("
+msgstr "再テストで上書きするのは、前回のテストで低速または不良だったブロックだけです ("
+
+#: WriteConfirmDialog..ctor
+msgid "), but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr ")。ただし、それでもすべてのパーティションとファイルシステムが削除されます。ディスク上のデータは失われます。"
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles the memory can take."
+msgstr "すべてのパーティションが削除され、ディスク全体が上書きされます。データは復元できません。全体への書き込みにより、メモリの書き換え寿命 (数百～数千回) のうち 1 回分を消費します。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and, once the whole disk has been written, read back and compared. This also reveals a disk that reports more capacity than it has."
+msgstr "\r\n\r\nランダムデータを書き込み、ディスク全体への書き込みが終わった後に読み戻して照合します。これにより、実際より大きい容量を報告するディスクも検出できます。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and then read back and compared. Only the full test reliably checks that the disk really has the capacity it reports."
+msgstr "\r\n\r\nランダムデータを書き込み、その後読み戻して照合します。報告どおりの容量が実際にあるかどうかを確実に確認できるのは、フルテストだけです。"
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take."
+msgstr "すべてのパーティションが削除され、ディスク全体が上書きされます。データは復元できません。全体への書き込みにより、SSD の書き換え寿命 (数百～数千回) のうち 1 回分を消費します。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nOn an SSD, random data is written and then immediately read back and compared. Finally the whole disk is released with the TRIM command."
+msgstr "\r\n\r\nSSD ではランダムデータを書き込み、直後に読み戻して照合します。最後に TRIM コマンドでディスク全体を解放します。"
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered."
+msgstr "すべてのパーティションが削除され、ディスクの全領域がゼロで上書きされます。データは復元できません。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management."
+msgstr "\r\n\r\nテスト後、ディスクは空になります。再び使用する前に、「ディスクの管理」で初期化とフォーマットを行ってください。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nThe read test runs first; the write test starts automatically after it."
+msgstr "\r\n\r\n最初に読み取りテストを実行し、終了後に書き込みテストが自動的に始まります。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the whole written disk."
+msgstr "\r\n\r\n書き込みの後、読み取りテストが自動的に始まり、書き込んだディスク全体を読み取ります。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the written samples."
+msgstr "\r\n\r\n書き込みの後、読み取りテストが自動的に始まり、書き込んだサンプルを読み取ります。"
+
+#: WriteConfirmDialog..ctor
+msgid "I understand that all data on this disk will be permanently erased."
+msgstr "このディスク上のすべてのデータが完全に消去され、元に戻せないことを理解しました。"
+
+#: WriteConfirmDialog..ctor
+msgid "Erase the disk and start the test"
+msgstr "ディスクを消去してテストを開始"
+
+#: WriteConfirmDialog..ctor
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: VolumeInfo.get_Label
+msgid "(no letter)"
+msgstr "(ドライブ文字なし)"
+
+#: DiskInfo.get_InterfaceName
+msgid "unknown"
+msgstr "不明"
+
+#: DiskInfo.get_BusName
+msgid "virtual"
+msgstr "仮想"
+
+#: DiskInfo.get_BusName
+msgid "Storage Spaces"
+msgstr "記憶域スペース"
+
+#: DiskInfo.get_KindName
+msgid "file"
+msgstr "ファイル"
+
+#: DiskInfo.get_KindName
+msgid "flash drive or card"
+msgstr "USB メモリまたはカード"
+
+#: DiskInfo.get_KindName
+msgid "memory card"
+msgstr "メモリカード"
+
+#: DiskInfo.get_KindName
+msgid "USB storage of unknown kind"
+msgstr "種類不明の USB ストレージ"
+
+#: DiskInfo.get_KindName
+msgid " rpm"
+msgstr " rpm"
+
+#: DiskInfo.get_VolumeList
+msgid "none"
+msgstr "なし"
+
+#: DiskInfo.get_VolumeList
+msgid " without a letter"
+msgstr " 個 (ドライブ文字なし)"
+
+#: DiskInfo.get_Title
+msgid "  (system)"
+msgstr "  (システム)"
+
+#: DiskInfo.get_Title
+msgid "  (the computer's boot partition)"
+msgstr "  (このコンピューターのブートパーティション)"
+
+#: DiskEnumerator.Probe
+msgid "Unknown disk"
+msgstr "不明なディスク"
+
+#: DiskPrep.PrepareForWrite
+msgid "This disk holds Windows – a write test cannot be run on it."
+msgstr "このディスクには Windows が入っているため、書き込みテストは実行できません。"
+
+#: DiskPrep.PrepareForWrite
+msgid "The computer starts from this disk (it holds the boot partition) – a write test cannot be run on it."
+msgstr "コンピューターはこのディスクから起動しているため (ブートパーティションがあります)、書き込みテストは実行できません。"
+
+#: DiskPrep.PrepareForWrite
+msgid "This program runs from this disk – a write test cannot be run on it."
+msgstr "このプログラムはこのディスクから実行されているため、書き込みテストは実行できません。"
+
+#: DiskPrep.PrepareForWrite
+msgid "Volume "
+msgstr "ボリューム "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be opened: "
+msgstr " を開けませんでした: "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be dismounted (it is probably in use by the system): "
+msgstr " のマウントを解除できませんでした (システムが使用中の可能性があります): "
+
+#: DiskPrep.PrepareForWrite
+msgid "The disk could not be opened for writing: "
+msgstr "ディスクを書き込み用に開けませんでした: "
+
+#: App.get_Title
+msgid " – HDD and SSD health check"
+msgstr " – HDD・SSD 診断"
+
+#: MainForm.BuildUi
+msgid "Reload disks"
+msgstr "ディスクを再読み込み"
+
+#: MainForm.BuildUi
+msgid "Save report…"
+msgstr "レポートを保存…"
+
+#: MainForm.BuildUi
+msgid "temperature not available"
+msgstr "温度は取得できません"
+
+#: MainForm.BuildUi
+msgid "Surface test"
+msgstr "サーフェステスト"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "ログ"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "フリーソフトウェア (MIT ライセンス)、無保証"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "更新版をダウンロード"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "プロジェクトページ (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "作者を支援"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nアドレスをクリップボードにコピーしました。"
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "リンクを開けませんでした:\n"
+
+#: MainForm.BuildTestTab
+msgid "Quick – samples spread across the whole disk (minutes)"
+msgstr "クイック – ディスク全体に分散したサンプル (数分)"
+
+#: MainForm.BuildTestTab
+msgid "Full – entire surface (hours)"
+msgstr "フル – 全領域 (数時間)"
+
+#: MainForm.BuildTestTab
+msgid "Test scope:"
+msgstr "テスト範囲:"
+
+#: MainForm.BuildTestTab
+msgid "▶  Read test"
+msgstr "▶  読み取りテスト"
+
+#: MainForm.BuildTestTab
+msgid "▶  Write test"
+msgstr "▶  書き込みテスト"
+
+#: MainForm.BuildTestTab
+msgid "▶  Both tests in sequence (read, then write)"
+msgstr "▶  両方のテストを連続実行 (読み取り → 書き込み)"
+
+#: MainForm.BuildTestTab
+msgid "■  Stop"
+msgstr "■  停止"
+
+#: MainForm.BuildTestTab
+msgid "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."
+msgstr "マップに表示中のテストで低速または不良と判定されたブロックだけを再テストします。\r\n各ブロックを 3 回テストし、最も悪い結果を採用します。"
+
+#: MainForm.BuildTestTab
+msgid "Show map:"
+msgstr "マップの表示:"
+
+#: MainForm.BuildTestTab
+msgid "read"
+msgstr "読み取り"
+
+#: MainForm.BuildTestTab
+msgid "write"
+msgstr "書き込み"
+
+#: MainForm.BuildTestTab
+msgid "the chart is drawn during the test"
+msgstr "グラフはテスト中に描画されます"
+
+#: MainForm.BuildSmartTab
+msgid "Attribute"
+msgstr "属性"
+
+#: MainForm.BuildSmartTab
+msgid "Value"
+msgstr "現在値"
+
+#: MainForm.BuildSmartTab
+msgid "Worst"
+msgstr "最悪値"
+
+#: MainForm.BuildSmartTab
+msgid "Thresh."
+msgstr "しきい値"
+
+#: MainForm.BuildSmartTab
+msgid "Raw value"
+msgstr "生の値"
+
+#: MainForm.BuildSmartTab
+msgid "Status"
+msgstr "状態"
+
+#: MainForm.BuildSmartTab
+msgid "Value and Worst are the manufacturer's normalized scores – the higher, the better. When Value drops to Threshold, the disk itself reports a failure. "
+msgstr "現在値と最悪値はメーカーが正規化した評価値で、高いほど良好です。現在値がしきい値まで下がると、ディスク自身が故障を報告します。 "
+
+#: MainForm.BuildSmartTab
+msgid "For hard disks the most important attributes are 05, C5 and C6: their raw value should be 0."
+msgstr "ハードディスクで最も重要な属性は 05、C5、C6 です。これらの生の値は 0 であるべきです。"
+
+#: MainForm.DisksScanned
+msgid "Disk disconnected: "
+msgstr "ディスクが切断されました: "
+
+#: MainForm.DisksScanned
+msgid "New disk connected: "
+msgstr "新しいディスクが接続されました: "
+
+#: MainForm.SelectDisk
+msgid "Disk temperature"
+msgstr "ディスク温度"
+
+#: MainForm.SelectDisk
+msgid "Disk load"
+msgstr "ディスク負荷"
+
+#: MainForm.SelectDisk
+msgid "Choose the scope and start a test."
+msgstr "範囲を選んでテストを開始してください。"
+
+#: MainForm.SelectDisk
+msgid "No disk was found."
+msgstr "ディスクが見つかりませんでした。"
+
+#: MainForm.UpdateInfo
+msgid "Test file: "
+msgstr "テスト用ファイル: "
+
+#: MainForm.UpdateInfo
+msgid "size "
+msgstr "サイズ: "
+
+#: MainForm.UpdateInfo
+msgid "Type: "
+msgstr "種類: "
+
+#: MainForm.UpdateInfo
+msgid "interface: "
+msgstr "インターフェイス: "
+
+#: MainForm.UpdateInfo
+msgid "capacity: "
+msgstr "容量: "
+
+#: MainForm.UpdateInfo
+msgid "serial number: "
+msgstr "シリアル番号: "
+
+#: MainForm.UpdateInfo
+msgid "sector: "
+msgstr "セクター: "
+
+#: MainForm.UpdateInfo
+msgid " (physical "
+msgstr " (物理 "
+
+#: MainForm.UpdateInfo
+msgid "no"
+msgstr "いいえ"
+
+#: MainForm.UpdateInfo
+msgid "yes"
+msgstr "はい"
+
+#: MainForm.UpdateInfo
+msgid "volumes: "
+msgstr "ボリューム: "
+
+#: MainForm.UpdateInfo
+msgid "shares its enclosure with: "
+msgstr "同じ外付けケースのディスク: "
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program could not be started as administrator ("
+msgstr "⚠  プログラムを管理者として起動できませんでした ("
+
+#: MainForm.UpdateInfo
+msgid "), so it cannot run surface tests or, for most disks, read SMART data. Copy it to a local disk and start it from there."
+msgstr ")。このため、サーフェステストを実行できず、ほとんどのディスクでは SMART データも読み取れません。プログラムをローカルディスクにコピーし、そこから起動してください。"
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program is not running as administrator, so it cannot run surface tests or, for most disks, read SMART data. "
+msgstr "⚠  プログラムが管理者として実行されていないため、サーフェステストを実行できず、ほとんどのディスクでは SMART データも読み取れません。 "
+
+#: MainForm.UpdateInfo
+msgid "Close it, start it again and confirm the Windows permission prompt."
+msgstr "プログラムを閉じてもう一度起動し、Windows の許可確認で「はい」を選んでください。"
+
+#: MainForm.HoursText
+msgid " days)"
+msgstr " 日)"
+
+#: MainForm.WriteCacheWarning
+msgid "The disk has its write cache turned off, so it writes much more slowly than it reads and write tests will take longer. "
+msgstr "ディスクの書き込みキャッシュが無効になっているため、書き込みが読み取りよりかなり遅く、書き込みテストに時間がかかります。 "
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault: on USB it can be turned off by the default Windows policy \"Quick removal\". To turn it on, open Device Manager → the disk → Properties → Policies and choose \"Better performance\" with \"Enable write caching on the device\"; after that always remove the disk safely before unplugging it."
+msgstr "これは設定によるもので、故障ではありません。USB 接続では、Windows の既定のポリシー「クイック取り外し」によって無効になっていることがあります。有効にするには、デバイス マネージャー → 該当ディスク → プロパティ → ポリシーを開き、「高パフォーマンス」と「デバイスの書き込みキャッシュを有効にする」を選択します。その後は、ディスクを抜く前に必ず「ハードウェアの安全な取り外し」を行ってください。"
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault. To turn it on, open Device Manager → the disk → Properties → Policies and tick \"Enable write caching on the device\"."
+msgstr "これは設定によるもので、故障ではありません。有効にするには、デバイス マネージャー → 該当ディスク → プロパティ → ポリシーを開き、「デバイスの書き込みキャッシュを有効にする」をオンにします。"
+
+#: MainForm.UsbWarning
+msgid "The flash drive or card reader supports USB 3, but it is connected through the slower "
+msgstr "この USB メモリまたはカードリーダーは USB 3 に対応していますが、より低速な接続になっています: "
+
+#: MainForm.UsbWarning
+msgid ". Plug it into a USB 3 port (usually blue) and the tests will run faster."
+msgstr "。USB 3 ポート (通常は青色) に接続すると、テストが速くなります。"
+
+#: MainForm.UsbWarning
+msgid "The disk is connected through the slow interface "
+msgstr "ディスクが低速なインターフェイスで接続されています: "
+
+#: MainForm.UsbWarning
+msgid ", which in practice transfers only around "
+msgstr "、実際の転送速度は約 "
+
+#: MainForm.UsbWarning
+msgid ". The disk itself is usually faster, often several times, so the tests will take needlessly long"
+msgstr "。ディスク自体は通常これより高速 (多くの場合は数倍) なので、テストに必要以上の時間がかかります"
+
+#: MainForm.UsbWarning
+msgid " – a full read test about "
+msgstr " – フル読み取りテストで約 "
+
+#: MainForm.UsbWarning
+msgid "The enclosure or adapter does support USB 3: plug it into a USB 3 port (usually blue) with a USB 3 cable."
+msgstr "外付けケースまたはアダプターは USB 3 に対応しています。USB 3 ケーブルで USB 3 ポート (通常は青色) に接続してください。"
+
+#: MainForm.UsbWarning
+msgid "We recommend connecting through USB 3 (blue port, USB 3 enclosure and cable) or directly through SATA."
+msgstr "USB 3 (青色のポート、USB 3 対応の外付けケースとケーブル) または SATA での直接接続をおすすめします。"
+
+#: MainForm.NeighbourName
+msgid "disk "
+msgstr "ディスク "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: "
+msgstr "ディスク温度: "
+
+#: MainForm.OnSmart
+msgid " °C over "
+msgstr " °C、計測時間 "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: not available"
+msgstr "ディスク温度: 取得できません"
+
+#: MainForm.OnLoad
+msgid "Disk load: the disk is not connected right now"
+msgstr "ディスク負荷: ディスクは現在接続されていません"
+
+#: MainForm.OnLoad
+msgid "Disk load: measuring…"
+msgstr "ディスク負荷: 測定中…"
+
+#: MainForm.OnLoad
+msgid "Disk load: not measured for a file"
+msgstr "ディスク負荷: ファイルでは測定しません"
+
+#: MainForm.OnLoad
+msgid "Disk load: "
+msgstr "ディスク負荷: "
+
+#: MainForm.OnLoad
+msgid " %   (read "
+msgstr " %   (読み取り "
+
+#: MainForm.OnLoad
+msgid ", write "
+msgstr "、書き込み "
+
+#: MainForm.UpdateLifeTile
+msgid "SSD life remaining"
+msgstr "SSD の残り寿命"
+
+#: MainForm.UpdateLifeTile
+msgid "loading…"
+msgstr "読み込み中…"
+
+#: MainForm.UpdateLifeTile
+msgid "not known for this disk model"
+msgstr "このディスクモデルでは不明"
+
+#: MainForm.UpdateLifeTile
+msgid "SMART is not available"
+msgstr "SMART は利用できません"
+
+#: MainForm.UpdateLifeTile
+msgid "as reported by the disk"
+msgstr "ディスクの報告値"
+
+#: MainForm.UpdateLifeTile
+msgid "total written "
+msgstr "総書き込み量 "
+
+#: MainForm.UpdateTiles
+msgid "Disk status (SMART)"
+msgstr "ディスクの状態 (SMART)"
+
+#: MainForm.UpdateTiles
+msgid "Temperature"
+msgstr "温度"
+
+#: MainForm.UpdateTiles
+msgid "Power-on count"
+msgstr "電源投入回数"
+
+#: MainForm.UpdateTiles
+msgid "Power-on hours"
+msgstr "使用時間"
+
+#: MainForm.UpdateTiles
+msgid " more)"
+msgstr " 件)"
+
+#: MainForm.UpdateTiles
+msgid "SMART reports no problem"
+msgstr "SMART に問題の報告なし"
+
+#: MainForm.UpdateTiles
+msgid "normal"
+msgstr "正常"
+
+#: MainForm.UpdateTiles
+msgid "elevated"
+msgstr "やや高い"
+
+#: MainForm.UpdateTiles
+msgid "too high – provide cooling"
+msgstr "高すぎます – 冷却してください"
+
+#: MainForm.UpdateTiles
+msgid "not available"
+msgstr "取得できません"
+
+#: MainForm.UpdateTiles
+msgid "number of power-ups"
+msgstr "電源が入った回数"
+
+#: MainForm.UpdateTiles
+msgid " days of continuous use"
+msgstr " 日間の連続使用に相当"
+
+#: MainForm.UpdateTiles
+msgid " years of continuous use"
+msgstr " 年間の連続使用に相当"
+
+#: MainForm.UpdateSmartList
+msgid "bad"
+msgstr "異常"
+
+#: MainForm.UpdateSmartList
+msgid "caution"
+msgstr "注意"
+
+#: MainForm.UpdateSmartList
+msgid "Loading SMART data…"
+msgstr "SMART データを読み込み中…"
+
+#: MainForm.UpdateSmartList
+msgid "SMART data is not available: "
+msgstr "SMART データを取得できません: "
+
+#: MainForm.UpdateSmartList
+msgid "unknown reason"
+msgstr "原因不明"
+
+#: MainForm.UpdateSmartList
+msgid "Overall status: "
+msgstr "総合状態: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   data source: "
+msgstr "   ·   データ取得元: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   refreshed every 5 s"
+msgstr "   ·   5 秒ごとに更新"
+
+#: MainForm.UpdateButtons
+msgid "This disk holds Windows – it can only be tested by reading."
+msgstr "このディスクには Windows が入っているため、読み取りテストのみ実行できます。"
+
+#: MainForm.UpdateButtons
+msgid "The computer starts from this disk (it holds the boot partition) – it can only be tested by reading."
+msgstr "コンピューターはこのディスクから起動しているため (ブートパーティションがあります)、読み取りテストのみ実行できます。"
+
+#: MainForm.UpdateButtons
+msgid "The program runs from this disk – it can only be tested by reading."
+msgstr "プログラムがこのディスクから実行されているため、読み取りテストのみ実行できます。"
+
+#: MainForm.RetestText
+msgid "↻  Retest slow and bad blocks"
+msgstr "↻  低速・不良ブロックを再テスト"
+
+#: MainForm.JudgeSpeed
+msgid "disk 9 (demo)"
+msgstr "ディスク 9 (デモ)"
+
+#: MainForm.SmartSummary
+msgid "status "
+msgstr "状態: "
+
+#: MainForm.SmartSummary
+msgid "temperature "
+msgstr "温度: "
+
+#: MainForm.SmartSummary
+msgid "reallocated sectors"
+msgstr "代替処理済みセクター"
+
+#: MainForm.SmartSummary
+msgid "pending sectors"
+msgstr "代替処理保留中のセクター"
+
+#: MainForm.SmartSummary
+msgid "uncorrectable sectors"
+msgstr "訂正不能セクター"
+
+#: MainForm.CounterName
+msgid "uncorrectable errors"
+msgstr "訂正不能エラー"
+
+#: MainForm.CounterName
+msgid "data integrity errors"
+msgstr "データ整合性エラー"
+
+#: MainForm.LogRunHeader
+msgid "The program is running with development switches ("
+msgstr "プログラムは開発用スイッチ付きで実行されています ("
+
+#: MainForm.LogRunHeader
+msgid "); the result may differ from a normal test."
+msgstr ")。結果は通常のテストと異なる場合があります。"
+
+#: MainForm.ConfirmDiskInPlace
+msgid "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started."
+msgstr "選択したディスクが、最後に確認した場所に見つかりません。切断後に再接続され、Windows が別の番号を割り当てた可能性があります。このため、テストは開始されませんでした。"
+
+#: MainForm.ConfirmDiskInPlace
+msgid "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."
+msgstr "\r\n\r\nこれからディスクの一覧を再読み込みします。正しいディスクが選択されていることを確認してから、もう一度テストを開始してください。"
+
+#: MainForm.StartRetest
+msgid "SMART before the test: "
+msgstr "テスト前の SMART: "
+
+#: MainForm.StartRetest
+msgid "There were more slow and bad blocks than the program remembers. The first "
+msgstr "低速・不良ブロックの数がプログラムの記録上限を超えています。再テストするのは最初の "
+
+#: MainForm.StartRetest
+msgid " are tested again."
+msgstr " 個です。"
+
+#: MainForm.StartRetest
+msgid "Started "
+msgstr "開始: "
+
+#: MainForm.StartRetest
+msgid "blocks: "
+msgstr "ブロック数: "
+
+#: MainForm.StartRetest
+msgid " (in the previous test slow: "
+msgstr " (前回のテストで低速: "
+
+#: MainForm.StartRetest
+msgid ", bad: "
+msgstr "、不良: "
+
+#: MainForm.StartRetest
+msgid "), "
+msgstr ")、合計 "
+
+#: MainForm.StartRetest
+msgid " in total; each is tried "
+msgstr "、各ブロックを "
+
+#: MainForm.StartRetest
+msgid " times"
+msgstr " 回テスト"
+
+#: MainForm.StartRetest
+msgid "; random data is written, then read back and compared"
+msgstr "、ランダムデータを書き込み、読み戻して照合"
+
+#: MainForm.BothText
+msgid "▶  Both tests in sequence (write, then read)"
+msgstr "▶  両方のテストを連続実行 (書き込み → 読み取り)"
+
+#: MainForm.StartTest
+msgid "\r\n\r\nDo you want to start the full test anyway?"
+msgstr "\r\n\r\nこのままフルテストを開始しますか?"
+
+#: MainForm.StartTest
+msgid "Slow disk connection"
+msgstr "低速なディスク接続"
+
+#: MainForm.StartTest
+msgid "The disk has its write cache turned off, so writing will be much slower than reading."
+msgstr "ディスクの書き込みキャッシュが無効になっているため、書き込みは読み取りよりかなり遅くなります。"
+
+#: MainForm.BeginPhase
+msgid " – entire surface, "
+msgstr " – 全領域、 "
+
+#: MainForm.BeginPhase
+msgid " samples of "
+msgstr " 個のサンプル、各 "
+
+#: MainForm.BeginPhase
+msgid " (total "
+msgstr " (合計 "
+
+#: MainForm.BeginPhase
+msgid "The disk is so small that a quick test would not be faster than a full one. The whole surface is tested instead."
+msgstr "ディスクの容量が小さく、クイックテストでもフルテストより速くならないため、代わりに全領域をテストします。"
+
+#: MainForm.StopTest
+msgid "Stopping the test…"
+msgstr "テストを停止しています…"
+
+#: MainForm.StatusLine
+msgid ":  block "
+msgstr ":  ブロック "
+
+#: MainForm.StatusLine
+msgid " of "
+msgstr " / "
+
+#: MainForm.StatusLine
+msgid ", attempt "
+msgstr "、試行 "
+
+#: MainForm.StatusLine
+msgid "   ·   position "
+msgstr "   ·   位置 "
+
+#: MainForm.StatusLine
+msgid "   ·   elapsed "
+msgstr "   ·   経過 "
+
+#: MainForm.StatusLine
+msgid "   ·   bad: "
+msgstr "   ·   不良: "
+
+#: MainForm.StatusLine
+msgid "   ·   slow: "
+msgstr "   ·   低速: "
+
+#: MainForm.StatusLine
+msgid "   ·   disconnections: "
+msgstr "   ·   切断: "
+
+#: MainForm.StatusLine
+msgid "   ·   remaining about "
+msgstr "   ·   残り約 "
+
+#: MainForm.StatusLine
+msgid " + read-back check"
+msgstr " + 読み戻し検証"
+
+#: MainForm.StatusLine
+msgid "   ·   bad blocks: "
+msgstr "   ·   不良ブロック: "
+
+#: MainForm.StatusLine
+msgid "   ·   ⚠ the disk is clearly damaged, you can stop the test"
+msgstr "   ·   ⚠ ディスクは明らかに損傷しています。テストを停止してもかまいません"
+
+#: MainForm.OnUiTick
+msgid "The disk is clearly damaged (many slow or bad blocks). The full test keeps running, but you can stop it – the result is already clear."
+msgstr "ディスクは明らかに損傷しています (低速・不良ブロックが多数)。フルテストは続行中ですが、結果はすでに明らかなので停止してもかまいません。"
+
+#: MainForm.UpdateSpeedChart
+msgid "Speed along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr "ディスク上の位置ごとの速度 (MB/s) – 左がディスクの先頭、右が末尾"
+
+#: MainForm.UpdateSpeedChart
+msgid "Write speed"
+msgstr "書き込み速度"
+
+#: MainForm.UpdateSpeedChart
+msgid "Read speed"
+msgstr "読み取り速度"
+
+#: MainForm.UpdateSpeedChart
+msgid " along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr " (MB/s、位置ごと) – 左がディスクの先頭、右が末尾"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   average "
+msgstr "   ·   平均 "
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   dashed: reading, for comparison"
+msgstr "   ·   破線: 読み取り (比較用)"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   orange: slower than the disk can go"
+msgstr "   ·   オレンジ: ディスク本来の速度より低速"
+
+#: MainForm.OnMapHover
+msgid "Blocks "
+msgstr "ブロック "
+
+#: MainForm.OnMapHover
+msgid "Block "
+msgstr "ブロック "
+
+#: MainForm.OnMapHover
+msgid ", OK"
+msgstr "、OK"
+
+#: MainForm.OnMapHover
+msgid ", slow response"
+msgstr "、応答が遅い"
+
+#: MainForm.OnMapHover
+msgid ", ERROR"
+msgstr "、エラー"
+
+#: MainForm.OnMapHover
+msgid ", not tested"
+msgstr "、未テスト"
+
+#: MainForm.OnMapHover
+msgid " (partly not tested)"
+msgstr " (一部未テスト)"
+
+#: MainForm.DropNote
+msgid " In addition, the disk was disconnected and reconnected "
+msgstr " また、テスト中にディスクの切断と再接続が "
+
+#: MainForm.DropNote
+msgid " times during the test."
+msgstr " 回発生しました。"
+
+#: MainForm.DropNote
+msgid " time during the test."
+msgstr " 回発生しました。"
+
+#: MainForm.PhaseFinished
+msgid "  write error"
+msgstr "  書き込みエラー"
+
+#: MainForm.PhaseFinished
+msgid "  read error"
+msgstr "  読み取りエラー"
+
+#: MainForm.PhaseFinished
+msgid " at position "
+msgstr " – 位置 "
+
+#: MainForm.PhaseFinished
+msgid ", length "
+msgstr "、長さ "
+
+#: MainForm.PhaseFinished
+msgid "  verification error"
+msgstr "  検証エラー"
+
+#: MainForm.PhaseFinished
+msgid "the data read back does not match the data written"
+msgstr "読み戻したデータが書き込んだデータと一致しません"
+
+#: MainForm.PhaseFinished
+msgid "the written data cannot be read – "
+msgstr "書き込んだデータを読み取れません – "
+
+#: MainForm.PhaseFinished
+msgid "  … and "
+msgstr "  … ほか "
+
+#: MainForm.PhaseFinished
+msgid " more errors"
+msgstr " 件のエラー"
+
+#: MainForm.PhaseFinished
+msgid " failed: "
+msgstr " 失敗: "
+
+#: MainForm.PhaseFinished
+msgid " ended early at "
+msgstr " 早期終了: 進捗 "
+
+#: MainForm.PhaseFinished
+msgid " because the disk is clearly faulty"
+msgstr " (ディスクが明らかに故障しているため)"
+
+#: MainForm.PhaseFinished
+msgid " aborted at "
+msgstr " 中止: 進捗 "
+
+#: MainForm.PhaseFinished
+msgid " finished"
+msgstr " 完了"
+
+#: MainForm.PhaseFinished
+msgid ", disconnections: "
+msgstr "、切断: "
+
+#: MainForm.PhaseFinished
+msgid " (positions: "
+msgstr " (位置: "
+
+#: MainForm.PhaseFinished
+msgid ", time "
+msgstr "、所要時間 "
+
+#: MainForm.PhaseFinished
+msgid " – bad blocks: "
+msgstr " – 不良ブロック: "
+
+#: MainForm.PhaseFinished
+msgid ", slow blocks: "
+msgstr "、低速ブロック: "
+
+#: MainForm.PhaseFinished
+msgid ", average speed "
+msgstr "、平均速度 "
+
+#: MainForm.PhaseFinished
+msgid "Read-back check: compared "
+msgstr "読み戻し検証: 照合済み "
+
+#: MainForm.PhaseFinished
+msgid ", mismatches and read errors: "
+msgstr "、不一致と読み取りエラー: "
+
+#: MainForm.PhaseFinished
+msgid "Speed: "
+msgstr "速度: "
+
+#: MainForm.PhaseFinished
+msgid "Empty space: "
+msgstr "空の領域: "
+
+#: MainForm.PhaseFinished
+msgid "SMART after the test: "
+msgstr "テスト後の SMART: "
+
+#: MainForm.PhaseFinished
+msgid "CAUTION: SMART data got worse during the test – "
+msgstr "注意: テスト中に SMART データが悪化しました – "
+
+#: MainForm.PhaseFinished
+msgid "The read test was therefore not started."
+msgstr "このため、読み取りテストは開始されませんでした。"
+
+#: MainForm.PhaseFinished
+msgid "The write test was therefore not started."
+msgstr "このため、書き込みテストは開始されませんでした。"
+
+#: MainForm.PhaseFinished
+msgid "The read test was not started: the disk is no longer where the program last saw it."
+msgstr "読み取りテストは開始されませんでした。ディスクが最後に確認した場所に見つかりません。"
+
+#: MainForm.PhaseFinished
+msgid "The write test was not started: the disk is no longer where the program last saw it."
+msgstr "書き込みテストは開始されませんでした。ディスクが最後に確認した場所に見つかりません。"
+
+#: MainForm.RetestCounts
+msgid ", OK "
+msgstr "、OK "
+
+#: MainForm.RetestCounts
+msgid ", slow "
+msgstr "、低速 "
+
+#: MainForm.RetestCounts
+msgid ", bad "
+msgstr "、不良 "
+
+#: MainForm.RetestCounts
+msgid ", not tried "
+msgstr "、未試行 "
+
+#: MainForm.ShowRetestVerdict
+msgid "Retest of slow and bad blocks ("
+msgstr "低速・不良ブロックの再テスト ("
+
+#: MainForm.ShowRetestVerdict
+msgid "The retest was aborted – "
+msgstr "再テストは中止されました – "
+
+#: MainForm.ShowRetestVerdict
+msgid "bad "
+msgstr "不良 "
+
+#: MainForm.ShowRetestVerdict
+msgid ". The error repeats at the same place; the disk is not reliable."
+msgstr "。同じ箇所でエラーが再発しています。このディスクは信頼できません。"
+
+#: MainForm.ShowRetestVerdict
+msgid "slow again "
+msgstr "再び低速 "
+
+#: MainForm.ShowRetestVerdict
+msgid ", none bad. The slow response repeats at the same place, so the disk probably has a weak spot there. Keep an eye on SMART and keep important data backed up."
+msgstr "、不良なし。同じ箇所で応答の遅れが再発しているため、その部分が弱っている可能性があります。SMART に注意し、重要なデータは必ずバックアップしておいてください。"
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed this time (each "
+msgstr "今回はすべて合格しました (各ブロック "
+
+#: MainForm.ShowRetestVerdict
+msgid "), including those that reported an error before ("
+msgstr ")。前回エラーだったブロックも合格しました ("
+
+#: MainForm.ShowRetestVerdict
+msgid "). A block that fails once and passes another time is unstable – do not rely on the disk and keep an eye on SMART."
+msgstr ")。失敗したり合格したりするブロックは不安定です。このディスクを信頼せず、SMART に注意してください。"
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed without delay this time (each "
+msgstr "今回はすべて遅延なく合格しました (各ブロック "
+
+#: MainForm.ShowRetestVerdict
+msgid "). The slow response in the previous test was most likely a momentary delay, not a faulty spot on the disk."
+msgstr ")。前回のテストでの応答の遅れは一時的なもので、ディスクの不良箇所ではない可能性が高いです。"
+
+#: MainForm.ShowVerdict
+msgid "bad blocks: "
+msgstr "不良ブロック: "
+
+#: MainForm.ShowVerdict
+msgid ", slow: "
+msgstr "、低速: "
+
+#: MainForm.ShowVerdict
+msgid " In addition, SMART data got worse during the test: "
+msgstr " また、テスト中に SMART データが悪化しました: "
+
+#: MainForm.ShowVerdict
+msgid " The disk is faulty or badly connected (cable, enclosure, port)."
+msgstr " ディスクの故障か、接続 (ケーブル、外付けケース、ポート) の不良です。"
+
+#: MainForm.ShowVerdict
+msgid " In addition, the disk status according to SMART is "
+msgstr " また、SMART によるディスクの状態: "
+
+#: MainForm.ShowVerdict
+msgid " Do not store anything on such a disk."
+msgstr " このようなディスクには何も保存しないでください。"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk responds extremely slowly"
+msgstr "✖  ディスクの応答が極端に遅くなっています"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk has too many unreadable places"
+msgstr "✖  ディスクに読み取れない箇所が多すぎます"
+
+#: MainForm.ShowVerdict
+msgid "), so the test ended early."
+msgstr ")。このため、テストを早期に終了しました。"
+
+#: MainForm.ShowVerdict
+msgid "The test was aborted."
+msgstr "テストは中止されました。"
+
+#: MainForm.ShowVerdict
+msgid " Until then it found errors ("
+msgstr " 中止までにエラーが見つかりました ("
+
+#: MainForm.ShowVerdict
+msgid "). The disk is not reliable."
+msgstr ")。このディスクは信頼できません。"
+
+#: MainForm.ShowVerdict
+msgid " Until then the disk responded very slowly ("
+msgstr " 中止までのディスクの応答は非常に低速でした ("
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples – to be sure, run the full test as well."
+msgstr " クイックテストで検査したのはサンプルだけです。念のため、フルテストも実行してください。"
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples. Only the full write test makes sure the disk really has the capacity it reports."
+msgstr " クイックテストで検査したのはサンプルだけです。ディスクに報告どおりの容量が実際にあるかどうかは、フル書き込みテストでしか確認できません。"
+
+#: MainForm.ShowVerdict
+msgid " Both tests in sequence (write, then read) check the whole surface, but the write erases the disk."
+msgstr " 両方のテストの連続実行 (書き込み → 読み取り) で全領域を検査できますが、書き込みによりディスクのデータはすべて消去されます。"
+
+#: MainForm.ShowVerdict
+msgid " The write test checks the whole disk, but it erases it."
+msgstr " 書き込みテストでディスク全体を検査できますが、ディスクのデータはすべて消去されます。"
+
+#: MainForm.ShowVerdict
+msgid "✖  The test found errors – "
+msgstr "✖  テストでエラーが見つかりました – "
+
+#: MainForm.ShowVerdict
+msgid ". The disk is not reliable."
+msgstr "。このディスクは信頼できません。"
+
+#: MainForm.ShowVerdict
+msgid "✖  No errors, but the disk responds very slowly (slow blocks: "
+msgstr "✖  エラーはありませんが、ディスクの応答が非常に遅くなっています (低速ブロック: "
+
+#: MainForm.ShowVerdict
+msgid "⚠  The disk was disconnected and reconnected "
+msgstr "⚠  テスト中にディスクの切断と再接続が "
+
+#: MainForm.ShowVerdict
+msgid " times during the test. Every place passed without an error in the end"
+msgstr " 回発生しました。最終的にはすべての箇所がエラーなしで合格しました"
+
+#: MainForm.ShowVerdict
+msgid " time during the test. Every place passed without an error in the end"
+msgstr " 回発生しました。最終的にはすべての箇所がエラーなしで合格しました"
+
+#: MainForm.ShowVerdict
+msgid " (slow blocks: "
+msgstr " (低速ブロック: "
+
+#: MainForm.ShowVerdict
+msgid ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection."
+msgstr "。ただし、このテスト結果を正常とみなすことはできません。原因はディスクのほか、接続 (ケーブル、外付けケース、ポート、同じ外付けケース内の別のディスク) の可能性もあります。接続を変えてテストをやり直してください。"
+
+#: MainForm.ShowVerdict
+msgid "⚠  No errors, but slow response (slow blocks: "
+msgstr "⚠  エラーはありませんが、応答の遅れがあります (低速ブロック: "
+
+#: MainForm.ShowVerdict
+msgid "). Keep an eye on SMART and repeat the test."
+msgstr ")。SMART に注意し、テストをもう一度実行してください。"
+
+#: MainForm.ShowVerdict
+msgid "). On flash drives and cards an occasional delay need not be a fault. Retest the slow blocks: if the same ones stay slow, the medium is weakening there."
+msgstr ")。USB メモリやカードでは、ときどき遅延があっても故障とは限りません。低速ブロックを再テストしてください。同じブロックが低速のままなら、その部分が劣化しつつあります。"
+
+#: MainForm.ShowVerdict
+msgid "; the test did not check it."
+msgstr "。この領域は検査されていません。"
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but SMART data got worse during it: "
+msgstr "⚠  テストでエラーは見つかりませんでしたが、テスト中に SMART データが悪化しました: "
+
+#: MainForm.ShowVerdict
+msgid ". Keep an eye on the disk and repeat the test."
+msgstr "。ディスクの状態に注意し、テストをもう一度実行してください。"
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but it did not check most "
+msgstr "⚠  テストでエラーは見つかりませんでしたが、大部分が検査されていません "
+
+#: MainForm.ShowVerdict
+msgid "of the disk"
+msgstr "(ディスク全体のうち)"
+
+#: MainForm.ShowVerdict
+msgid "of the sampled area"
+msgstr "(サンプル範囲のうち)"
+
+#: MainForm.ShowVerdict
+msgid ": "
+msgstr ": "
+
+#: MainForm.ShowVerdict
+msgid ": the whole disk was written and then read."
+msgstr "。ディスク全体に書き込んだ後、読み取りました。"
+
+#: MainForm.ShowVerdict
+msgid ": the samples were written and then read."
+msgstr "。サンプルを書き込んだ後、読み取りました。"
+
+#: MainForm.ShowVerdict
+msgid ", the written data was read back correctly."
+msgstr "。書き込んだデータは正しく読み戻せました。"
+
+#: MainForm.ShowVerdict
+msgid " However, something held the test speed back; the log says what."
+msgstr " ただし、何らかの原因でテスト速度が低下しました。原因はログに記載されています。"
+
+#: MainForm.ShowVerdict
+msgid " However, the disk status according to SMART is "
+msgstr " ただし、SMART によるディスクの状態: "
+
+#: MainForm.ShowVerdict
+msgid ". A clean test does not change that: do not rely on the disk and keep important data backed up."
+msgstr "。テストでエラーがなくても、この状態は変わりません。このディスクを信頼せず、重要なデータは必ずバックアップしておいてください。"
+
+#: MainForm.ShowVerdict
+msgid "Test finished without errors"
+msgstr "テストはエラーなしで完了しました"
+
+#: MainForm.ShowVerdict
+msgid " However, "
+msgstr " ただし、 "
+
+#: MainForm.ShowVerdict
+msgid " In addition, "
+msgstr " また、 "
+
+#: MainForm.FakeText
+msgid "The disk reports a false capacity: it claims "
+msgstr "ディスクの容量が偽装されています: 報告された容量 "
+
+#: MainForm.FakeText
+msgid ", but written data does not stay where it belongs."
+msgstr "。書き込んだデータが本来の位置に保持されません。"
+
+#: MainForm.FakeText
+msgid ", but it keeps data on only about "
+msgstr "、実際にデータを保持できる容量 約 "
+
+#: MainForm.FakeText
+msgid " At position "
+msgstr " 位置 "
+
+#: MainForm.FakeText
+msgid " it returned the data the program had written at position "
+msgstr " から、プログラムが別の位置に書き込んだデータが返されました。書き込んだ位置: "
+
+#: MainForm.FakeText
+msgid " (such places: "
+msgstr " (同様の箇所: "
+
+#: MainForm.FakeText
+msgid " From position "
+msgstr " 位置 "
+
+#: MainForm.FakeText
+msgid " to the end of the disk the written data did not come back."
+msgstr " からディスクの末尾まで、書き込んだデータを読み戻せませんでした。"
+
+#: MainForm.SmartBadReason
+msgid " and more"
+msgstr " ほか"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk normally returns without reading it"
+msgstr "ディスクは通常、読み取りを行わずに応答します"
+
+#: MainForm.EmptyPhrase
+msgid "that an SSD normally returns without reading its memory cells"
+msgstr "SSD は通常、メモリセルを読み取らずに応答します"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk answered for without reading its platters"
+msgstr "ディスクはプラッターを読み取らずに応答しました"
+
+#: MainForm.EmptyPhrase
+msgid " is empty space "
+msgstr " は空の領域で、 "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "テキスト ファイル (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "レポートを保存できませんでした: "
+
+#: MainForm.OnClosing
+msgid "A disk test is running. Do you really want to stop it and close the program?"
+msgstr "ディスクのテストを実行中です。テストを停止してプログラムを終了しますか?"
+
+#: MainForm.AutomationFailed
+msgid "AUTOMATIC START CANCELLED: "
+msgstr "自動開始を取り消しました: "
+
+#: Native.ErrorText
+msgid " (code "
+msgstr " (コード "
+
+#: Program.ReportCrash
+msgid "unknown error"
+msgstr "不明なエラー"
+
+#: Program.ReportCrash
+msgid "An unexpected error occurred in the program:"
+msgstr "プログラムで予期しないエラーが発生しました:"
+
+#: Program.ReportCrash
+msgid "The program keeps running. If it behaves oddly, close it and start it again."
+msgstr "プログラムは引き続き動作しています。動作がおかしい場合は、いったん閉じてから起動し直してください。"
+
+#: Program.ReportCrash
+msgid "The program will now close. A running test ends with it; nothing more will be written to the disk."
+msgstr "プログラムを終了します。実行中のテストも終了し、ディスクにはこれ以上何も書き込まれません。"
+
+#: Program.ReportCrash
+msgid "Please report the error on the project page (the link is at the bottom of the program window)."
+msgstr "このエラーをプロジェクトページで報告してください (リンクはプログラムのウィンドウ下部にあります)。"
+
+#: Report.get_NotReported
+msgid "the program cannot tell for this disk model"
+msgstr "このディスクモデルでは判定できません"
+
+#: Report.BuildAll
+msgid " – overview of all disks"
+msgstr " – 全ディスクの概要"
+
+#: Report.BuildAll
+msgid "Created: "
+msgstr "作成日時: "
+
+#: Report.BuildAll
+msgid "Administrator rights: "
+msgstr "管理者権限: "
+
+#: Report.BuildAll
+msgid "Load"
+msgstr "負荷"
+
+#: Report.BuildAll
+msgid "could not be measured"
+msgstr "測定できませんでした"
+
+#: Report.BuildOne
+msgid " – report"
+msgstr " – レポート"
+
+#: Report.AppendDisk
+msgid "Model"
+msgstr "モデル"
+
+#: Report.AppendDisk
+msgid "Serial number"
+msgstr "シリアル番号"
+
+#: Report.AppendDisk
+msgid "Firmware"
+msgstr "ファームウェア"
+
+#: Report.AppendDisk
+msgid "Type"
+msgstr "種類"
+
+#: Report.AppendDisk
+msgid "Interface"
+msgstr "インターフェイス"
+
+#: Report.AppendDisk
+msgid "  (SLOW – tests will take needlessly long)"
+msgstr "  (低速 – テストに必要以上の時間がかかります)"
+
+#: Report.AppendDisk
+msgid "Capacity"
+msgstr "容量"
+
+#: Report.AppendDisk
+msgid " bytes)"
+msgstr " バイト)"
+
+#: Report.AppendDisk
+msgid "Sector"
+msgstr "セクター"
+
+#: Report.AppendDisk
+msgid " B logical, "
+msgstr " B (論理)、 "
+
+#: Report.AppendDisk
+msgid " B physical"
+msgstr " B (物理)"
+
+#: Report.AppendDisk
+msgid "Write cache"
+msgstr "書き込みキャッシュ"
+
+#: Report.AppendDisk
+msgid "off – so the disk writes more slowly than it reads"
+msgstr "無効 – このため書き込みが読み取りより低速"
+
+#: Report.AppendDisk
+msgid "on"
+msgstr "有効"
+
+#: Report.AppendDisk
+msgid "Volumes"
+msgstr "ボリューム"
+
+#: Report.AppendDisk
+msgid "  (disk with the computer's boot partition)"
+msgstr "  (このコンピューターのブートパーティションがあるディスク)"
+
+#: Report.AppendDisk
+msgid "  (system disk)"
+msgstr "  (システムディスク)"
+
+#: Report.AppendDisk
+msgid "Status (SMART)"
+msgstr "状態 (SMART)"
+
+#: Report.AppendDisk
+msgid "SMART source"
+msgstr "SMART 取得元"
+
+#: Report.AppendDisk
+msgid "unavailable – "
+msgstr "利用不可 – "
+
+#: Report.AppendDisk
+msgid "Life remaining"
+msgstr "残り寿命"
+
+#: Report.AppendDisk
+msgid "Total written"
+msgstr "総書き込み量"
+
+#: Report.AppendDisk
+msgid "TRIM"
+msgstr "TRIM"
+
+#: Report.AppendDisk
+msgid "Value Worst   Thr  "
+msgstr "現在値 最悪  閾値  "
+
+#: Report.AppendDisk
+msgid "  Status"
+msgstr "  状態"
+
+#: Report.AppendDisk
+msgid "BAD"
+msgstr "異常"
+
+#: Report.AppendDisk
+msgid "CAUTION"
+msgstr "注意"
+
+#: Report.AppendTest
+msgid "finished"
+msgstr "完了"
+
+#: Report.AppendTest
+msgid "aborted"
+msgstr "中止"
+
+#: Report.AppendTest
+msgid "ended early – the disk is clearly faulty ("
+msgstr "早期終了 – ディスクは明らかに故障しています ("
+
+#: Report.AppendTest
+msgid " tested blocks slow or bad)"
+msgstr " ブロックが低速または不良)"
+
+#: Report.AppendTest
+msgid "failed: "
+msgstr "失敗: "
+
+#: Report.AppendTest
+msgid "running"
+msgstr "実行中"
+
+#: Report.AppendTest
+msgid "Started"
+msgstr "開始日時"
+
+#: Report.AppendTest
+msgid "Duration"
+msgstr "所要時間"
+
+#: Report.AppendTest
+msgid "Processed"
+msgstr "処理済み"
+
+#: Report.AppendTest
+msgid "  (samples of "
+msgstr "  (サンプル "
+
+#: Report.AppendTest
+msgid " at "
+msgstr " × "
+
+#: Report.AppendTest
+msgid " places on the disk)"
+msgstr " か所)"
+
+#: Report.AppendTest
+msgid "; skipped "
+msgstr "、スキップ "
+
+#: Report.AppendTest
+msgid " after slow or bad places"
+msgstr " (低速・不良箇所の後)"
+
+#: Report.AppendTest
+msgid "Average speed"
+msgstr "平均速度"
+
+#: Report.AppendTest
+msgid "Bad blocks"
+msgstr "不良ブロック"
+
+#: Report.AppendTest
+msgid "Slow blocks"
+msgstr "低速ブロック"
+
+#: Report.AppendTest
+msgid "Disconnections"
+msgstr "切断"
+
+#: Report.AppendTest
+msgid "Read-back check"
+msgstr "読み戻し検証"
+
+#: Report.AppendTest
+msgid "compared "
+msgstr "照合済み "
+
+#: Report.AppendTest
+msgid ", average "
+msgstr "、平均 "
+
+#: Report.AppendTest
+msgid "False capacity"
+msgstr "容量偽装"
+
+#: Report.AppendTest
+msgid "Note"
+msgstr "備考"
+
+#: Report.AppendTest
+msgid "Speed"
+msgstr "速度"
+
+#: Report.AppendTest
+msgid "Empty space"
+msgstr "空の領域"
+
+#: Report.AppendRetest
+msgid " (slow and bad blocks only)"
+msgstr " (低速・不良ブロックのみ)"
+
+#: Report.AppendRetest
+msgid "Blocks retested"
+msgstr "再テストブロック数"
+
+#: Report.AppendRetest
+msgid "), each tried up to "
+msgstr ")、各ブロックを最大 "
+
+#: Report.AppendRetest
+msgid "Result"
+msgstr "結果"
+
+#: Report.AppendRetest
+msgid "OK "
+msgstr "OK "
+
+#: Report.AppendRetest
+msgid "mismatches and read errors: "
+msgstr "不一致と読み取りエラー: "
+
+#: SmartData.HealthText
+msgid "Good"
+msgstr "正常"
+
+#: SmartData.HealthText
+msgid "Caution"
+msgstr "注意"
+
+#: SmartData.HealthText
+msgid "Bad"
+msgstr "異常"
+
+#: SmartData.HealthText
+msgid "Unknown"
+msgstr "不明"
+
+#: SmartReader.Read
+msgid "A file has no SMART data."
+msgstr "ファイルには SMART データがありません。"
+
+#: SmartReader.ReadCore
+msgid "The NVMe disk did not provide health data."
+msgstr "NVMe ディスクから健康状態のデータを取得できませんでした。"
+
+#: SmartReader.ReadCore
+msgid "Reading SMART requires running as administrator."
+msgstr "SMART を読み取るには、管理者として実行する必要があります。"
+
+#: SmartReader.ReadCore
+msgid "SMART data could not be read right now."
+msgstr "現在、SMART データを読み取れませんでした。"
+
+#: SmartReader.NoSmartText
+msgid "The disk has no SMART function. Only a surface test can show its condition."
+msgstr "このディスクには SMART 機能がありません。状態はサーフェステストでのみ確認できます。"
+
+#: SmartReader.NoSmartText
+msgid "SMART is switched off on this disk. It is usually switched on in the BIOS setup."
+msgstr "このディスクの SMART は無効になっています。通常は BIOS セットアップで有効にできます。"
+
+#: SmartReader.NoSmartText
+msgid "The disk or its USB adapter does not allow reading SMART."
+msgstr "ディスクまたはその USB アダプターが SMART の読み取りに対応していません。"
+
+#: SmartReader.NoSmartText
+msgid "The disk is connected through a RAID controller (for example Intel RST) and its driver does not pass SMART data on to the program. The controller maker's tool shows the disk's condition."
+msgstr "ディスクは RAID コントローラー (Intel RST など) 経由で接続されており、ドライバーが SMART データをプログラムに渡しません。ディスクの状態は、コントローラーのメーカーのツールで確認できます。"
+
+#: SmartReader.NoSmartText
+msgid "SAS disks have their own counterpart of SMART, which this program does not read."
+msgstr "SAS ディスクには SMART に相当する独自の機能がありますが、このプログラムでは読み取れません。"
+
+#: SmartReader.NoSmartText
+msgid "A virtual disk has no SMART data."
+msgstr "仮想ディスクには SMART データがありません。"
+
+#: SmartReader.NoSmartText
+msgid "The disk does not provide SMART data."
+msgstr "このディスクは SMART データを提供していません。"
+
+#: SmartReader.FlashNoSmart
+msgid "Flash drives and memory cards do not provide SMART data. Only a surface test can show their condition."
+msgstr "USB メモリやメモリカードは SMART データを提供しません。状態はサーフェステストでのみ確認できます。"
+
+#: SmartReader.MethodName
+msgid "ATA (legacy interface)"
+msgstr "ATA (旧式インターフェイス)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 16)"
+msgstr "ATA over USB (SAT 16)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 12)"
+msgstr "ATA over USB (SAT 12)"
+
+#: SmartReader.ParseForTest
+msgid "test data"
+msgstr "テストデータ"
+
+#: SmartReader.ParseAta
+msgid " below the manufacturer's threshold"
+msgstr " がメーカーのしきい値未満"
+
+#: SmartReader.ParseAta
+msgid "Number of times in its whole life that the disk reported a read error it could not correct: "
+msgstr "訂正できない読み取りエラーをディスクが報告した回数 (使用開始からの累計): "
+
+#: SmartReader.ParseAta
+msgid "The disk stores two numbers side by side here (the whole value is "
+msgstr "ディスクはここに 2 つの数値を並べて格納しています (全体の値: "
+
+#: SmartReader.ParseAta
+msgid "). The program takes the first of them as the number of errors, because the disk itself rates this attribute at "
+msgstr ")。プログラムは最初の数値をエラー数とみなします。ディスク自身によるこの属性の評価は 100 点満点中 "
+
+#: SmartReader.ParseAta
+msgid " points out of 100, which does not fit so large a number of errors. "
+msgstr " 点で、全体の値ほど多くのエラーがあるとは考えられないためです。 "
+
+#: SmartReader.ParseAta
+msgid "Uncorrectable errors are growing: "
+msgstr "訂正不能エラーが増加中: "
+
+#: SmartReader.ParseAta
+msgid "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."
+msgstr "プログラムがこのディスクの監視を始めてから、さらに増えています。これは損傷の兆候です。データをバックアップし、交換を計画してください。"
+
+#: SmartReader.ParseAta
+msgid "Repeated errors are a sign of damage: back up your data and plan a replacement."
+msgstr "エラーの繰り返しは損傷の兆候です。データをバックアップし、交換を計画してください。"
+
+#: SmartReader.ParseAta
+msgid "Isolated uncorrectable errors: "
+msgstr "単発の訂正不能エラー: "
+
+#: SmartReader.ParseAta
+msgid "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."
+msgstr "このカウンターはリセットされないため、過去に起きたエラーの可能性があります。単発のエラーだけでディスクを交換する必要はありません。重要なのは、数が増えるかどうかです。バックアップを取り、フル読み取りテストを実行してください。"
+
+#: SmartReader.ParseAta
+msgid "sectors read: "
+msgstr "読み取りセクター数: "
+
+#: SmartReader.ParseAta
+msgid "whole value: "
+msgstr "全体の値: "
+
+#: SmartReader.LifeNote
+msgid "Life remaining: "
+msgstr "残り寿命: "
+
+#: SmartReader.LifeNote
+msgid "Only "
+msgstr "残り寿命はわずか "
+
+#: SmartReader.LifeNote
+msgid " % of life left"
+msgstr " %"
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9"
+msgstr "属性 A9"
+
+#: SmartReader.InterpretSsd
+msgid "attribute "
+msgstr "属性 "
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9, agrees with the erase counts"
+msgstr "属性 A9、消去回数と整合"
+
+#: SmartReader.ParseNvme
+msgid "Percentage Used value"
+msgstr "Percentage Used の値"
+
+#: SmartReader.ParseNvme
+msgid "spare capacity is running out"
+msgstr "予備領域の残量不足"
+
+#: SmartReader.ParseNvme
+msgid "temperature out of limits"
+msgstr "温度が許容範囲外"
+
+#: SmartReader.ParseNvme
+msgid "reduced reliability"
+msgstr "信頼性の低下"
+
+#: SmartReader.ParseNvme
+msgid "disk is read-only"
+msgstr "ディスクが読み取り専用"
+
+#: SmartReader.ParseNvme
+msgid "memory backup failed"
+msgstr "メモリのバックアップ機能の故障"
+
+#: SmartReader.ParseNvme
+msgid "Critical warning: "
+msgstr "重大な警告: "
+
+#: SmartReader.ParseNvme
+msgid "Spare capacity below the threshold"
+msgstr "予備領域がしきい値未満"
+
+#: SmartReader.ParseNvme
+msgid "Number of times in its whole life that the disk could not read data back correctly: "
+msgstr "ディスクがデータを正しく読み戻せなかった回数 (使用開始からの累計): "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors are growing: "
+msgstr "データ整合性エラーが増加中: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors: "
+msgstr "データ整合性エラー: "
+
+#: SmartReader.ParseNvme
+msgid "Isolated data integrity errors: "
+msgstr "単発のデータ整合性エラー: "
+
+#: SpeedJudge.PossibleCauses
+msgid "possible causes: "
+msgstr "考えられる原因: "
+
+#: SpeedJudge.PossibleCauses
+msgid "a write cache that is turned off, "
+msgstr "書き込みキャッシュの無効化、 "
+
+#: SpeedJudge.PossibleCauses
+msgid "shingled recording (SMR) or another program working with the disk"
+msgstr "瓦記録 (SMR)、またはディスクを使用中の別のプログラム"
+
+#: SpeedJudge.UsbLimit
+msgid " is slow"
+msgstr " は低速"
+
+#: SpeedJudge.UsbLimit
+msgid " carries only around "
+msgstr " の転送速度は約 "
+
+#: SpeedJudge.Judge
+msgid "the connection through "
+msgstr "接続に使用中の "
+
+#: SpeedJudge.Judge
+msgid "in the same enclosure "
+msgstr "同じ外付けケース内の "
+
+#: SpeedJudge.Judge
+msgid " is working at the same time and both disks share one chip"
+msgstr " が同時に動作中で、両方のディスクが 1 つのチップを共有"
+
+#: SpeedJudge.Judge
+msgid "writing runs at "
+msgstr "書き込み速度は、この位置の読み取り速度の "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place"
+msgstr " %"
+
+#: SpeedJudge.Judge
+msgid "the disk has its write cache turned off"
+msgstr "ディスクの書き込みキャッシュが無効"
+
+#: SpeedJudge.Judge
+msgid "The speed is most likely limited by the connection: "
+msgstr "接続によって速度が制限されている可能性が高いです: "
+
+#: SpeedJudge.Judge
+msgid "Slower than the disk can go: "
+msgstr "ディスク本来の速度より低速です: "
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing runs at "
+msgstr "速度は正常です。書き込み速度は、この位置の読み取り速度の "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place."
+msgstr " % です。"
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing is as fast as reading here."
+msgstr "速度は正常です。この位置では書き込みと読み取りの速度が同等です。"
+
+#: TestResult.get_SpeedText
+msgid "On average, writing ran at "
+msgstr "平均書き込み速度は、ディスク上の同じ位置の読み取り速度の "
+
+#: TestResult.get_SpeedText
+msgid " % of the read speed in the same places on the disk."
+msgstr " % でした。"
+
+#: TestResult.get_SpeedText
+msgid "Writing was as fast as reading in the same places on the disk."
+msgstr "ディスク上の同じ位置で、書き込みと読み取りの速度は同等でした。"
+
+#: TestResult.get_SpeedText
+msgid "The test speed was most likely limited by the slow USB port (in "
+msgstr "低速な USB ポートによってテスト速度が制限されていた可能性が高いです (テストしたブロックの "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested)."
+msgstr " %)。"
+
+#: TestResult.get_SpeedText
+msgid "The test ran slower than the disk can go in "
+msgstr "ディスク本来の速度より遅かった部分: テストしたブロックの "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested."
+msgstr " %。"
+
+#: TestResult.get_SpeedText
+msgid "The disk was connected through a slow USB port."
+msgstr "ディスクは低速な USB ポートで接続されていました。"
+
+#: TestResult.get_SpeedText
+msgid "In the same enclosure, "
+msgstr "同じ外付けケース内の "
+
+#: TestResult.get_SpeedText
+msgid "another disk"
+msgstr "別のディスク"
+
+#: TestResult.get_SpeedText
+msgid " was working at the same time; both disks share one chip."
+msgstr " が同時に動作していました。両方のディスクは 1 つのチップを共有しています。"
+
+#: TestResult.get_SpeedText
+msgid "The disk has its write cache turned off."
+msgstr "ディスクの書き込みキャッシュは無効になっています。"
+
+#: TestResult.get_EmptyText
+msgid "of the data read was all zeros. "
+msgstr "がゼロだけの領域でした (読み取ったデータに占める割合)。 "
+
+#: TestResult.get_EmptyText
+msgid "A disk that supports TRIM normally returns such places without reading them, so the test did not check them."
+msgstr "TRIM 対応のディスクは通常、このような領域を読み取らずに応答するため、テストでは検査されていません。"
+
+#: TestResult.get_EmptyText
+msgid "Whether the disk really read them could not be measured."
+msgstr "ディスクが実際に読み取ったかどうかは測定できませんでした。"
+
+#: TestResult.get_EmptyText
+msgid "Response of the disk in these places: "
+msgstr "これらの領域でのディスクの応答時間: "
+
+#: TestResult.get_EmptyText
+msgid ", in places with data: "
+msgstr "、データのある領域: "
+
+#: TestResult.get_EmptyText
+msgid "The disk really read them."
+msgstr "ディスクは実際に読み取っていました。"
+
+#: TestResult.get_EmptyText
+msgid "The disk returned them without reading its platters, so the test did not check them."
+msgstr "ディスクはプラッターを読み取らずに応答したため、この領域は検査されていません。"
+
+#: TestResult.get_DropoutPlaces
+msgid " and "
+msgstr " と "
+
+#: TestResult.get_Title
+msgid "Write retest"
+msgstr "書き込み再テスト"
+
+#: TestResult.get_Title
+msgid "Read retest"
+msgstr "読み取り再テスト"
+
+#: TestResult.get_Title
+msgid "Quick write test"
+msgstr "クイック書き込みテスト"
+
+#: TestResult.get_Title
+msgid "Quick read test"
+msgstr "クイック読み取りテスト"
+
+#: TestResult.get_Title
+msgid "Full write test"
+msgstr "フル書き込みテスト"
+
+#: TestResult.get_Title
+msgid "Full read test"
+msgstr "フル読み取りテスト"
+
+#: SurfaceTester.Run
+msgid "The disk is no longer where the program last saw it: it was disconnected, or Windows gave it a different number. The test did not start and nothing was written to any disk."
+msgstr "ディスクが最後に確認した場所に見つかりません。切断されたか、Windows が別の番号を割り当てました。テストは開始されず、どのディスクにも書き込みは行われていません。"
+
+#: SurfaceTester.Run
+msgid "dismounting volumes and preparing the disk…"
+msgstr "ボリュームのマウントを解除してディスクを準備しています…"
+
+#: SurfaceTester.Run
+msgid "The disk could not be opened: "
+msgstr "ディスクを開けませんでした: "
+
+#: SurfaceTester.Run
+msgid "Access to the disk was denied. The program must run as administrator."
+msgstr "ディスクへのアクセスが拒否されました。プログラムを管理者として実行する必要があります。"
+
+#: SurfaceTester.Run
+msgid "Out of memory."
+msgstr "メモリが不足しています。"
+
+#: SurfaceTester.Run
+msgid "A disk this old may not manage a write for which it has to move its heads. Before each write the program therefore briefly reads the start of the track it writes to, so that the heads move during the read."
+msgstr "これほど古いディスクでは、ヘッドの移動を伴う書き込みが正常にできないことがあります。そのためプログラムは、書き込みの前に毎回、書き込み先トラックの先頭を短く読み取り、その間にヘッドを移動させます。"
+
+#: SurfaceTester.Run
+msgid " Windows does not give the track size, so the place of the write itself is read."
+msgstr " Windows からトラックサイズを取得できないため、書き込み位置そのものを読み取ります。"
+
+#: SurfaceTester.Run
+msgid " Disk geometry according to Windows (cylinders/heads/sectors per track): "
+msgstr " Windows によるディスクジオメトリ (シリンダー/ヘッド/トラックあたりのセクター数): "
+
+#: SurfaceTester.Run
+msgid "waiting for Windows to finish working with the disk after preparing it…"
+msgstr "準備後、Windows によるディスクの処理が終わるのを待っています…"
+
+#: SurfaceTester.Run
+msgid "preparing random data…"
+msgstr "ランダムデータを準備しています…"
+
+#: SurfaceTester.Run
+msgid "verifying the written data by reading it back…"
+msgstr "書き込んだデータを読み戻して検証しています…"
+
+#: SurfaceTester.Run
+msgid "At some places the write did not succeed at first and the program repeated it after a short pause (repeats: "
+msgstr "一部の箇所で最初の書き込みに失敗し、短い間隔を置いて再試行しました (再試行回数: "
+
+#: SurfaceTester.Run
+msgid "; most attempts for one place that was written: "
+msgstr "、書き込めた箇所での最大試行回数: "
+
+#: SurfaceTester.Run
+msgid "finishing the write…"
+msgstr "書き込みを完了しています…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk predates LBA addressing. Disks this old may not handle large requests, so the test works in pieces of "
+msgstr "このディスクは LBA アドレス指定より前の時代のものです。これほど古いディスクは大きな要求を処理できないことがあるため、テストでは小さく分割して処理します。分割サイズ: "
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk cannot handle requests of "
+msgstr "ディスクが処理できない要求サイズ: "
+
+#: SurfaceTester.CheckRequestSize
+msgid " (found during the previous test). The test therefore works in pieces of "
+msgstr " (前回のテストで判明)。このため、テストでは分割して処理します。分割サイズ: "
+
+#: SurfaceTester.CheckRequestSize
+msgid "checking how large requests the disk can handle (this can take several minutes on a very old disk)…"
+msgstr "ディスクが処理できる要求サイズを確認しています (非常に古いディスクでは数分かかることがあります)…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "A stretch of "
+msgstr "ディスク先頭の "
+
+#: SurfaceTester.CheckRequestSize
+msgid " at the start of the disk could not be read in one request ("
+msgstr " を 1 回の要求で読み取れませんでした ("
+
+#: SurfaceTester.CheckRequestSize
+msgid "), but in pieces of "
+msgstr ")。分割サイズ "
+
+#: SurfaceTester.CheckRequestSize
+msgid " all of it was read. Some very old disks behave this way. The test therefore works in smaller pieces."
+msgstr " ではすべて読み取れました。非常に古いディスクの一部では、このような動作が見られます。このため、テストでは小さく分割して処理します。"
+
+#: SurfaceTester.WarmUp
+msgid "waking the disk…"
+msgstr "ディスクをスリープから復帰させています…"
+
+#: SurfaceTester.MeasureReference
+msgid "measuring the read speed for comparison…"
+msgstr "比較用に読み取り速度を測定しています…"
+
+#: SurfaceTester.MeasureReference
+msgid "Read speed for comparison with writing: "
+msgstr "書き込みとの比較用の読み取り速度: "
+
+#: SurfaceTester.MeasureReference
+msgid " at the start of the disk, "
+msgstr " (ディスクの先頭)、 "
+
+#: SurfaceTester.MeasureReference
+msgid " at the end."
+msgstr " (末尾)。"
+
+#: SurfaceTester.FinishSsd
+msgid "The disk does not report TRIM support, so its blocks were not released after the test."
+msgstr "ディスクが TRIM 対応を報告していないため、テスト後のブロックの解放は行われませんでした。"
+
+#: SurfaceTester.FinishSsd
+msgid "zeroing the start and end of the disk…"
+msgstr "ディスクの先頭と末尾をゼロで上書きしています…"
+
+#: SurfaceTester.TrimAll
+msgid "releasing SSD blocks with TRIM – "
+msgstr "TRIM で SSD のブロックを解放しています – "
+
+#: SurfaceTester.TrimAll
+msgid "The TRIM command failed after the test ("
+msgstr "テスト後の TRIM コマンドに失敗しました ("
+
+#: SurfaceTester.TrimAll
+msgid "). The disk is usable; the blocks will be released when it is formatted."
+msgstr ")。ディスクは使用できます。ブロックはフォーマット時に解放されます。"
+
+#: SurfaceTester.TrimAll
+msgid "After the test the whole disk was released with the TRIM command."
+msgstr "テスト後、TRIM コマンドでディスク全体を解放しました。"
+
+#: SurfaceTester.DoChunk
+msgid "The disk stopped responding (a long run of instant errors) at position "
+msgstr "ディスクが応答しなくなりました (即時エラーが連続して発生)。位置: "
+
+#: SurfaceTester.DoChunk
+msgid ". Last error: "
+msgstr "。最後のエラー: "
+
+#: SurfaceTester.JudgeEmpty
+msgid "checking whether the disk really read the empty areas…"
+msgstr "ディスクが空の領域を実際に読み取ったかどうかを確認しています…"
+
+#: SurfaceTester.VerifyChunk
+msgid "verifying the written data by reading it back – "
+msgstr "書き込んだデータを読み戻して検証しています – "
+
+#: SurfaceTester.WriteWithSeek
+msgid "  the write at position "
+msgstr "  位置 "
+
+#: SurfaceTester.WriteWithSeek
+msgid " succeeded only on attempt "
+msgstr " への書き込みに成功したのは "
+
+#: SurfaceTester.WriteWithSeek
+msgid "."
+msgstr "回目の試行でした。"
+
+#: SurfaceTester.Transfer
+msgid "The place where the disk was disconnected ("
+msgstr "ディスクが切断された箇所 ("
+
+#: SurfaceTester.Transfer
+msgid ") was read successfully after the disk returned."
+msgstr ") は、ディスクの再接続後に正常に読み取れました。"
+
+#: SurfaceTester.Transfer
+msgid ") was written successfully after the disk returned."
+msgstr ") は、ディスクの再接続後に正常に書き込めました。"
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected "
+msgstr "テスト中にディスクが "
+
+#: SurfaceTester.Reconnect
+msgid " times during the test, most recently at position "
+msgstr " 回切断されました。最後に切断された位置: "
+
+#: SurfaceTester.Reconnect
+msgid ". The test therefore ended."
+msgstr "。このため、テストを終了しました。"
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected at position "
+msgstr "ディスクが切断されました。位置: "
+
+#: SurfaceTester.Reconnect
+msgid ". Waiting for it to return, at most "
+msgstr "。再接続を待っています。待機時間は最大 "
+
+#: SurfaceTester.Reconnect
+msgid " and did not return within "
+msgstr " – 待機時間内に再接続されませんでした: "
+
+#: SurfaceTester.Reconnect
+msgid " s ("
+msgstr " s ("
+
+#: SurfaceTester.Reconnect
+msgid "the disk was disconnected, waiting for it to return ("
+msgstr "ディスクが切断されました。再接続を待っています (残り"
+
+#: SurfaceTester.Reconnect
+msgid " s left)…"
+msgstr " s)…"
+
+#: SurfaceTester.Reconnect
+msgid " (now as Disk "
+msgstr " (現在は Disk "
+
+#: SurfaceTester.Reconnect
+msgid "The disk returned after "
+msgstr "ディスクが再接続されました。所要時間: "
+
+#: SurfaceTester.Reconnect
+msgid " s"
+msgstr " s"
+
+#: SurfaceTester.Reconnect
+msgid "; the test continues."
+msgstr "。テストを続行します。"
+
+#: SurfaceTester.TryReattach
+msgid "Several disks with the same identification are connected now, so the tested one cannot be told apart safely. The test therefore does not continue."
+msgstr "同じ識別情報を持つディスクが複数接続されており、テスト対象のディスクを確実に区別できません。このため、テストは続行されません。"
+
+#: SurfaceTester.TryReattach
+msgid "The disk reports no serial number by which it could be recognised safely after it returns. The write test therefore does not continue."
+msgstr "ディスクがシリアル番号を報告しないため、再接続後に同じディスクであることを確実に識別できません。このため、書き込みテストは続行されません。"
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, the program did not find the data that was on it before the disconnection, so it cannot be sure this is the same disk. The test therefore does not continue."
+msgstr "再接続後、切断前にあったデータがディスク上に見つからず、同じディスクであることを確認できません。このため、テストは続行されません。"
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, it could not be prepared for writing again: "
+msgstr "再接続後、ディスクを再び書き込み用に準備できませんでした: "
+
+#: SurfaceTester.FatalText
+msgid "Windows did not allow writing to the disk (access denied). A volume on the disk could not be dismounted."
+msgstr "Windows がディスクへの書き込みを許可しませんでした (アクセス拒否)。ディスク上のボリュームのマウントを解除できませんでした。"
+
+#: SurfaceTester.FatalText
+msgid "The disk is write-protected."
+msgstr "ディスクは書き込み禁止になっています。"
+
+#: SurfaceTester.FatalText
+msgid "The disk was disconnected or stopped responding during the test: "
+msgstr "テスト中にディスクが切断されたか、応答しなくなりました: "
+
+#: SurfaceTester.FatalText
+msgid "The test cannot continue: "
+msgstr "テストを続行できません: "
+
+#: UsbLink.get_Name
+msgid "USB 1.x (1.5 Mb/s)"
+msgstr "USB 1.x (1.5 Mb/s)"
+
+#: UsbLink.get_Name
+msgid "USB 3.1/3.2 (10 Gb/s or more)"
+msgstr "USB 3.1/3.2 (10 Gb/s 以上)"
+
+#: MainForm.StartAutomation
+msgid "Automatic writing to a real disk requires the --erase-serial parameter."
+msgstr "実際のディスクへの自動書き込みには --erase-serial パラメーターが必要です。"
+
+#: MainForm.StartAutomation
+msgid "The disk's SMART data could not be read, so the serial number cannot be verified."
+msgstr "ディスクの SMART データを読み取れなかったため、シリアル番号を確認できません。"
+
+#: MainForm.StartAutomation
+msgid "The serial number of the selected disk ("
+msgstr "選択したディスクのシリアル番号 ("
+
+#: MainForm.StartAutomation
+msgid ") does not match the one given ("
+msgstr ") が指定された番号と一致しません ("
+
+#: MainForm.StartAutomation
+msgid "). Nothing was written."
+msgstr ")。何も書き込まれていません。"
+
+#: MainForm.StartAutomation
+msgid "The test could not be started."
+msgstr "テストを開始できませんでした。"
+
+#: DiskInfo.get_Title
+msgid "Disk "
+msgstr "ディスク "
+
+#: MainForm.BuildUi
+msgid "Disk:"
+msgstr "ディスク:"
+
+#: MainForm.ShowDisk
+msgid "firmware: "
+msgstr "ファームウェア: "
+
+#: SmartHelp.Realloc
+msgid "Places the disk could no longer use and has replaced with spare ones. A healthy disk has 0. A number that keeps growing means the disk is wearing out: back up your data and plan a replacement."
+msgstr "ディスクが使えなくなり、予備の領域に置き換えた箇所の数です。正常なディスクでは 0 です。数が増え続ける場合は、ディスクの寿命が近づいています。データをバックアップし、交換を計画してください。"
+
+#: SmartHelp.Pending
+msgid "Places the disk could not read and has set aside. The next write to them either repairs them or replaces them with spare ones. Anything above 0 means that some data may be unreadable; a full write test shows whether the places recover."
+msgstr "ディスクが読み取れず、保留にしている箇所の数です。次に書き込むと、修復されるか、予備の領域に置き換えられます。0 より大きい場合は、一部のデータが読み取れない可能性があります。フル書き込みテストを行うと、その箇所が回復するかどうかがわかります。"
+
+#: SmartHelp.OfflineBad
+msgid "Unreadable places the disk found during its own background check. They may mean lost data; a full write test shows whether they recover."
+msgstr "ディスクが自らバックグラウンドで行う検査で見つけた、読み取れない箇所の数です。データが失われている可能性があります。フル書き込みテストを行うと、回復するかどうかがわかります。"
+
+#: SmartHelp.Uncorrectable
+msgid "How many times the disk failed to read or write data even with its own error correction. The counter never goes back down, so a small number may be years old. A number that grows is a bad sign."
+msgstr "ディスク自身のエラー訂正を使ってもデータの読み取りや書き込みに失敗した回数です。このカウンターは減ることがないため、小さい数であれば何年も前のものかもしれません。数が増えていくのは悪い兆候です。"
+
+#: SmartHelp.Crc
+msgid "Errors on the way between the disk and the computer, not on the disk itself. The usual cause is a poor or loose cable, enclosure or port. The counter never resets; if it keeps growing, replace the cable."
+msgstr "ディスク自体ではなく、ディスクとパソコンの間の通信で起きたエラーです。多くの場合、ケーブル、外付けケース、ポートの不良や接続の緩みが原因です。このカウンターはリセットされません。増え続ける場合は、ケーブルを交換してください。"
+
+#: SmartHelp.MakerFigure
+msgid "Every maker counts this figure in its own way and a large raw number is often normal, on Seagate disks for example. Only the Value and Threshold columns matter here."
+msgstr "この数値の数え方はメーカーごとに異なり、たとえば Seagate のディスクのように、生の値が大きくても正常なことがよくあります。ここで重要なのは「現在値」と「しきい値」の列だけです。"
+
+#: SmartHelp.Unknown
+msgid "The maker does not publish what this number means. Only the Value and Threshold columns matter here."
+msgstr "この数値の意味をメーカーは公開していません。ここで重要なのは「現在値」と「しきい値」の列だけです。"
+
+#: SmartHelp.Hours
+msgid "How long the disk has been switched on in its whole life. It tells you how old the disk is, not how healthy."
+msgstr "ディスクの使用開始からこれまでに電源が入っていた時間の合計です。ディスクの古さを示すもので、健康状態を示すものではありません。"
+
+#: SmartHelp.Cycles
+msgid "How many times the disk has been switched on or started spinning."
+msgstr "ディスクの電源が入った回数、または回転を始めた回数です。"
+
+#: SmartHelp.SpinRetry
+msgid "How many times the disk needed more than one attempt to get its platters up to speed. Anything above 0 points to a worn motor or a weak power supply."
+msgstr "プラッターを規定の回転速度まで上げるのに、2 回以上の試行が必要だった回数です。0 より大きい場合は、モーターの摩耗か電源の能力不足が考えられます。"
+
+#: SmartHelp.Parking
+msgid "How many times the heads have parked. Disks are built for hundreds of thousands of such cycles, so a high number alone is not a fault."
+msgstr "ヘッドが退避した回数です。ディスクは数十万回の退避に耐えるように作られているため、数が大きいだけでは故障ではありません。"
+
+#: SmartHelp.PowerLoss
+msgid "How many times the disk lost power without being shut down properly. It is not a fault of the disk, but data being written at that moment can be lost."
+msgstr "正しくシャットダウンされないままディスクの電源が切れた回数です。ディスクの故障ではありませんが、その瞬間に書き込んでいたデータは失われることがあります。"
+
+#: SmartHelp.Temperature
+msgid "The temperature of the disk now. Long-term heat shortens a disk's life; good airflow around the disk helps."
+msgstr "ディスクの現在の温度です。高温の状態が長く続くとディスクの寿命が縮みます。ディスクの周りの風通しをよくすると効果的です。"
+
+#: SmartHelp.Life
+msgid "How much of the life in writes that the SSD was designed for is used up or left. An SSD usually keeps working past the end of it, but then it should be replaced."
+msgstr "SSD の設計上の書き込み寿命のうち、使用した割合または残りの割合です。SSD は通常、この寿命を過ぎても動作し続けますが、その場合は交換をおすすめします。"
+
+#: SmartHelp.Cells
+msgid "Memory cells that have failed, or the spare ones that stand in for them. A few failures over the years are normal. A number that grows quickly, or a reserve that is running out, means the SSD is wearing out."
+msgstr "故障したメモリセル、またはその代わりになる予備のセルの数です。何年かの間に少し故障するのは正常です。数が急に増えている場合や、予備が残り少なくなっている場合は、SSD の寿命が近づいています。"
+
+#: SmartHelp.Totals
+msgid "How much the disk has read or written in its whole life. It is a measure of use, not of health."
+msgstr "ディスクが使用開始からこれまでに読み取った、または書き込んだデータの総量です。使用量の目安であり、健康状態を示すものではありません。"
+
+#: SmartHelp.Timeout
+msgid "Commands the disk did not finish in time. The cause is often a cable or the power supply; together with other errors it points to the disk itself."
+msgstr "ディスクが時間内に完了できなかったコマンドの数です。多くの場合、ケーブルや電源が原因です。ほかのエラーも出ている場合は、ディスク自体の問題が考えられます。"
+
+#: SmartHelp.EndToEnd
+msgid "Data that got damaged inside the disk on its way to or from the platters. Anything above 0 is a serious fault of the disk."
+msgstr "プラッターとの間でやり取りする途中に、ディスクの内部で壊れたデータです。0 より大きい場合は、ディスクの重大な故障です。"
+
+#: SmartHelp.Shocks
+msgid "Shocks or falls the disk registered while it was running."
+msgstr "ディスクが動作中に検知した衝撃や落下の回数です。"
+
+#: SmartHelp.CriticalWarning
+msgid "Warnings the SSD raises about itself: little spare capacity, overheating, lost reliability, read-only mode or a failed backup of its memory. Any warning is a reason to back up at once."
+msgstr "SSD が自身の状態について出す警告です。予備領域の残量不足、過熱、信頼性の低下、読み取り専用モード、メモリのバックアップ機能の故障があります。どの警告でも、すぐにバックアップしてください。"
+
+#: SmartHelp.ErrorLog
+msgid "How many entries the SSD has in its error log. Many of them are harmless, such as a command the SSD does not support, so the number alone says little."
+msgstr "SSD のエラーログに記録されている件数です。SSD が対応していないコマンドなど、無害な記録も多いため、数だけではほとんど何もわかりません。"
+
+#: MainForm.BuildSmartTab
+msgid "Click a row to see what it means."
+msgstr "行をクリックすると、その値の意味が表示されます。"
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "ウィンドウの外観: ライト、ダーク、またはシステムの設定に合わせる"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "システムに合わせる"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "ライト"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "ダーク"
+
+#: SelfTest
+msgid "Stop"
+msgstr "停止"
+
+#: SelfTest
+msgid "Stops the self-test that is running on the disk."
+msgstr "ディスクで実行中のセルフテストを停止します。"
+
+#: SelfTest
+msgid "Disk self-test: "
+msgstr "ディスクのセルフテスト: "
+
+#: SelfTest
+msgid "Disk self-test"
+msgstr "ディスクのセルフテスト"
+
+#: SelfTest
+msgid "Short"
+msgstr "短時間"
+
+#: SelfTest
+msgid "Short (about {0})"
+msgstr "短時間 (約 {0})"
+
+#: SelfTest
+msgid "Extended"
+msgstr "拡張"
+
+#: SelfTest
+msgid "Extended (about {0})"
+msgstr "拡張 (約 {0})"
+
+#: SelfTest
+msgid "electronics"
+msgstr "電子回路"
+
+#: SelfTest
+msgid "the disk's mechanics"
+msgstr "ディスクの機械部分"
+
+#: SelfTest
+msgid "reading data"
+msgstr "データの読み取り"
+
+#: SelfTest
+msgid "the disk shows signs of a knock or a fall"
+msgstr "ディスクに衝撃や落下の痕跡があります"
+
+#: SelfTest
+msgid "controller memory"
+msgstr "コントローラーのメモリ"
+
+#: SelfTest
+msgid "SMART data"
+msgstr "SMART データ"
+
+#: SelfTest
+msgid "memory backup"
+msgstr "メモリのバックアップ"
+
+#: SelfTest
+msgid "the disk's internal records"
+msgstr "ディスクの内部記録"
+
+#: SelfTest
+msgid "remaining life"
+msgstr "残り寿命"
+
+#: SelfTest
+msgid "the disk did not say which part"
+msgstr "ディスクは該当箇所を報告していません"
+
+#: SelfTest
+msgid "This disk or its adapter offers no self-test."
+msgstr "このディスクまたはそのアダプターはセルフテストに対応していません。"
+
+#: SelfTest
+msgid "Test running: {0} % done."
+msgstr "テスト実行中: {0} % 完了。"
+
+#: SelfTest
+msgid "Extended test running: {0} % done."
+msgstr "拡張テスト実行中: {0} % 完了。"
+
+#: SelfTest
+msgid "Short test running: {0} % done."
+msgstr "短時間テスト実行中: {0} % 完了。"
+
+#: SelfTest
+msgid "The disk has no test on record."
+msgstr "ディスクにテストの記録がありません。"
+
+#: SelfTest
+msgid "Results of earlier tests cannot be read from this disk."
+msgstr "このディスクからは以前のテスト結果を読み取れません。"
+
+#: SelfTest
+msgid "Last test: "
+msgstr "前回のテスト: "
+
+#: SelfTest
+msgid "Last extended test: "
+msgstr "前回の拡張テスト: "
+
+#: SelfTest
+msgid "Last short test: "
+msgstr "前回の短時間テスト: "
+
+#: SelfTest
+msgid "no errors"
+msgstr "エラーなし"
+
+#: SelfTest
+msgid "stopped before it finished"
+msgstr "完了前に停止されました"
+
+#: SelfTest
+msgid "interrupted by a power-off or a reset"
+msgstr "電源切断またはリセットにより中断されました"
+
+#: SelfTest
+msgid "the disk could not finish it"
+msgstr "ディスクがテストを完了できませんでした"
+
+#: SelfTest
+msgid "FAILED – {0}"
+msgstr "失敗 – {0}"
+
+#: SelfTest
+msgid "within the last power-on hour"
+msgstr "直近の使用 1 時間以内"
+
+#: SelfTest
+msgid "{0} power-on hours ago"
+msgstr "使用時間で {0} 時間前"
+
+#: SelfTest
+msgid "First unreadable place: sector {0}."
+msgstr "読み取れない最初の場所: セクター {0}。"
+
+#: SelfTest
+msgid "The disk runs the self-test itself, with its own electronics, and stores the result in its own memory. The short test checks the electronics, the mechanics and a small part of the surface. The extended test reads the whole surface. The data on the disk is not changed. The test runs inside the disk: you can close the program, but switching the computer off interrupts the test. Do not run it together with a surface test, they would only slow each other down."
+msgstr "セルフテストはディスク自体が内蔵の電子回路で実行し、結果をディスク内のメモリに保存します。短時間テストは電子回路、機械部分、ディスク表面のごく一部を調べます。拡張テストは表面全体を読み取ります。ディスク上のデータは変更されません。テストはディスク内部で実行されるため、このプログラムは終了してもかまいませんが、コンピューターの電源を切ると中断されます。サーフェステストと同時に実行しないでください。互いに遅くなるだけです。"
+
+#: SelfTest
+msgid "The disk or its adapter refused the command."
+msgstr "ディスクまたはそのアダプターがコマンドを拒否しました。"
+
+#: SelfTest
+msgid "The disk refused the command. For NVMe disks Windows allows it only from version 10 1903."
+msgstr "ディスクがコマンドを拒否しました。NVMe ディスクの場合、Windows はバージョン 10 1903 以降でのみこのコマンドを許可します。"
+
+#: SelfTest
+msgid "The test could not be started. "
+msgstr "テストを開始できませんでした。 "
+
+#: SelfTest
+msgid "The test could not be stopped. "
+msgstr "テストを停止できませんでした。 "
+
+#: SelfTest
+msgid "test stopped."
+msgstr "テストを停止しました。"
+
+#: SelfTest
+msgid "extended test started. It runs inside the disk, the data is not changed."
+msgstr "拡張テストを開始しました。テストはディスク内部で実行され、データは変更されません。"
+
+#: SelfTest
+msgid "short test started. It runs inside the disk, the data is not changed."
+msgstr "短時間テストを開始しました。テストはディスク内部で実行され、データは変更されません。"
+
+#: SelfTest
+msgid "Windows allows the next self-test of an NVMe disk only about ten minutes after the previous one. Try again in a while."
+msgstr "Windows では、NVMe ディスクの次のセルフテストは前回から約 10 分後でないと開始できません。しばらくしてからもう一度お試しください。"
+
+#: SurfaceTest
+msgid " Geometry according to the disk itself (cylinders/heads/sectors per track): "
+msgstr " ディスク自身によるジオメトリ (シリンダー/ヘッド/トラックあたりのセクター数): "

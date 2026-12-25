@@ -1,0 +1,2541 @@
+# Nederlands translation of Total Disk Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: nl\n"
+"X-Native-Name: Nederlands\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LegendControl.OnPaint
+msgid "not tested"
+msgstr "niet getest"
+
+#: LegendControl.OnPaint
+msgid "OK"
+msgstr "OK"
+
+#: LegendControl.OnPaint
+msgid "slow response"
+msgstr "trage reactie"
+
+#: LegendControl.OnPaint
+msgid "error"
+msgstr "fout"
+
+#: LegendControl.OnPaint
+msgid "being tested now"
+msgstr "wordt nu getest"
+
+#: WriteConfirmDialog..ctor
+msgid "Write test – confirmation"
+msgstr "Schrijftest – bevestiging"
+
+#: WriteConfirmDialog..ctor
+msgid "The write test erases all data on the disk"
+msgstr "De schrijftest wist alle gegevens op de schijf"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nCapacity: "
+msgstr "\r\nCapaciteit: "
+
+#: WriteConfirmDialog..ctor
+msgid "   ·   serial number: "
+msgstr "   ·   serienummer: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nVolumes on the disk: "
+msgstr "\r\nVolumes op de schijf: "
+
+#: WriteConfirmDialog..ctor
+msgid "File: "
+msgstr "Bestand: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nSize: "
+msgstr "\r\nGrootte: "
+
+#: WriteConfirmDialog..ctor
+msgid "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "De snelle test overschrijft alleen steekproeven verspreid over de hele schijf, maar verwijdert toch alle partities en het bestandssysteem. De gegevens op de schijf gaan verloren."
+
+#: WriteConfirmDialog..ctor
+msgid "The retest overwrites only the blocks that were slow or bad in the previous test ("
+msgstr "De hertest overschrijft alleen de blokken die in de vorige test traag of defect waren ("
+
+#: WriteConfirmDialog..ctor
+msgid "), but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "), maar verwijdert toch alle partities en het bestandssysteem. De gegevens op de schijf gaan verloren."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles the memory can take."
+msgstr "Alle partities worden verwijderd en de hele schijf wordt overschreven. De gegevens kunnen niet worden hersteld. Een volledige schrijftest verbruikt één van de enkele honderden tot enkele duizenden herschrijfcycli die het geheugen aankan."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and, once the whole disk has been written, read back and compared. This also reveals a disk that reports more capacity than it has."
+msgstr "\r\n\r\nEr worden willekeurige gegevens geschreven. Zodra de hele schijf is beschreven, worden ze teruggelezen en vergeleken. Zo wordt ook een schijf ontdekt die meer capaciteit meldt dan hij heeft."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and then read back and compared. Only the full test reliably checks that the disk really has the capacity it reports."
+msgstr "\r\n\r\nEr worden willekeurige gegevens geschreven, die daarna worden teruggelezen en vergeleken. Alleen de volledige test controleert betrouwbaar of de schijf echt de capaciteit heeft die hij meldt."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take."
+msgstr "Alle partities worden verwijderd en de hele schijf wordt overschreven. De gegevens kunnen niet worden hersteld. Een volledige schrijftest verbruikt één van de enkele honderden tot enkele duizenden herschrijfcycli die een SSD aankan."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nOn an SSD, random data is written and then immediately read back and compared. Finally the whole disk is released with the TRIM command."
+msgstr "\r\n\r\nOp een SSD worden willekeurige gegevens geschreven en meteen daarna teruggelezen en vergeleken. Tot slot wordt de hele schijf vrijgegeven met de TRIM-opdracht."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered."
+msgstr "Alle partities worden verwijderd en het hele schijfoppervlak wordt met nullen overschreven. De gegevens kunnen niet worden hersteld."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management."
+msgstr "\r\n\r\nNa de test is de schijf leeg. Initialiseer en formatteer de schijf in Schijfbeheer voordat u deze weer gebruikt."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nThe read test runs first; the write test starts automatically after it."
+msgstr "\r\n\r\nEerst wordt de leestest uitgevoerd; daarna begint de schrijftest automatisch."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the whole written disk."
+msgstr "\r\n\r\nNa het schrijven start de leestest vanzelf en leest deze de hele beschreven schijf."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the written samples."
+msgstr "\r\n\r\nNa het schrijven start de leestest vanzelf en leest deze de geschreven steekproeven."
+
+#: WriteConfirmDialog..ctor
+msgid "I understand that all data on this disk will be permanently erased."
+msgstr "Ik begrijp dat alle gegevens op deze schijf definitief worden gewist."
+
+#: WriteConfirmDialog..ctor
+msgid "Erase the disk and start the test"
+msgstr "Schijf wissen en test starten"
+
+#: WriteConfirmDialog..ctor
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: VolumeInfo.get_Label
+msgid "(no letter)"
+msgstr "(geen letter)"
+
+#: DiskInfo.get_InterfaceName
+msgid "unknown"
+msgstr "onbekend"
+
+#: DiskInfo.get_BusName
+msgid "virtual"
+msgstr "virtueel"
+
+#: DiskInfo.get_BusName
+msgid "Storage Spaces"
+msgstr "Opslagruimten"
+
+#: DiskInfo.get_KindName
+msgid "file"
+msgstr "bestand"
+
+#: DiskInfo.get_KindName
+msgid "flash drive or card"
+msgstr "USB-stick of geheugenkaart"
+
+#: DiskInfo.get_KindName
+msgid "memory card"
+msgstr "geheugenkaart"
+
+#: DiskInfo.get_KindName
+msgid "USB storage of unknown kind"
+msgstr "USB-opslag van onbekend type"
+
+#: DiskInfo.get_KindName
+msgid " rpm"
+msgstr " tpm"
+
+#: DiskInfo.get_VolumeList
+msgid "none"
+msgstr "geen"
+
+#: DiskInfo.get_VolumeList
+msgid " without a letter"
+msgstr " zonder letter"
+
+#: DiskInfo.get_Title
+msgid "  (system)"
+msgstr "  (systeem)"
+
+#: DiskInfo.get_Title
+msgid "  (the computer's boot partition)"
+msgstr "  (opstartpartitie van de computer)"
+
+#: DiskEnumerator.Probe
+msgid "Unknown disk"
+msgstr "Onbekende schijf"
+
+#: DiskPrep.PrepareForWrite
+msgid "This disk holds Windows – a write test cannot be run on it."
+msgstr "Op deze schijf staat Windows – een schrijftest is hier niet mogelijk."
+
+#: DiskPrep.PrepareForWrite
+msgid "The computer starts from this disk (it holds the boot partition) – a write test cannot be run on it."
+msgstr "De computer start op vanaf deze schijf (de opstartpartitie staat erop) – een schrijftest is hier niet mogelijk."
+
+#: DiskPrep.PrepareForWrite
+msgid "This program runs from this disk – a write test cannot be run on it."
+msgstr "Dit programma wordt vanaf deze schijf uitgevoerd – een schrijftest is hier niet mogelijk."
+
+#: DiskPrep.PrepareForWrite
+msgid "Volume "
+msgstr "Volume "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be opened: "
+msgstr " kon niet worden geopend: "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be dismounted (it is probably in use by the system): "
+msgstr " kon niet worden ontkoppeld (waarschijnlijk in gebruik door het systeem): "
+
+#: DiskPrep.PrepareForWrite
+msgid "The disk could not be opened for writing: "
+msgstr "De schijf kon niet worden geopend om te schrijven: "
+
+#: App.get_Title
+msgid " – HDD and SSD health check"
+msgstr " – controle van HDD's en SSD's"
+
+#: MainForm.BuildUi
+msgid "Reload disks"
+msgstr "Schijven opnieuw laden"
+
+#: MainForm.BuildUi
+msgid "Save report…"
+msgstr "Rapport opslaan…"
+
+#: MainForm.BuildUi
+msgid "temperature not available"
+msgstr "temperatuur niet beschikbaar"
+
+#: MainForm.BuildUi
+msgid "Surface test"
+msgstr "Oppervlaktetest"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "Logboek"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "vrije software (MIT-licentie), geen garantie"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "Updates downloaden"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "Projectpagina (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "De maker steunen"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nHet adres is naar het klembord gekopieerd."
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "De koppeling kon niet worden geopend:\n"
+
+#: MainForm.BuildTestTab
+msgid "Quick – samples spread across the whole disk (minutes)"
+msgstr "Snel – steekproeven verspreid over de hele schijf (minuten)"
+
+#: MainForm.BuildTestTab
+msgid "Full – entire surface (hours)"
+msgstr "Volledig – hele oppervlak (uren)"
+
+#: MainForm.BuildTestTab
+msgid "Test scope:"
+msgstr "Testomvang:"
+
+#: MainForm.BuildTestTab
+msgid "▶  Read test"
+msgstr "▶  Leestest"
+
+#: MainForm.BuildTestTab
+msgid "▶  Write test"
+msgstr "▶  Schrijftest"
+
+#: MainForm.BuildTestTab
+msgid "▶  Both tests in sequence (read, then write)"
+msgstr "▶  Beide tests na elkaar (lezen, dan schrijven)"
+
+#: MainForm.BuildTestTab
+msgid "■  Stop"
+msgstr "■  Stoppen"
+
+#: MainForm.BuildTestTab
+msgid "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."
+msgstr "Test alleen de blokken opnieuw die in de test op de kaart als traag of defect zijn gemarkeerd.\r\nElk blok wordt drie keer geprobeerd en het slechtste resultaat telt."
+
+#: MainForm.BuildTestTab
+msgid "Show map:"
+msgstr "Kaart tonen:"
+
+#: MainForm.BuildTestTab
+msgid "read"
+msgstr "lezen"
+
+#: MainForm.BuildTestTab
+msgid "write"
+msgstr "schrijven"
+
+#: MainForm.BuildTestTab
+msgid "the chart is drawn during the test"
+msgstr "de grafiek wordt tijdens de test getekend"
+
+#: MainForm.BuildSmartTab
+msgid "Attribute"
+msgstr "Attribuut"
+
+#: MainForm.BuildSmartTab
+msgid "Value"
+msgstr "Waarde"
+
+#: MainForm.BuildSmartTab
+msgid "Worst"
+msgstr "Slechtste"
+
+#: MainForm.BuildSmartTab
+msgid "Thresh."
+msgstr "Drempel"
+
+#: MainForm.BuildSmartTab
+msgid "Raw value"
+msgstr "Ruwe waarde"
+
+#: MainForm.BuildSmartTab
+msgid "Status"
+msgstr "Status"
+
+#: MainForm.BuildSmartTab
+msgid "Value and Worst are the manufacturer's normalized scores – the higher, the better. When Value drops to Threshold, the disk itself reports a failure. "
+msgstr "Waarde en Slechtste zijn genormaliseerde scores van de fabrikant – hoe hoger, hoe beter. Als Waarde tot Drempel daalt, meldt de schijf zelf een defect. "
+
+#: MainForm.BuildSmartTab
+msgid "For hard disks the most important attributes are 05, C5 and C6: their raw value should be 0."
+msgstr "Bij harde schijven zijn de attributen 05, C5 en C6 het belangrijkst: hun ruwe waarde hoort 0 te zijn."
+
+#: MainForm.DisksScanned
+msgid "Disk disconnected: "
+msgstr "Schijf losgekoppeld: "
+
+#: MainForm.DisksScanned
+msgid "New disk connected: "
+msgstr "Nieuwe schijf aangesloten: "
+
+#: MainForm.SelectDisk
+msgid "Disk temperature"
+msgstr "Schijftemperatuur"
+
+#: MainForm.SelectDisk
+msgid "Disk load"
+msgstr "Schijfbelasting"
+
+#: MainForm.SelectDisk
+msgid "Choose the scope and start a test."
+msgstr "Kies de omvang en start een test."
+
+#: MainForm.SelectDisk
+msgid "No disk was found."
+msgstr "Er is geen schijf gevonden."
+
+#: MainForm.UpdateInfo
+msgid "Test file: "
+msgstr "Testbestand: "
+
+#: MainForm.UpdateInfo
+msgid "size "
+msgstr "grootte "
+
+#: MainForm.UpdateInfo
+msgid "Type: "
+msgstr "Type: "
+
+#: MainForm.UpdateInfo
+msgid "interface: "
+msgstr "interface: "
+
+#: MainForm.UpdateInfo
+msgid "capacity: "
+msgstr "capaciteit: "
+
+#: MainForm.UpdateInfo
+msgid "serial number: "
+msgstr "serienummer: "
+
+#: MainForm.UpdateInfo
+msgid "sector: "
+msgstr "sector: "
+
+#: MainForm.UpdateInfo
+msgid " (physical "
+msgstr " (fysiek "
+
+#: MainForm.UpdateInfo
+msgid "no"
+msgstr "nee"
+
+#: MainForm.UpdateInfo
+msgid "yes"
+msgstr "ja"
+
+#: MainForm.UpdateInfo
+msgid "volumes: "
+msgstr "volumes: "
+
+#: MainForm.UpdateInfo
+msgid "shares its enclosure with: "
+msgstr "deelt de behuizing met: "
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program could not be started as administrator ("
+msgstr "⚠  Het programma kon niet als administrator worden gestart ("
+
+#: MainForm.UpdateInfo
+msgid "), so it cannot run surface tests or, for most disks, read SMART data. Copy it to a local disk and start it from there."
+msgstr ") en kan daarom geen oppervlaktetests uitvoeren en bij de meeste schijven geen SMART-gegevens lezen. Kopieer het naar een lokale schijf en start het daar."
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program is not running as administrator, so it cannot run surface tests or, for most disks, read SMART data. "
+msgstr "⚠  Het programma wordt niet als administrator uitgevoerd en kan daarom geen oppervlaktetests uitvoeren en bij de meeste schijven geen SMART-gegevens lezen. "
+
+#: MainForm.UpdateInfo
+msgid "Close it, start it again and confirm the Windows permission prompt."
+msgstr "Sluit het, start het opnieuw en bevestig de vraag van Windows om toestemming."
+
+#: MainForm.HoursText
+msgid " days)"
+msgstr " dagen)"
+
+#: MainForm.WriteCacheWarning
+msgid "The disk has its write cache turned off, so it writes much more slowly than it reads and write tests will take longer. "
+msgstr "De schrijfcache van de schijf is uitgeschakeld. Daardoor schrijft de schijf veel langzamer dan hij leest en duren schrijftests langer. "
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault: on USB it can be turned off by the default Windows policy \"Quick removal\". To turn it on, open Device Manager → the disk → Properties → Policies and choose \"Better performance\" with \"Enable write caching on the device\"; after that always remove the disk safely before unplugging it."
+msgstr "Dit is een instelling, geen defect: bij USB kan de cache zijn uitgeschakeld door het standaardbeleid \"Snel verwijderen\" van Windows. Om de cache in te schakelen, opent u Apparaatbeheer → de schijf → Eigenschappen → Beleid en kiest u \"Betere prestaties\" met \"Schrijfcache op het apparaat inschakelen\"; verwijder de schijf daarna altijd veilig voordat u deze loskoppelt."
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault. To turn it on, open Device Manager → the disk → Properties → Policies and tick \"Enable write caching on the device\"."
+msgstr "Dit is een instelling, geen defect. Om de cache in te schakelen, opent u Apparaatbeheer → de schijf → Eigenschappen → Beleid en vinkt u \"Schrijfcache op het apparaat inschakelen\" aan."
+
+#: MainForm.UsbWarning
+msgid "The flash drive or card reader supports USB 3, but it is connected through the slower "
+msgstr "De USB-stick of kaartlezer ondersteunt USB 3, maar is aangesloten via het tragere "
+
+#: MainForm.UsbWarning
+msgid ". Plug it into a USB 3 port (usually blue) and the tests will run faster."
+msgstr ". Gebruik een USB 3-poort (meestal blauw), dan verlopen de tests sneller."
+
+#: MainForm.UsbWarning
+msgid "The disk is connected through the slow interface "
+msgstr "De schijf is aangesloten via de trage interface "
+
+#: MainForm.UsbWarning
+msgid ", which in practice transfers only around "
+msgstr ", die in de praktijk slechts ongeveer "
+
+#: MainForm.UsbWarning
+msgid ". The disk itself is usually faster, often several times, so the tests will take needlessly long"
+msgstr " haalt. De schijf zelf is meestal sneller, vaak meerdere keren, dus de tests duren onnodig lang"
+
+#: MainForm.UsbWarning
+msgid " – a full read test about "
+msgstr " – een volledige leestest ongeveer "
+
+#: MainForm.UsbWarning
+msgid "The enclosure or adapter does support USB 3: plug it into a USB 3 port (usually blue) with a USB 3 cable."
+msgstr "De behuizing of adapter ondersteunt wel USB 3: sluit deze met een USB 3-kabel aan op een USB 3-poort (meestal blauw)."
+
+#: MainForm.UsbWarning
+msgid "We recommend connecting through USB 3 (blue port, USB 3 enclosure and cable) or directly through SATA."
+msgstr "We raden aan de schijf aan te sluiten via USB 3 (blauwe poort, USB 3-behuizing en -kabel) of rechtstreeks via SATA."
+
+#: MainForm.NeighbourName
+msgid "disk "
+msgstr "schijf "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: "
+msgstr "Schijftemperatuur: "
+
+#: MainForm.OnSmart
+msgid " °C over "
+msgstr " °C over "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: not available"
+msgstr "Schijftemperatuur: niet beschikbaar"
+
+#: MainForm.OnLoad
+msgid "Disk load: the disk is not connected right now"
+msgstr "Schijfbelasting: de schijf is nu niet aangesloten"
+
+#: MainForm.OnLoad
+msgid "Disk load: measuring…"
+msgstr "Schijfbelasting: meten…"
+
+#: MainForm.OnLoad
+msgid "Disk load: not measured for a file"
+msgstr "Schijfbelasting: niet gemeten bij een bestand"
+
+#: MainForm.OnLoad
+msgid "Disk load: "
+msgstr "Schijfbelasting: "
+
+#: MainForm.OnLoad
+msgid " %   (read "
+msgstr " %   (lezen "
+
+#: MainForm.OnLoad
+msgid ", write "
+msgstr ", schrijven "
+
+#: MainForm.UpdateLifeTile
+msgid "SSD life remaining"
+msgstr "Resterende levensduur SSD"
+
+#: MainForm.UpdateLifeTile
+msgid "loading…"
+msgstr "laden…"
+
+#: MainForm.UpdateLifeTile
+msgid "not known for this disk model"
+msgstr "niet bekend voor dit schijfmodel"
+
+#: MainForm.UpdateLifeTile
+msgid "SMART is not available"
+msgstr "SMART is niet beschikbaar"
+
+#: MainForm.UpdateLifeTile
+msgid "as reported by the disk"
+msgstr "volgens de schijf zelf"
+
+#: MainForm.UpdateLifeTile
+msgid "total written "
+msgstr "totaal geschreven "
+
+#: MainForm.UpdateTiles
+msgid "Disk status (SMART)"
+msgstr "Schijfstatus (SMART)"
+
+#: MainForm.UpdateTiles
+msgid "Temperature"
+msgstr "Temperatuur"
+
+#: MainForm.UpdateTiles
+msgid "Power-on count"
+msgstr "Inschakelingen"
+
+#: MainForm.UpdateTiles
+msgid "Power-on hours"
+msgstr "Bedrijfsuren"
+
+#: MainForm.UpdateTiles
+msgid " more)"
+msgstr " meer)"
+
+#: MainForm.UpdateTiles
+msgid "SMART reports no problem"
+msgstr "SMART meldt geen problemen"
+
+#: MainForm.UpdateTiles
+msgid "normal"
+msgstr "normaal"
+
+#: MainForm.UpdateTiles
+msgid "elevated"
+msgstr "verhoogd"
+
+#: MainForm.UpdateTiles
+msgid "too high – provide cooling"
+msgstr "te hoog – zorg voor koeling"
+
+#: MainForm.UpdateTiles
+msgid "not available"
+msgstr "niet beschikbaar"
+
+#: MainForm.UpdateTiles
+msgid "number of power-ups"
+msgstr "aantal keren ingeschakeld"
+
+#: MainForm.UpdateTiles
+msgid " days of continuous use"
+msgstr " dagen ononderbroken gebruik"
+
+#: MainForm.UpdateTiles
+msgid " years of continuous use"
+msgstr " jaar ononderbroken gebruik"
+
+#: MainForm.UpdateSmartList
+msgid "bad"
+msgstr "slecht"
+
+#: MainForm.UpdateSmartList
+msgid "caution"
+msgstr "let op"
+
+#: MainForm.UpdateSmartList
+msgid "Loading SMART data…"
+msgstr "SMART-gegevens laden…"
+
+#: MainForm.UpdateSmartList
+msgid "SMART data is not available: "
+msgstr "SMART-gegevens zijn niet beschikbaar: "
+
+#: MainForm.UpdateSmartList
+msgid "unknown reason"
+msgstr "onbekende reden"
+
+#: MainForm.UpdateSmartList
+msgid "Overall status: "
+msgstr "Algemene status: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   data source: "
+msgstr "   ·   gegevensbron: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   refreshed every 5 s"
+msgstr "   ·   elke 5 s vernieuwd"
+
+#: MainForm.UpdateButtons
+msgid "This disk holds Windows – it can only be tested by reading."
+msgstr "Op deze schijf staat Windows – alleen een leestest is mogelijk."
+
+#: MainForm.UpdateButtons
+msgid "The computer starts from this disk (it holds the boot partition) – it can only be tested by reading."
+msgstr "De computer start op vanaf deze schijf (de opstartpartitie staat erop) – alleen een leestest is mogelijk."
+
+#: MainForm.UpdateButtons
+msgid "The program runs from this disk – it can only be tested by reading."
+msgstr "Het programma wordt vanaf deze schijf uitgevoerd – alleen een leestest is mogelijk."
+
+#: MainForm.RetestText
+msgid "↻  Retest slow and bad blocks"
+msgstr "↻  Trage en defecte blokken hertesten"
+
+#: MainForm.JudgeSpeed
+msgid "disk 9 (demo)"
+msgstr "schijf 9 (demo)"
+
+#: MainForm.SmartSummary
+msgid "status "
+msgstr "status "
+
+#: MainForm.SmartSummary
+msgid "temperature "
+msgstr "temperatuur "
+
+#: MainForm.SmartSummary
+msgid "reallocated sectors"
+msgstr "opnieuw toegewezen sectoren"
+
+#: MainForm.SmartSummary
+msgid "pending sectors"
+msgstr "sectoren in afwachting"
+
+#: MainForm.SmartSummary
+msgid "uncorrectable sectors"
+msgstr "onherstelbare sectoren"
+
+#: MainForm.CounterName
+msgid "uncorrectable errors"
+msgstr "onherstelbare fouten"
+
+#: MainForm.CounterName
+msgid "data integrity errors"
+msgstr "fouten in gegevensintegriteit"
+
+#: MainForm.LogRunHeader
+msgid "The program is running with development switches ("
+msgstr "Het programma wordt uitgevoerd met ontwikkelopties ("
+
+#: MainForm.LogRunHeader
+msgid "); the result may differ from a normal test."
+msgstr "); het resultaat kan afwijken van een normale test."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started."
+msgstr "De geselecteerde schijf bevindt zich niet meer waar het programma deze het laatst zag. Waarschijnlijk is de schijf losgekoppeld en opnieuw aangesloten en heeft Windows er een ander nummer aan gegeven. De test is daarom niet gestart."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."
+msgstr "\r\n\r\nDe lijst met schijven wordt nu opnieuw geladen. Controleer of de juiste schijf is geselecteerd en start de test nogmaals."
+
+#: MainForm.StartRetest
+msgid "SMART before the test: "
+msgstr "SMART vóór de test: "
+
+#: MainForm.StartRetest
+msgid "There were more slow and bad blocks than the program remembers. The first "
+msgstr "Er waren meer trage en defecte blokken dan het programma onthoudt. De eerste "
+
+#: MainForm.StartRetest
+msgid " are tested again."
+msgstr " worden opnieuw getest."
+
+#: MainForm.StartRetest
+msgid "Started "
+msgstr "Gestart: "
+
+#: MainForm.StartRetest
+msgid "blocks: "
+msgstr "blokken: "
+
+#: MainForm.StartRetest
+msgid " (in the previous test slow: "
+msgstr " (in de vorige test traag: "
+
+#: MainForm.StartRetest
+msgid ", bad: "
+msgstr ", defect: "
+
+#: MainForm.StartRetest
+msgid "), "
+msgstr "), "
+
+#: MainForm.StartRetest
+msgid " in total; each is tried "
+msgstr " in totaal; elk blok wordt "
+
+#: MainForm.StartRetest
+msgid " times"
+msgstr " keer geprobeerd"
+
+#: MainForm.StartRetest
+msgid "; random data is written, then read back and compared"
+msgstr "; er worden willekeurige gegevens geschreven, daarna teruggelezen en vergeleken"
+
+#: MainForm.BothText
+msgid "▶  Both tests in sequence (write, then read)"
+msgstr "▶  Beide tests na elkaar (schrijven, dan lezen)"
+
+#: MainForm.StartTest
+msgid "\r\n\r\nDo you want to start the full test anyway?"
+msgstr "\r\n\r\nWilt u de volledige test toch starten?"
+
+#: MainForm.StartTest
+msgid "Slow disk connection"
+msgstr "Trage schijfverbinding"
+
+#: MainForm.StartTest
+msgid "The disk has its write cache turned off, so writing will be much slower than reading."
+msgstr "De schrijfcache van de schijf is uitgeschakeld, dus schrijven gaat veel langzamer dan lezen."
+
+#: MainForm.BeginPhase
+msgid " – entire surface, "
+msgstr " – hele oppervlak, "
+
+#: MainForm.BeginPhase
+msgid " samples of "
+msgstr " steekproeven van "
+
+#: MainForm.BeginPhase
+msgid " (total "
+msgstr " (totaal "
+
+#: MainForm.BeginPhase
+msgid "The disk is so small that a quick test would not be faster than a full one. The whole surface is tested instead."
+msgstr "De schijf is zo klein dat een snelle test niet sneller zou zijn dan een volledige. Daarom wordt het hele oppervlak getest."
+
+#: MainForm.StopTest
+msgid "Stopping the test…"
+msgstr "Test stoppen…"
+
+#: MainForm.StatusLine
+msgid ":  block "
+msgstr ":  blok "
+
+#: MainForm.StatusLine
+msgid " of "
+msgstr " van "
+
+#: MainForm.StatusLine
+msgid ", attempt "
+msgstr ", poging "
+
+#: MainForm.StatusLine
+msgid "   ·   position "
+msgstr "   ·   positie "
+
+#: MainForm.StatusLine
+msgid "   ·   elapsed "
+msgstr "   ·   verstreken "
+
+#: MainForm.StatusLine
+msgid "   ·   bad: "
+msgstr "   ·   defect: "
+
+#: MainForm.StatusLine
+msgid "   ·   slow: "
+msgstr "   ·   traag: "
+
+#: MainForm.StatusLine
+msgid "   ·   disconnections: "
+msgstr "   ·   verbrekingen: "
+
+#: MainForm.StatusLine
+msgid "   ·   remaining about "
+msgstr "   ·   resterend ongeveer "
+
+#: MainForm.StatusLine
+msgid " + read-back check"
+msgstr " + leescontrole"
+
+#: MainForm.StatusLine
+msgid "   ·   bad blocks: "
+msgstr "   ·   defecte blokken: "
+
+#: MainForm.StatusLine
+msgid "   ·   ⚠ the disk is clearly damaged, you can stop the test"
+msgstr "   ·   ⚠ de schijf is duidelijk beschadigd, u kunt de test stoppen"
+
+#: MainForm.OnUiTick
+msgid "The disk is clearly damaged (many slow or bad blocks). The full test keeps running, but you can stop it – the result is already clear."
+msgstr "De schijf is duidelijk beschadigd (veel trage of defecte blokken). De volledige test gaat door, maar u kunt deze stoppen – het resultaat is al duidelijk."
+
+#: MainForm.UpdateSpeedChart
+msgid "Speed along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr "Snelheid over de schijf (MB/s) – links het begin van de schijf, rechts het einde"
+
+#: MainForm.UpdateSpeedChart
+msgid "Write speed"
+msgstr "Schrijfsnelheid"
+
+#: MainForm.UpdateSpeedChart
+msgid "Read speed"
+msgstr "Leessnelheid"
+
+#: MainForm.UpdateSpeedChart
+msgid " along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr " over de schijf (MB/s) – links het begin van de schijf, rechts het einde"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   average "
+msgstr "   ·   gemiddeld "
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   dashed: reading, for comparison"
+msgstr "   ·   gestippeld: lezen, ter vergelijking"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   orange: slower than the disk can go"
+msgstr "   ·   oranje: langzamer dan de schijf aankan"
+
+#: MainForm.OnMapHover
+msgid "Blocks "
+msgstr "Blokken "
+
+#: MainForm.OnMapHover
+msgid "Block "
+msgstr "Blok "
+
+#: MainForm.OnMapHover
+msgid ", OK"
+msgstr ", OK"
+
+#: MainForm.OnMapHover
+msgid ", slow response"
+msgstr ", trage reactie"
+
+#: MainForm.OnMapHover
+msgid ", ERROR"
+msgstr ", FOUT"
+
+#: MainForm.OnMapHover
+msgid ", not tested"
+msgstr ", niet getest"
+
+#: MainForm.OnMapHover
+msgid " (partly not tested)"
+msgstr " (deels niet getest)"
+
+#: MainForm.DropNote
+msgid " In addition, the disk was disconnected and reconnected "
+msgstr " Bovendien is de verbinding met de schijf tijdens de test "
+
+#: MainForm.DropNote
+msgid " times during the test."
+msgstr " keer verbroken en hersteld."
+
+#: MainForm.DropNote
+msgid " time during the test."
+msgstr " keer verbroken en hersteld."
+
+#: MainForm.PhaseFinished
+msgid "  write error"
+msgstr "  schrijffout"
+
+#: MainForm.PhaseFinished
+msgid "  read error"
+msgstr "  leesfout"
+
+#: MainForm.PhaseFinished
+msgid " at position "
+msgstr " op positie "
+
+#: MainForm.PhaseFinished
+msgid ", length "
+msgstr ", lengte "
+
+#: MainForm.PhaseFinished
+msgid "  verification error"
+msgstr "  verificatiefout"
+
+#: MainForm.PhaseFinished
+msgid "the data read back does not match the data written"
+msgstr "de teruggelezen gegevens komen niet overeen met de geschreven gegevens"
+
+#: MainForm.PhaseFinished
+msgid "the written data cannot be read – "
+msgstr "de geschreven gegevens kunnen niet worden gelezen – "
+
+#: MainForm.PhaseFinished
+msgid "  … and "
+msgstr "  … en nog "
+
+#: MainForm.PhaseFinished
+msgid " more errors"
+msgstr " fouten"
+
+#: MainForm.PhaseFinished
+msgid " failed: "
+msgstr " mislukt: "
+
+#: MainForm.PhaseFinished
+msgid " ended early at "
+msgstr " voortijdig beëindigd bij "
+
+#: MainForm.PhaseFinished
+msgid " because the disk is clearly faulty"
+msgstr " omdat de schijf duidelijk defect is"
+
+#: MainForm.PhaseFinished
+msgid " aborted at "
+msgstr " afgebroken bij "
+
+#: MainForm.PhaseFinished
+msgid " finished"
+msgstr " voltooid"
+
+#: MainForm.PhaseFinished
+msgid ", disconnections: "
+msgstr ", verbrekingen: "
+
+#: MainForm.PhaseFinished
+msgid " (positions: "
+msgstr " (posities: "
+
+#: MainForm.PhaseFinished
+msgid ", time "
+msgstr ", tijd "
+
+#: MainForm.PhaseFinished
+msgid " – bad blocks: "
+msgstr " – defecte blokken: "
+
+#: MainForm.PhaseFinished
+msgid ", slow blocks: "
+msgstr ", trage blokken: "
+
+#: MainForm.PhaseFinished
+msgid ", average speed "
+msgstr ", gemiddelde snelheid "
+
+#: MainForm.PhaseFinished
+msgid "Read-back check: compared "
+msgstr "Leescontrole: vergeleken "
+
+#: MainForm.PhaseFinished
+msgid ", mismatches and read errors: "
+msgstr ", verschillen en leesfouten: "
+
+#: MainForm.PhaseFinished
+msgid "Speed: "
+msgstr "Snelheid: "
+
+#: MainForm.PhaseFinished
+msgid "Empty space: "
+msgstr "Lege ruimte: "
+
+#: MainForm.PhaseFinished
+msgid "SMART after the test: "
+msgstr "SMART na de test: "
+
+#: MainForm.PhaseFinished
+msgid "CAUTION: SMART data got worse during the test – "
+msgstr "LET OP: de SMART-gegevens zijn tijdens de test verslechterd – "
+
+#: MainForm.PhaseFinished
+msgid "The read test was therefore not started."
+msgstr "De leestest is daarom niet gestart."
+
+#: MainForm.PhaseFinished
+msgid "The write test was therefore not started."
+msgstr "De schrijftest is daarom niet gestart."
+
+#: MainForm.PhaseFinished
+msgid "The read test was not started: the disk is no longer where the program last saw it."
+msgstr "De leestest is niet gestart: de schijf bevindt zich niet meer waar het programma deze het laatst zag."
+
+#: MainForm.PhaseFinished
+msgid "The write test was not started: the disk is no longer where the program last saw it."
+msgstr "De schrijftest is niet gestart: de schijf bevindt zich niet meer waar het programma deze het laatst zag."
+
+#: MainForm.RetestCounts
+msgid ", OK "
+msgstr ", OK "
+
+#: MainForm.RetestCounts
+msgid ", slow "
+msgstr ", traag "
+
+#: MainForm.RetestCounts
+msgid ", bad "
+msgstr ", defect "
+
+#: MainForm.RetestCounts
+msgid ", not tried "
+msgstr ", niet geprobeerd "
+
+#: MainForm.ShowRetestVerdict
+msgid "Retest of slow and bad blocks ("
+msgstr "Hertest van trage en defecte blokken ("
+
+#: MainForm.ShowRetestVerdict
+msgid "The retest was aborted – "
+msgstr "De hertest is afgebroken – "
+
+#: MainForm.ShowRetestVerdict
+msgid "bad "
+msgstr "defect "
+
+#: MainForm.ShowRetestVerdict
+msgid ". The error repeats at the same place; the disk is not reliable."
+msgstr ". De fout herhaalt zich op dezelfde plaats; de schijf is niet betrouwbaar."
+
+#: MainForm.ShowRetestVerdict
+msgid "slow again "
+msgstr "opnieuw traag "
+
+#: MainForm.ShowRetestVerdict
+msgid ", none bad. The slow response repeats at the same place, so the disk probably has a weak spot there. Keep an eye on SMART and keep important data backed up."
+msgstr ", geen enkel blok defect. De trage reactie herhaalt zich op dezelfde plaats, dus de schijf heeft daar waarschijnlijk een zwakke plek. Houd SMART in de gaten en zorg voor een back-up van belangrijke gegevens."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed this time (each "
+msgstr "deze keer allemaal geslaagd (elk "
+
+#: MainForm.ShowRetestVerdict
+msgid "), including those that reported an error before ("
+msgstr "), ook de blokken die eerder een fout meldden ("
+
+#: MainForm.ShowRetestVerdict
+msgid "). A block that fails once and passes another time is unstable – do not rely on the disk and keep an eye on SMART."
+msgstr "). Een blok dat de ene keer mislukt en de andere keer slaagt, is instabiel – vertrouw niet op de schijf en houd SMART in de gaten."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed without delay this time (each "
+msgstr "deze keer allemaal zonder vertraging geslaagd (elk "
+
+#: MainForm.ShowRetestVerdict
+msgid "). The slow response in the previous test was most likely a momentary delay, not a faulty spot on the disk."
+msgstr "). De trage reactie in de vorige test was waarschijnlijk een kortstondige vertraging, geen defecte plek op de schijf."
+
+#: MainForm.ShowVerdict
+msgid "bad blocks: "
+msgstr "defecte blokken: "
+
+#: MainForm.ShowVerdict
+msgid ", slow: "
+msgstr ", trage: "
+
+#: MainForm.ShowVerdict
+msgid " In addition, SMART data got worse during the test: "
+msgstr " Bovendien zijn de SMART-gegevens tijdens de test verslechterd: "
+
+#: MainForm.ShowVerdict
+msgid " The disk is faulty or badly connected (cable, enclosure, port)."
+msgstr " De schijf is defect of slecht aangesloten (kabel, behuizing, poort)."
+
+#: MainForm.ShowVerdict
+msgid " In addition, the disk status according to SMART is "
+msgstr " Bovendien is de schijfstatus volgens SMART "
+
+#: MainForm.ShowVerdict
+msgid " Do not store anything on such a disk."
+msgstr " Sla niets op zo'n schijf op."
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk responds extremely slowly"
+msgstr "✖  De schijf reageert extreem traag"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk has too many unreadable places"
+msgstr "✖  De schijf heeft te veel onleesbare plaatsen"
+
+#: MainForm.ShowVerdict
+msgid "), so the test ended early."
+msgstr "), daarom is de test voortijdig beëindigd."
+
+#: MainForm.ShowVerdict
+msgid "The test was aborted."
+msgstr "De test is afgebroken."
+
+#: MainForm.ShowVerdict
+msgid " Until then it found errors ("
+msgstr " Tot dat moment zijn er fouten gevonden ("
+
+#: MainForm.ShowVerdict
+msgid "). The disk is not reliable."
+msgstr "). De schijf is niet betrouwbaar."
+
+#: MainForm.ShowVerdict
+msgid " Until then the disk responded very slowly ("
+msgstr " Tot dat moment reageerde de schijf zeer traag ("
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples – to be sure, run the full test as well."
+msgstr " De snelle test heeft alleen steekproeven gecontroleerd – voer voor de zekerheid ook de volledige test uit."
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples. Only the full write test makes sure the disk really has the capacity it reports."
+msgstr " De snelle test heeft alleen steekproeven gecontroleerd. Alleen de volledige schrijftest geeft zekerheid dat de schijf echt de capaciteit heeft die hij meldt."
+
+#: MainForm.ShowVerdict
+msgid " Both tests in sequence (write, then read) check the whole surface, but the write erases the disk."
+msgstr " Beide tests na elkaar (schrijven, dan lezen) controleren het hele oppervlak, maar het schrijven wist de schijf."
+
+#: MainForm.ShowVerdict
+msgid " The write test checks the whole disk, but it erases it."
+msgstr " De schrijftest controleert de hele schijf, maar wist deze ook."
+
+#: MainForm.ShowVerdict
+msgid "✖  The test found errors – "
+msgstr "✖  De test heeft fouten gevonden – "
+
+#: MainForm.ShowVerdict
+msgid ". The disk is not reliable."
+msgstr ". De schijf is niet betrouwbaar."
+
+#: MainForm.ShowVerdict
+msgid "✖  No errors, but the disk responds very slowly (slow blocks: "
+msgstr "✖  Geen fouten, maar de schijf reageert zeer traag (trage blokken: "
+
+#: MainForm.ShowVerdict
+msgid "⚠  The disk was disconnected and reconnected "
+msgstr "⚠  De verbinding met de schijf is tijdens de test "
+
+#: MainForm.ShowVerdict
+msgid " times during the test. Every place passed without an error in the end"
+msgstr " keer verbroken en hersteld. Elke plaats is uiteindelijk zonder fouten getest"
+
+#: MainForm.ShowVerdict
+msgid " time during the test. Every place passed without an error in the end"
+msgstr " keer verbroken en hersteld. Elke plaats is uiteindelijk zonder fouten getest"
+
+#: MainForm.ShowVerdict
+msgid " (slow blocks: "
+msgstr " (trage blokken: "
+
+#: MainForm.ShowVerdict
+msgid ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection."
+msgstr ", maar zo'n test kan niet als foutloos gelden. De oorzaak kan de schijf zijn, maar ook de aansluiting: de kabel, behuizing, poort of een andere schijf in dezelfde behuizing. Herhaal de test met een andere aansluiting."
+
+#: MainForm.ShowVerdict
+msgid "⚠  No errors, but slow response (slow blocks: "
+msgstr "⚠  Geen fouten, maar wel een trage reactie (trage blokken: "
+
+#: MainForm.ShowVerdict
+msgid "). Keep an eye on SMART and repeat the test."
+msgstr "). Houd SMART in de gaten en herhaal de test."
+
+#: MainForm.ShowVerdict
+msgid "). On flash drives and cards an occasional delay need not be a fault. Retest the slow blocks: if the same ones stay slow, the medium is weakening there."
+msgstr "). Bij USB-sticks en geheugenkaarten hoeft een incidentele vertraging geen defect te zijn. Hertest de trage blokken: als dezelfde blokken traag blijven, wordt het medium daar zwakker."
+
+#: MainForm.ShowVerdict
+msgid "; the test did not check it."
+msgstr "; de test heeft die niet gecontroleerd."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but SMART data got worse during it: "
+msgstr "⚠  De test heeft geen fouten gevonden, maar de SMART-gegevens zijn intussen verslechterd: "
+
+#: MainForm.ShowVerdict
+msgid ". Keep an eye on the disk and repeat the test."
+msgstr ". Houd de schijf in de gaten en herhaal de test."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but it did not check most "
+msgstr "⚠  De test heeft geen fouten gevonden, maar heeft het grootste deel "
+
+#: MainForm.ShowVerdict
+msgid "of the disk"
+msgstr "van de schijf"
+
+#: MainForm.ShowVerdict
+msgid "of the sampled area"
+msgstr "van de steekproeven"
+
+#: MainForm.ShowVerdict
+msgid ": "
+msgstr " niet gecontroleerd: "
+
+#: MainForm.ShowVerdict
+msgid ": the whole disk was written and then read."
+msgstr ": de hele schijf is beschreven en daarna gelezen."
+
+#: MainForm.ShowVerdict
+msgid ": the samples were written and then read."
+msgstr ": de steekproeven zijn geschreven en daarna gelezen."
+
+#: MainForm.ShowVerdict
+msgid ", the written data was read back correctly."
+msgstr ", de geschreven gegevens zijn correct teruggelezen."
+
+#: MainForm.ShowVerdict
+msgid " However, something held the test speed back; the log says what."
+msgstr " Iets heeft de test echter vertraagd; in het logboek staat wat."
+
+#: MainForm.ShowVerdict
+msgid " However, the disk status according to SMART is "
+msgstr " Volgens SMART is de schijfstatus echter "
+
+#: MainForm.ShowVerdict
+msgid ". A clean test does not change that: do not rely on the disk and keep important data backed up."
+msgstr ". Een foutloze test verandert daar niets aan: vertrouw niet op de schijf en zorg voor een back-up van belangrijke gegevens."
+
+#: MainForm.ShowVerdict
+msgid "Test finished without errors"
+msgstr "Test zonder fouten voltooid"
+
+#: MainForm.ShowVerdict
+msgid " However, "
+msgstr " Maar "
+
+#: MainForm.ShowVerdict
+msgid " In addition, "
+msgstr " Daarnaast: "
+
+#: MainForm.FakeText
+msgid "The disk reports a false capacity: it claims "
+msgstr "De schijf heeft een valse capaciteit: hij meldt "
+
+#: MainForm.FakeText
+msgid ", but written data does not stay where it belongs."
+msgstr ", maar geschreven gegevens blijven niet staan waar ze horen."
+
+#: MainForm.FakeText
+msgid ", but it keeps data on only about "
+msgstr ", maar bewaart gegevens op slechts ongeveer "
+
+#: MainForm.FakeText
+msgid " At position "
+msgstr " Op positie "
+
+#: MainForm.FakeText
+msgid " it returned the data the program had written at position "
+msgstr " gaf de schijf de gegevens terug die het programma had geschreven op positie "
+
+#: MainForm.FakeText
+msgid " (such places: "
+msgstr " (aantal van zulke plaatsen: "
+
+#: MainForm.FakeText
+msgid " From position "
+msgstr " Vanaf positie "
+
+#: MainForm.FakeText
+msgid " to the end of the disk the written data did not come back."
+msgstr " tot het einde van de schijf kwamen de geschreven gegevens niet terug."
+
+#: MainForm.SmartBadReason
+msgid " and more"
+msgstr " en meer"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk normally returns without reading it"
+msgstr "die de schijf normaal gesproken teruggeeft zonder die te lezen"
+
+#: MainForm.EmptyPhrase
+msgid "that an SSD normally returns without reading its memory cells"
+msgstr "die een SSD normaal gesproken teruggeeft zonder de geheugencellen te lezen"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk answered for without reading its platters"
+msgstr "waarvoor de schijf antwoordde zonder de platen te lezen"
+
+#: MainForm.EmptyPhrase
+msgid " is empty space "
+msgstr " is lege ruimte "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "Tekstbestand (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "Het rapport kon niet worden opgeslagen: "
+
+#: MainForm.OnClosing
+msgid "A disk test is running. Do you really want to stop it and close the program?"
+msgstr "Er wordt een schijftest uitgevoerd. Wilt u de test echt stoppen en het programma sluiten?"
+
+#: MainForm.AutomationFailed
+msgid "AUTOMATIC START CANCELLED: "
+msgstr "AUTOMATISCHE START GEANNULEERD: "
+
+#: Native.ErrorText
+msgid " (code "
+msgstr " (code "
+
+#: Program.ReportCrash
+msgid "unknown error"
+msgstr "onbekende fout"
+
+#: Program.ReportCrash
+msgid "An unexpected error occurred in the program:"
+msgstr "Er is een onverwachte fout opgetreden in het programma:"
+
+#: Program.ReportCrash
+msgid "The program keeps running. If it behaves oddly, close it and start it again."
+msgstr "Het programma blijft actief. Als het zich vreemd gedraagt, sluit het dan en start het opnieuw."
+
+#: Program.ReportCrash
+msgid "The program will now close. A running test ends with it; nothing more will be written to the disk."
+msgstr "Het programma wordt nu gesloten. Een lopende test eindigt daarmee; er wordt niets meer naar de schijf geschreven."
+
+#: Program.ReportCrash
+msgid "Please report the error on the project page (the link is at the bottom of the program window)."
+msgstr "Meld de fout op de projectpagina (de koppeling staat onder in het programmavenster)."
+
+#: Report.get_NotReported
+msgid "the program cannot tell for this disk model"
+msgstr "het programma kan dit voor dit schijfmodel niet bepalen"
+
+#: Report.BuildAll
+msgid " – overview of all disks"
+msgstr " – overzicht van alle schijven"
+
+#: Report.BuildAll
+msgid "Created: "
+msgstr "Gemaakt: "
+
+#: Report.BuildAll
+msgid "Administrator rights: "
+msgstr "Administratorrechten: "
+
+#: Report.BuildAll
+msgid "Load"
+msgstr "Belasting"
+
+#: Report.BuildAll
+msgid "could not be measured"
+msgstr "kon niet worden gemeten"
+
+#: Report.BuildOne
+msgid " – report"
+msgstr " – rapport"
+
+#: Report.AppendDisk
+msgid "Model"
+msgstr "Model"
+
+#: Report.AppendDisk
+msgid "Serial number"
+msgstr "Serienummer"
+
+#: Report.AppendDisk
+msgid "Firmware"
+msgstr "Firmware"
+
+#: Report.AppendDisk
+msgid "Type"
+msgstr "Type"
+
+#: Report.AppendDisk
+msgid "Interface"
+msgstr "Interface"
+
+#: Report.AppendDisk
+msgid "  (SLOW – tests will take needlessly long)"
+msgstr "  (TRAAG – tests duren onnodig lang)"
+
+#: Report.AppendDisk
+msgid "Capacity"
+msgstr "Capaciteit"
+
+#: Report.AppendDisk
+msgid " bytes)"
+msgstr " bytes)"
+
+#: Report.AppendDisk
+msgid "Sector"
+msgstr "Sector"
+
+#: Report.AppendDisk
+msgid " B logical, "
+msgstr " B logisch, "
+
+#: Report.AppendDisk
+msgid " B physical"
+msgstr " B fysiek"
+
+#: Report.AppendDisk
+msgid "Write cache"
+msgstr "Schrijfcache"
+
+#: Report.AppendDisk
+msgid "off – so the disk writes more slowly than it reads"
+msgstr "uit – daardoor schrijft de schijf langzamer dan hij leest"
+
+#: Report.AppendDisk
+msgid "on"
+msgstr "aan"
+
+#: Report.AppendDisk
+msgid "Volumes"
+msgstr "Volumes"
+
+#: Report.AppendDisk
+msgid "  (disk with the computer's boot partition)"
+msgstr "  (schijf met de opstartpartitie van de computer)"
+
+#: Report.AppendDisk
+msgid "  (system disk)"
+msgstr "  (systeemschijf)"
+
+#: Report.AppendDisk
+msgid "Status (SMART)"
+msgstr "Status (SMART)"
+
+#: Report.AppendDisk
+msgid "SMART source"
+msgstr "SMART-bron"
+
+#: Report.AppendDisk
+msgid "unavailable – "
+msgstr "niet beschikbaar – "
+
+#: Report.AppendDisk
+msgid "Life remaining"
+msgstr "Rest. levensduur"
+
+#: Report.AppendDisk
+msgid "Total written"
+msgstr "Totaal geschreven"
+
+#: Report.AppendDisk
+msgid "TRIM"
+msgstr "TRIM"
+
+#: Report.AppendDisk
+msgid "Value Worst   Thr  "
+msgstr "Waard Sltst  Drmp  "
+
+#: Report.AppendDisk
+msgid "  Status"
+msgstr "  Status"
+
+#: Report.AppendDisk
+msgid "BAD"
+msgstr "SLECHT"
+
+#: Report.AppendDisk
+msgid "CAUTION"
+msgstr "LET OP"
+
+#: Report.AppendTest
+msgid "finished"
+msgstr "voltooid"
+
+#: Report.AppendTest
+msgid "aborted"
+msgstr "afgebroken"
+
+#: Report.AppendTest
+msgid "ended early – the disk is clearly faulty ("
+msgstr "voortijdig beëindigd – de schijf is duidelijk defect ("
+
+#: Report.AppendTest
+msgid " tested blocks slow or bad)"
+msgstr " geteste blokken traag of defect)"
+
+#: Report.AppendTest
+msgid "failed: "
+msgstr "mislukt: "
+
+#: Report.AppendTest
+msgid "running"
+msgstr "bezig"
+
+#: Report.AppendTest
+msgid "Started"
+msgstr "Gestart"
+
+#: Report.AppendTest
+msgid "Duration"
+msgstr "Duur"
+
+#: Report.AppendTest
+msgid "Processed"
+msgstr "Verwerkt"
+
+#: Report.AppendTest
+msgid "  (samples of "
+msgstr "  (steekproeven van "
+
+#: Report.AppendTest
+msgid " at "
+msgstr " op "
+
+#: Report.AppendTest
+msgid " places on the disk)"
+msgstr " plaatsen op de schijf)"
+
+#: Report.AppendTest
+msgid "; skipped "
+msgstr "; overgeslagen "
+
+#: Report.AppendTest
+msgid " after slow or bad places"
+msgstr " na trage of defecte plaatsen"
+
+#: Report.AppendTest
+msgid "Average speed"
+msgstr "Gem. snelheid"
+
+#: Report.AppendTest
+msgid "Bad blocks"
+msgstr "Defecte blokken"
+
+#: Report.AppendTest
+msgid "Slow blocks"
+msgstr "Trage blokken"
+
+#: Report.AppendTest
+msgid "Disconnections"
+msgstr "Verbrekingen"
+
+#: Report.AppendTest
+msgid "Read-back check"
+msgstr "Leescontrole"
+
+#: Report.AppendTest
+msgid "compared "
+msgstr "vergeleken "
+
+#: Report.AppendTest
+msgid ", average "
+msgstr ", gemiddeld "
+
+#: Report.AppendTest
+msgid "False capacity"
+msgstr "Valse capaciteit"
+
+#: Report.AppendTest
+msgid "Note"
+msgstr "Opmerking"
+
+#: Report.AppendTest
+msgid "Speed"
+msgstr "Snelheid"
+
+#: Report.AppendTest
+msgid "Empty space"
+msgstr "Lege ruimte"
+
+#: Report.AppendRetest
+msgid " (slow and bad blocks only)"
+msgstr " (alleen trage en defecte blokken)"
+
+#: Report.AppendRetest
+msgid "Blocks retested"
+msgstr "Herteste blokken"
+
+#: Report.AppendRetest
+msgid "), each tried up to "
+msgstr "), elk maximaal "
+
+#: Report.AppendRetest
+msgid "Result"
+msgstr "Resultaat"
+
+#: Report.AppendRetest
+msgid "OK "
+msgstr "OK "
+
+#: Report.AppendRetest
+msgid "mismatches and read errors: "
+msgstr "verschillen en leesfouten: "
+
+#: SmartData.HealthText
+msgid "Good"
+msgstr "Goed"
+
+#: SmartData.HealthText
+msgid "Caution"
+msgstr "Let op"
+
+#: SmartData.HealthText
+msgid "Bad"
+msgstr "Slecht"
+
+#: SmartData.HealthText
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: SmartReader.Read
+msgid "A file has no SMART data."
+msgstr "Een bestand heeft geen SMART-gegevens."
+
+#: SmartReader.ReadCore
+msgid "The NVMe disk did not provide health data."
+msgstr "De NVMe-schijf heeft geen statusgegevens geleverd."
+
+#: SmartReader.ReadCore
+msgid "Reading SMART requires running as administrator."
+msgstr "Voor het lezen van SMART moet het programma als administrator worden uitgevoerd."
+
+#: SmartReader.ReadCore
+msgid "SMART data could not be read right now."
+msgstr "De SMART-gegevens konden nu niet worden gelezen."
+
+#: SmartReader.NoSmartText
+msgid "The disk has no SMART function. Only a surface test can show its condition."
+msgstr "De schijf heeft geen SMART-functie. Alleen een oppervlaktetest kan de toestand laten zien."
+
+#: SmartReader.NoSmartText
+msgid "SMART is switched off on this disk. It is usually switched on in the BIOS setup."
+msgstr "SMART is op deze schijf uitgeschakeld. Meestal schakelt u het in via de BIOS-instellingen."
+
+#: SmartReader.NoSmartText
+msgid "The disk or its USB adapter does not allow reading SMART."
+msgstr "De schijf of de USB-adapter ervan staat het lezen van SMART niet toe."
+
+#: SmartReader.NoSmartText
+msgid "The disk is connected through a RAID controller (for example Intel RST) and its driver does not pass SMART data on to the program. The controller maker's tool shows the disk's condition."
+msgstr "De schijf is aangesloten via een RAID-controller (bijvoorbeeld Intel RST) en het stuurprogramma daarvan geeft geen SMART-gegevens door aan het programma. Het hulpprogramma van de controllerfabrikant toont de toestand van de schijf."
+
+#: SmartReader.NoSmartText
+msgid "SAS disks have their own counterpart of SMART, which this program does not read."
+msgstr "SAS-schijven hebben een eigen tegenhanger van SMART, die dit programma niet leest."
+
+#: SmartReader.NoSmartText
+msgid "A virtual disk has no SMART data."
+msgstr "Een virtuele schijf heeft geen SMART-gegevens."
+
+#: SmartReader.NoSmartText
+msgid "The disk does not provide SMART data."
+msgstr "De schijf levert geen SMART-gegevens."
+
+#: SmartReader.FlashNoSmart
+msgid "Flash drives and memory cards do not provide SMART data. Only a surface test can show their condition."
+msgstr "USB-sticks en geheugenkaarten leveren geen SMART-gegevens. Alleen een oppervlaktetest kan de toestand laten zien."
+
+#: SmartReader.MethodName
+msgid "ATA (legacy interface)"
+msgstr "ATA (verouderde interface)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 16)"
+msgstr "ATA via USB (SAT 16)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 12)"
+msgstr "ATA via USB (SAT 12)"
+
+#: SmartReader.ParseForTest
+msgid "test data"
+msgstr "testgegevens"
+
+#: SmartReader.ParseAta
+msgid " below the manufacturer's threshold"
+msgstr " onder de drempel van de fabrikant"
+
+#: SmartReader.ParseAta
+msgid "Number of times in its whole life that the disk reported a read error it could not correct: "
+msgstr "Aantal keren in de hele levensduur dat de schijf een leesfout meldde die niet kon worden gecorrigeerd: "
+
+#: SmartReader.ParseAta
+msgid "The disk stores two numbers side by side here (the whole value is "
+msgstr "De schijf slaat hier twee getallen naast elkaar op (de volledige waarde is "
+
+#: SmartReader.ParseAta
+msgid "). The program takes the first of them as the number of errors, because the disk itself rates this attribute at "
+msgstr "). Het programma neemt het eerste als aantal fouten, omdat de schijf dit attribuut zelf waardeert op "
+
+#: SmartReader.ParseAta
+msgid " points out of 100, which does not fit so large a number of errors. "
+msgstr " van de 100 punten, wat niet past bij zo'n groot aantal fouten. "
+
+#: SmartReader.ParseAta
+msgid "Uncorrectable errors are growing: "
+msgstr "Onherstelbare fouten nemen toe: "
+
+#: SmartReader.ParseAta
+msgid "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."
+msgstr "Er zijn er meer bij gekomen sinds het programma de schijf volgt. Dat wijst op schade: maak een back-up van uw gegevens en houd rekening met vervanging."
+
+#: SmartReader.ParseAta
+msgid "Repeated errors are a sign of damage: back up your data and plan a replacement."
+msgstr "Herhaalde fouten wijzen op schade: maak een back-up van uw gegevens en houd rekening met vervanging."
+
+#: SmartReader.ParseAta
+msgid "Isolated uncorrectable errors: "
+msgstr "Incidentele onherstelbare fouten: "
+
+#: SmartReader.ParseAta
+msgid "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."
+msgstr "De teller wordt nooit op nul gezet, dus dit kan een oude gebeurtenis zijn. Een incidentele fout is geen reden om de schijf te vervangen; het gaat erom of het aantal toeneemt. Zorg voor een back-up en voer een volledige leestest uit."
+
+#: SmartReader.ParseAta
+msgid "sectors read: "
+msgstr "gelezen sectoren: "
+
+#: SmartReader.ParseAta
+msgid "whole value: "
+msgstr "volledige waarde: "
+
+#: SmartReader.LifeNote
+msgid "Life remaining: "
+msgstr "Resterende levensduur: "
+
+#: SmartReader.LifeNote
+msgid "Only "
+msgstr "Nog maar "
+
+#: SmartReader.LifeNote
+msgid " % of life left"
+msgstr " % levensduur over"
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9"
+msgstr "attribuut A9"
+
+#: SmartReader.InterpretSsd
+msgid "attribute "
+msgstr "attribuut "
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9, agrees with the erase counts"
+msgstr "attribuut A9, komt overeen met de wistellingen"
+
+#: SmartReader.ParseNvme
+msgid "Percentage Used value"
+msgstr "waarde Percentage Used"
+
+#: SmartReader.ParseNvme
+msgid "spare capacity is running out"
+msgstr "reservecapaciteit raakt op"
+
+#: SmartReader.ParseNvme
+msgid "temperature out of limits"
+msgstr "temperatuur buiten de grenzen"
+
+#: SmartReader.ParseNvme
+msgid "reduced reliability"
+msgstr "verminderde betrouwbaarheid"
+
+#: SmartReader.ParseNvme
+msgid "disk is read-only"
+msgstr "schijf is alleen-lezen"
+
+#: SmartReader.ParseNvme
+msgid "memory backup failed"
+msgstr "back-up van het geheugen mislukt"
+
+#: SmartReader.ParseNvme
+msgid "Critical warning: "
+msgstr "Kritieke waarschuwing: "
+
+#: SmartReader.ParseNvme
+msgid "Spare capacity below the threshold"
+msgstr "Reservecapaciteit onder de drempel"
+
+#: SmartReader.ParseNvme
+msgid "Number of times in its whole life that the disk could not read data back correctly: "
+msgstr "Aantal keren in de hele levensduur dat de schijf gegevens niet correct kon teruglezen: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors are growing: "
+msgstr "Fouten in gegevensintegriteit nemen toe: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors: "
+msgstr "Fouten in gegevensintegriteit: "
+
+#: SmartReader.ParseNvme
+msgid "Isolated data integrity errors: "
+msgstr "Incidentele fouten in gegevensintegriteit: "
+
+#: SpeedJudge.PossibleCauses
+msgid "possible causes: "
+msgstr "mogelijke oorzaken: "
+
+#: SpeedJudge.PossibleCauses
+msgid "a write cache that is turned off, "
+msgstr "een uitgeschakelde schrijfcache, "
+
+#: SpeedJudge.PossibleCauses
+msgid "shingled recording (SMR) or another program working with the disk"
+msgstr "overlappende opname (SMR) of een ander programma dat de schijf gebruikt"
+
+#: SpeedJudge.UsbLimit
+msgid " is slow"
+msgstr " is traag"
+
+#: SpeedJudge.UsbLimit
+msgid " carries only around "
+msgstr " haalt slechts ongeveer "
+
+#: SpeedJudge.Judge
+msgid "the connection through "
+msgstr "de verbinding via "
+
+#: SpeedJudge.Judge
+msgid "in the same enclosure "
+msgstr "in dezelfde behuizing is tegelijk "
+
+#: SpeedJudge.Judge
+msgid " is working at the same time and both disks share one chip"
+msgstr " actief en beide schijven delen één chip"
+
+#: SpeedJudge.Judge
+msgid "writing runs at "
+msgstr "schrijven gaat met "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place"
+msgstr " % van de leessnelheid op deze plaats"
+
+#: SpeedJudge.Judge
+msgid "the disk has its write cache turned off"
+msgstr "de schrijfcache van de schijf is uitgeschakeld"
+
+#: SpeedJudge.Judge
+msgid "The speed is most likely limited by the connection: "
+msgstr "De snelheid wordt waarschijnlijk beperkt door de verbinding: "
+
+#: SpeedJudge.Judge
+msgid "Slower than the disk can go: "
+msgstr "Langzamer dan de schijf aankan: "
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing runs at "
+msgstr "De snelheid is in orde: schrijven gaat met "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place."
+msgstr " % van de leessnelheid op deze plaats."
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing is as fast as reading here."
+msgstr "De snelheid is in orde: schrijven gaat hier even snel als lezen."
+
+#: TestResult.get_SpeedText
+msgid "On average, writing ran at "
+msgstr "Gemiddeld ging het schrijven met "
+
+#: TestResult.get_SpeedText
+msgid " % of the read speed in the same places on the disk."
+msgstr " % van de leessnelheid op dezelfde plaatsen van de schijf."
+
+#: TestResult.get_SpeedText
+msgid "Writing was as fast as reading in the same places on the disk."
+msgstr "Schrijven ging even snel als lezen op dezelfde plaatsen van de schijf."
+
+#: TestResult.get_SpeedText
+msgid "The test speed was most likely limited by the slow USB port (in "
+msgstr "De testsnelheid werd waarschijnlijk beperkt door de trage USB-poort (bij "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested)."
+msgstr " % van de geteste blokken)."
+
+#: TestResult.get_SpeedText
+msgid "The test ran slower than the disk can go in "
+msgstr "De test verliep langzamer dan de schijf aankan bij "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested."
+msgstr " % van de geteste blokken."
+
+#: TestResult.get_SpeedText
+msgid "The disk was connected through a slow USB port."
+msgstr "De schijf was aangesloten via een trage USB-poort."
+
+#: TestResult.get_SpeedText
+msgid "In the same enclosure, "
+msgstr "In dezelfde behuizing was tegelijk "
+
+#: TestResult.get_SpeedText
+msgid "another disk"
+msgstr "een andere schijf"
+
+#: TestResult.get_SpeedText
+msgid " was working at the same time; both disks share one chip."
+msgstr " actief; beide schijven delen één chip."
+
+#: TestResult.get_SpeedText
+msgid "The disk has its write cache turned off."
+msgstr "De schrijfcache van de schijf is uitgeschakeld."
+
+#: TestResult.get_EmptyText
+msgid "of the data read was all zeros. "
+msgstr "van de gelezen gegevens bestond volledig uit nullen. "
+
+#: TestResult.get_EmptyText
+msgid "A disk that supports TRIM normally returns such places without reading them, so the test did not check them."
+msgstr "Een schijf die TRIM ondersteunt, geeft zulke plaatsen normaal gesproken terug zonder ze te lezen, dus de test heeft ze niet gecontroleerd."
+
+#: TestResult.get_EmptyText
+msgid "Whether the disk really read them could not be measured."
+msgstr "Of de schijf ze echt heeft gelezen, kon niet worden gemeten."
+
+#: TestResult.get_EmptyText
+msgid "Response of the disk in these places: "
+msgstr "Reactietijd van de schijf op deze plaatsen: "
+
+#: TestResult.get_EmptyText
+msgid ", in places with data: "
+msgstr ", op plaatsen met gegevens: "
+
+#: TestResult.get_EmptyText
+msgid "The disk really read them."
+msgstr "De schijf heeft ze echt gelezen."
+
+#: TestResult.get_EmptyText
+msgid "The disk returned them without reading its platters, so the test did not check them."
+msgstr "De schijf gaf ze terug zonder de platen te lezen, dus de test heeft ze niet gecontroleerd."
+
+#: TestResult.get_DropoutPlaces
+msgid " and "
+msgstr " en "
+
+#: TestResult.get_Title
+msgid "Write retest"
+msgstr "Hertest schrijven"
+
+#: TestResult.get_Title
+msgid "Read retest"
+msgstr "Hertest lezen"
+
+#: TestResult.get_Title
+msgid "Quick write test"
+msgstr "Snelle schrijftest"
+
+#: TestResult.get_Title
+msgid "Quick read test"
+msgstr "Snelle leestest"
+
+#: TestResult.get_Title
+msgid "Full write test"
+msgstr "Volledige schrijftest"
+
+#: TestResult.get_Title
+msgid "Full read test"
+msgstr "Volledige leestest"
+
+#: SurfaceTester.Run
+msgid "The disk is no longer where the program last saw it: it was disconnected, or Windows gave it a different number. The test did not start and nothing was written to any disk."
+msgstr "De schijf bevindt zich niet meer waar het programma deze het laatst zag: de schijf is losgekoppeld of Windows heeft er een ander nummer aan gegeven. De test is niet gestart en er is naar geen enkele schijf geschreven."
+
+#: SurfaceTester.Run
+msgid "dismounting volumes and preparing the disk…"
+msgstr "volumes ontkoppelen en schijf voorbereiden…"
+
+#: SurfaceTester.Run
+msgid "The disk could not be opened: "
+msgstr "De schijf kon niet worden geopend: "
+
+#: SurfaceTester.Run
+msgid "Access to the disk was denied. The program must run as administrator."
+msgstr "De toegang tot de schijf is geweigerd. Het programma moet als administrator worden uitgevoerd."
+
+#: SurfaceTester.Run
+msgid "Out of memory."
+msgstr "Onvoldoende geheugen."
+
+#: SurfaceTester.Run
+msgid "A disk this old may not manage a write for which it has to move its heads. Before each write the program therefore briefly reads the start of the track it writes to, so that the heads move during the read."
+msgstr "Een schijf van deze leeftijd kan mogelijk niet overweg met een schrijfactie waarvoor de koppen moeten worden verplaatst. Daarom leest het programma vóór elke schrijfactie kort het begin van het spoor waarnaar het schrijft, zodat de koppen tijdens het lezen worden verplaatst."
+
+#: SurfaceTester.Run
+msgid " Windows does not give the track size, so the place of the write itself is read."
+msgstr " Windows geeft de spoorgrootte niet op, dus wordt de plaats van de schrijfactie zelf gelezen."
+
+#: SurfaceTester.Run
+msgid " Disk geometry according to Windows (cylinders/heads/sectors per track): "
+msgstr " Schijfgeometrie volgens Windows (cilinders/koppen/sectoren per spoor): "
+
+#: SurfaceTester.Run
+msgid "waiting for Windows to finish working with the disk after preparing it…"
+msgstr "wachten tot Windows na de voorbereiding klaar is met de schijf…"
+
+#: SurfaceTester.Run
+msgid "preparing random data…"
+msgstr "willekeurige gegevens voorbereiden…"
+
+#: SurfaceTester.Run
+msgid "verifying the written data by reading it back…"
+msgstr "geschreven gegevens controleren door ze terug te lezen…"
+
+#: SurfaceTester.Run
+msgid "At some places the write did not succeed at first and the program repeated it after a short pause (repeats: "
+msgstr "Op sommige plaatsen lukte het schrijven niet meteen en heeft het programma het na een korte pauze herhaald (herhalingen: "
+
+#: SurfaceTester.Run
+msgid "; most attempts for one place that was written: "
+msgstr "; meeste pogingen voor één plaats die uiteindelijk is geschreven: "
+
+#: SurfaceTester.Run
+msgid "finishing the write…"
+msgstr "schrijven afronden…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk predates LBA addressing. Disks this old may not handle large requests, so the test works in pieces of "
+msgstr "De schijf dateert van vóór de LBA-adressering. Zulke oude schijven kunnen mogelijk geen grote aanvragen verwerken, daarom werkt de test in delen van "
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk cannot handle requests of "
+msgstr "De schijf kan geen aanvragen verwerken van "
+
+#: SurfaceTester.CheckRequestSize
+msgid " (found during the previous test). The test therefore works in pieces of "
+msgstr " (vastgesteld tijdens de vorige test). De test werkt daarom in delen van "
+
+#: SurfaceTester.CheckRequestSize
+msgid "checking how large requests the disk can handle (this can take several minutes on a very old disk)…"
+msgstr "controleren hoe grote aanvragen de schijf kan verwerken (bij een zeer oude schijf kan dit enkele minuten duren)…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "A stretch of "
+msgstr "Een gedeelte van "
+
+#: SurfaceTester.CheckRequestSize
+msgid " at the start of the disk could not be read in one request ("
+msgstr " aan het begin van de schijf kon niet in één aanvraag worden gelezen ("
+
+#: SurfaceTester.CheckRequestSize
+msgid "), but in pieces of "
+msgstr "), maar in delen van "
+
+#: SurfaceTester.CheckRequestSize
+msgid " all of it was read. Some very old disks behave this way. The test therefore works in smaller pieces."
+msgstr " is het wel volledig gelezen. Sommige zeer oude schijven gedragen zich zo. De test werkt daarom in kleinere delen."
+
+#: SurfaceTester.WarmUp
+msgid "waking the disk…"
+msgstr "schijf activeren…"
+
+#: SurfaceTester.MeasureReference
+msgid "measuring the read speed for comparison…"
+msgstr "leessnelheid meten ter vergelijking…"
+
+#: SurfaceTester.MeasureReference
+msgid "Read speed for comparison with writing: "
+msgstr "Leessnelheid ter vergelijking met schrijven: "
+
+#: SurfaceTester.MeasureReference
+msgid " at the start of the disk, "
+msgstr " aan het begin van de schijf, "
+
+#: SurfaceTester.MeasureReference
+msgid " at the end."
+msgstr " aan het einde."
+
+#: SurfaceTester.FinishSsd
+msgid "The disk does not report TRIM support, so its blocks were not released after the test."
+msgstr "De schijf meldt geen ondersteuning voor TRIM, dus de blokken zijn na de test niet vrijgegeven."
+
+#: SurfaceTester.FinishSsd
+msgid "zeroing the start and end of the disk…"
+msgstr "begin en einde van de schijf met nullen vullen…"
+
+#: SurfaceTester.TrimAll
+msgid "releasing SSD blocks with TRIM – "
+msgstr "SSD-blokken vrijgeven met TRIM – "
+
+#: SurfaceTester.TrimAll
+msgid "The TRIM command failed after the test ("
+msgstr "De TRIM-opdracht is na de test mislukt ("
+
+#: SurfaceTester.TrimAll
+msgid "). The disk is usable; the blocks will be released when it is formatted."
+msgstr "). De schijf is bruikbaar; de blokken worden vrijgegeven bij het formatteren."
+
+#: SurfaceTester.TrimAll
+msgid "After the test the whole disk was released with the TRIM command."
+msgstr "Na de test is de hele schijf vrijgegeven met de TRIM-opdracht."
+
+#: SurfaceTester.DoChunk
+msgid "The disk stopped responding (a long run of instant errors) at position "
+msgstr "De schijf reageerde niet meer (een lange reeks onmiddellijke fouten) op positie "
+
+#: SurfaceTester.DoChunk
+msgid ". Last error: "
+msgstr ". Laatste fout: "
+
+#: SurfaceTester.JudgeEmpty
+msgid "checking whether the disk really read the empty areas…"
+msgstr "controleren of de schijf de lege plaatsen echt heeft gelezen…"
+
+#: SurfaceTester.VerifyChunk
+msgid "verifying the written data by reading it back – "
+msgstr "geschreven gegevens controleren door ze terug te lezen – "
+
+#: SurfaceTester.WriteWithSeek
+msgid "  the write at position "
+msgstr "  de schrijfactie op positie "
+
+#: SurfaceTester.WriteWithSeek
+msgid " succeeded only on attempt "
+msgstr " lukte pas bij poging "
+
+#: SurfaceTester.WriteWithSeek
+msgid "."
+msgstr "."
+
+#: SurfaceTester.Transfer
+msgid "The place where the disk was disconnected ("
+msgstr "De plaats waar de verbinding met de schijf werd verbroken ("
+
+#: SurfaceTester.Transfer
+msgid ") was read successfully after the disk returned."
+msgstr ") is na terugkeer van de schijf met succes gelezen."
+
+#: SurfaceTester.Transfer
+msgid ") was written successfully after the disk returned."
+msgstr ") is na terugkeer van de schijf met succes beschreven."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected "
+msgstr "De verbinding met de schijf is tijdens de test "
+
+#: SurfaceTester.Reconnect
+msgid " times during the test, most recently at position "
+msgstr " keer verbroken, het laatst op positie "
+
+#: SurfaceTester.Reconnect
+msgid ". The test therefore ended."
+msgstr ". De test is daarom beëindigd."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected at position "
+msgstr "De verbinding met de schijf is verbroken op positie "
+
+#: SurfaceTester.Reconnect
+msgid ". Waiting for it to return, at most "
+msgstr ". Wachten tot de schijf terugkeert, maximaal "
+
+#: SurfaceTester.Reconnect
+msgid " and did not return within "
+msgstr " en de schijf keerde niet terug binnen "
+
+#: SurfaceTester.Reconnect
+msgid " s ("
+msgstr " s ("
+
+#: SurfaceTester.Reconnect
+msgid "the disk was disconnected, waiting for it to return ("
+msgstr "verbinding met de schijf verbroken, wachten op terugkeer (nog"
+
+#: SurfaceTester.Reconnect
+msgid " s left)…"
+msgstr " s)…"
+
+#: SurfaceTester.Reconnect
+msgid " (now as Disk "
+msgstr " (nu als schijf "
+
+#: SurfaceTester.Reconnect
+msgid "The disk returned after "
+msgstr "De schijf keerde terug na "
+
+#: SurfaceTester.Reconnect
+msgid " s"
+msgstr " s"
+
+#: SurfaceTester.Reconnect
+msgid "; the test continues."
+msgstr "; de test gaat verder."
+
+#: SurfaceTester.TryReattach
+msgid "Several disks with the same identification are connected now, so the tested one cannot be told apart safely. The test therefore does not continue."
+msgstr "Er zijn nu meerdere schijven met dezelfde identificatie aangesloten, dus de geteste schijf kan niet veilig worden onderscheiden. De test gaat daarom niet verder."
+
+#: SurfaceTester.TryReattach
+msgid "The disk reports no serial number by which it could be recognised safely after it returns. The write test therefore does not continue."
+msgstr "De schijf meldt geen serienummer waaraan deze na terugkeer veilig kan worden herkend. De schrijftest gaat daarom niet verder."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, the program did not find the data that was on it before the disconnection, so it cannot be sure this is the same disk. The test therefore does not continue."
+msgstr "Na terugkeer vond het programma de gegevens niet die vóór de verbreking op de schijf stonden, dus is niet zeker dat dit dezelfde schijf is. De test gaat daarom niet verder."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, it could not be prepared for writing again: "
+msgstr "Na terugkeer kon de schijf niet opnieuw worden voorbereid om te schrijven: "
+
+#: SurfaceTester.FatalText
+msgid "Windows did not allow writing to the disk (access denied). A volume on the disk could not be dismounted."
+msgstr "Windows stond het schrijven naar de schijf niet toe (toegang geweigerd). Een volume op de schijf kon niet worden ontkoppeld."
+
+#: SurfaceTester.FatalText
+msgid "The disk is write-protected."
+msgstr "De schijf is tegen schrijven beveiligd."
+
+#: SurfaceTester.FatalText
+msgid "The disk was disconnected or stopped responding during the test: "
+msgstr "De verbinding met de schijf is tijdens de test verbroken of de schijf reageerde niet meer: "
+
+#: SurfaceTester.FatalText
+msgid "The test cannot continue: "
+msgstr "De test kan niet doorgaan: "
+
+#: UsbLink.get_Name
+msgid "USB 1.x (1.5 Mb/s)"
+msgstr "USB 1.x (1,5 Mb/s)"
+
+#: UsbLink.get_Name
+msgid "USB 3.1/3.2 (10 Gb/s or more)"
+msgstr "USB 3.1/3.2 (10 Gb/s of meer)"
+
+#: MainForm.StartAutomation
+msgid "Automatic writing to a real disk requires the --erase-serial parameter."
+msgstr "Voor automatisch schrijven naar een echte schijf is de parameter --erase-serial vereist."
+
+#: MainForm.StartAutomation
+msgid "The disk's SMART data could not be read, so the serial number cannot be verified."
+msgstr "De SMART-gegevens van de schijf konden niet worden gelezen, dus het serienummer kan niet worden gecontroleerd."
+
+#: MainForm.StartAutomation
+msgid "The serial number of the selected disk ("
+msgstr "Het serienummer van de geselecteerde schijf ("
+
+#: MainForm.StartAutomation
+msgid ") does not match the one given ("
+msgstr ") komt niet overeen met het opgegeven nummer ("
+
+#: MainForm.StartAutomation
+msgid "). Nothing was written."
+msgstr "). Er is niets geschreven."
+
+#: MainForm.StartAutomation
+msgid "The test could not be started."
+msgstr "De test kon niet worden gestart."
+
+#: DiskInfo.get_Title
+msgid "Disk "
+msgstr "Schijf "
+
+#: MainForm.BuildUi
+msgid "Disk:"
+msgstr "Schijf:"
+
+#: MainForm.ShowDisk
+msgid "firmware: "
+msgstr "firmware: "
+
+#: SmartHelp.Realloc
+msgid "Places the disk could no longer use and has replaced with spare ones. A healthy disk has 0. A number that keeps growing means the disk is wearing out: back up your data and plan a replacement."
+msgstr "Plaatsen die de schijf niet meer kon gebruiken en door reserveplaatsen heeft vervangen. Een gezonde schijf heeft 0. Een getal dat blijft stijgen, betekent dat de schijf verslijt: maak een back-up van uw gegevens en houd rekening met vervanging."
+
+#: SmartHelp.Pending
+msgid "Places the disk could not read and has set aside. The next write to them either repairs them or replaces them with spare ones. Anything above 0 means that some data may be unreadable; a full write test shows whether the places recover."
+msgstr "Plaatsen die de schijf niet kon lezen en apart heeft gezet. De volgende schrijfactie herstelt ze of vervangt ze door reserveplaatsen. Alles boven 0 betekent dat sommige gegevens onleesbaar kunnen zijn; een volledige schrijftest laat zien of de plaatsen zich herstellen."
+
+#: SmartHelp.OfflineBad
+msgid "Unreadable places the disk found during its own background check. They may mean lost data; a full write test shows whether they recover."
+msgstr "Onleesbare plaatsen die de schijf tijdens de eigen controle op de achtergrond heeft gevonden. Ze kunnen op verloren gegevens wijzen; een volledige schrijftest laat zien of ze zich herstellen."
+
+#: SmartHelp.Uncorrectable
+msgid "How many times the disk failed to read or write data even with its own error correction. The counter never goes back down, so a small number may be years old. A number that grows is a bad sign."
+msgstr "Hoe vaak de schijf gegevens niet kon lezen of schrijven, zelfs niet met de eigen foutcorrectie. De teller gaat nooit omlaag, dus een klein getal kan jaren oud zijn. Een stijgend getal is een slecht teken."
+
+#: SmartHelp.Crc
+msgid "Errors on the way between the disk and the computer, not on the disk itself. The usual cause is a poor or loose cable, enclosure or port. The counter never resets; if it keeps growing, replace the cable."
+msgstr "Fouten onderweg tussen de schijf en de computer, niet op de schijf zelf. De gebruikelijke oorzaak is een slechte of losse kabel, behuizing of poort. De teller wordt nooit op nul gezet; blijft hij stijgen, vervang dan de kabel."
+
+#: SmartHelp.MakerFigure
+msgid "Every maker counts this figure in its own way and a large raw number is often normal, on Seagate disks for example. Only the Value and Threshold columns matter here."
+msgstr "Elke fabrikant telt dit gegeven op zijn eigen manier en een hoge ruwe waarde is vaak normaal, bijvoorbeeld bij schijven van Seagate. Alleen de kolommen Waarde en Drempel zijn hier van belang."
+
+#: SmartHelp.Unknown
+msgid "The maker does not publish what this number means. Only the Value and Threshold columns matter here."
+msgstr "De fabrikant maakt niet bekend wat dit getal betekent. Alleen de kolommen Waarde en Drempel zijn hier van belang."
+
+#: SmartHelp.Hours
+msgid "How long the disk has been switched on in its whole life. It tells you how old the disk is, not how healthy."
+msgstr "Hoelang de schijf in zijn hele leven ingeschakeld is geweest. Dit vertelt u hoe oud de schijf is, niet hoe gezond."
+
+#: SmartHelp.Cycles
+msgid "How many times the disk has been switched on or started spinning."
+msgstr "Hoe vaak de schijf is ingeschakeld of is gaan draaien."
+
+#: SmartHelp.SpinRetry
+msgid "How many times the disk needed more than one attempt to get its platters up to speed. Anything above 0 points to a worn motor or a weak power supply."
+msgstr "Hoe vaak de schijf meer dan één poging nodig had om de platen op toeren te krijgen. Alles boven 0 wijst op een versleten motor of een zwakke voeding."
+
+#: SmartHelp.Parking
+msgid "How many times the heads have parked. Disks are built for hundreds of thousands of such cycles, so a high number alone is not a fault."
+msgstr "Hoe vaak de koppen zijn geparkeerd. Schijven zijn gebouwd voor honderdduizenden van zulke cycli, dus een hoog getal op zich is geen defect."
+
+#: SmartHelp.PowerLoss
+msgid "How many times the disk lost power without being shut down properly. It is not a fault of the disk, but data being written at that moment can be lost."
+msgstr "Hoe vaak de stroom van de schijf wegviel zonder dat deze correct was afgesloten. Het is geen defect van de schijf, maar gegevens die op dat moment worden geschreven, kunnen verloren gaan."
+
+#: SmartHelp.Temperature
+msgid "The temperature of the disk now. Long-term heat shortens a disk's life; good airflow around the disk helps."
+msgstr "De huidige temperatuur van de schijf. Langdurige warmte verkort de levensduur van een schijf; een goede luchtstroom rond de schijf helpt."
+
+#: SmartHelp.Life
+msgid "How much of the life in writes that the SSD was designed for is used up or left. An SSD usually keeps working past the end of it, but then it should be replaced."
+msgstr "Hoeveel van de levensduur in schrijfacties waarvoor de SSD is ontworpen, is verbruikt of nog over is. Een SSD blijft daarna meestal werken, maar moet dan wel worden vervangen."
+
+#: SmartHelp.Cells
+msgid "Memory cells that have failed, or the spare ones that stand in for them. A few failures over the years are normal. A number that grows quickly, or a reserve that is running out, means the SSD is wearing out."
+msgstr "Geheugencellen die defect zijn geraakt, of de reservecellen die ze vervangen. Een paar defecten in de loop der jaren is normaal. Een snel stijgend getal of een reserve die opraakt, betekent dat de SSD verslijt."
+
+#: SmartHelp.Totals
+msgid "How much the disk has read or written in its whole life. It is a measure of use, not of health."
+msgstr "Hoeveel de schijf in zijn hele leven heeft gelezen of geschreven. Het is een maat voor gebruik, niet voor gezondheid."
+
+#: SmartHelp.Timeout
+msgid "Commands the disk did not finish in time. The cause is often a cable or the power supply; together with other errors it points to the disk itself."
+msgstr "Opdrachten die de schijf niet op tijd heeft voltooid. De oorzaak is vaak een kabel of de voeding; samen met andere fouten wijst dit op de schijf zelf."
+
+#: SmartHelp.EndToEnd
+msgid "Data that got damaged inside the disk on its way to or from the platters. Anything above 0 is a serious fault of the disk."
+msgstr "Gegevens die in de schijf beschadigd zijn geraakt op weg naar of van de platen. Alles boven 0 is een ernstig defect van de schijf."
+
+#: SmartHelp.Shocks
+msgid "Shocks or falls the disk registered while it was running."
+msgstr "Schokken of vallen die de schijf tijdens het draaien heeft geregistreerd."
+
+#: SmartHelp.CriticalWarning
+msgid "Warnings the SSD raises about itself: little spare capacity, overheating, lost reliability, read-only mode or a failed backup of its memory. Any warning is a reason to back up at once."
+msgstr "Waarschuwingen die de SSD over zichzelf geeft: weinig reservecapaciteit, oververhitting, verminderde betrouwbaarheid, alleen-lezenmodus of een mislukte back-up van het geheugen. Elke waarschuwing is een reden om meteen een back-up te maken."
+
+#: SmartHelp.ErrorLog
+msgid "How many entries the SSD has in its error log. Many of them are harmless, such as a command the SSD does not support, so the number alone says little."
+msgstr "Hoeveel vermeldingen de SSD in zijn foutenlogboek heeft. Veel ervan zijn onschuldig, zoals een opdracht die de SSD niet ondersteunt, dus het getal alleen zegt weinig."
+
+#: MainForm.BuildSmartTab
+msgid "Click a row to see what it means."
+msgstr "Klik op een rij om te zien wat de waarde betekent."
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "Uiterlijk van het venster: licht, donker of zoals het systeem"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "Zoals het systeem"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "Licht"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "Donker"
+
+#: SelfTest
+msgid "Stop"
+msgstr "Stoppen"
+
+#: SelfTest
+msgid "Stops the self-test that is running on the disk."
+msgstr "Stopt de zelftest die op de schijf wordt uitgevoerd."
+
+#: SelfTest
+msgid "Disk self-test: "
+msgstr "Zelftest van de schijf: "
+
+#: SelfTest
+msgid "Disk self-test"
+msgstr "Zelftest van de schijf"
+
+#: SelfTest
+msgid "Short"
+msgstr "Kort"
+
+#: SelfTest
+msgid "Short (about {0})"
+msgstr "Kort (ongeveer {0})"
+
+#: SelfTest
+msgid "Extended"
+msgstr "Uitgebreid"
+
+#: SelfTest
+msgid "Extended (about {0})"
+msgstr "Uitgebreid (ongeveer {0})"
+
+#: SelfTest
+msgid "electronics"
+msgstr "elektronica"
+
+#: SelfTest
+msgid "the disk's mechanics"
+msgstr "de mechaniek van de schijf"
+
+#: SelfTest
+msgid "reading data"
+msgstr "gegevens lezen"
+
+#: SelfTest
+msgid "the disk shows signs of a knock or a fall"
+msgstr "de schijf vertoont sporen van een stoot of val"
+
+#: SelfTest
+msgid "controller memory"
+msgstr "geheugen van de controller"
+
+#: SelfTest
+msgid "SMART data"
+msgstr "SMART-gegevens"
+
+#: SelfTest
+msgid "memory backup"
+msgstr "back-up van het geheugen"
+
+#: SelfTest
+msgid "the disk's internal records"
+msgstr "interne gegevens van de schijf"
+
+#: SelfTest
+msgid "remaining life"
+msgstr "resterende levensduur"
+
+#: SelfTest
+msgid "the disk did not say which part"
+msgstr "de schijf meldde niet welk onderdeel"
+
+#: SelfTest
+msgid "This disk or its adapter offers no self-test."
+msgstr "Deze schijf of de adapter ervan biedt geen zelftest."
+
+#: SelfTest
+msgid "Test running: {0} % done."
+msgstr "Test bezig: {0} % voltooid."
+
+#: SelfTest
+msgid "Extended test running: {0} % done."
+msgstr "Uitgebreide test bezig: {0} % voltooid."
+
+#: SelfTest
+msgid "Short test running: {0} % done."
+msgstr "Korte test bezig: {0} % voltooid."
+
+#: SelfTest
+msgid "The disk has no test on record."
+msgstr "Op de schijf is geen test vastgelegd."
+
+#: SelfTest
+msgid "Results of earlier tests cannot be read from this disk."
+msgstr "Resultaten van eerdere tests kunnen niet van deze schijf worden gelezen."
+
+#: SelfTest
+msgid "Last test: "
+msgstr "Laatste test: "
+
+#: SelfTest
+msgid "Last extended test: "
+msgstr "Laatste uitgebreide test: "
+
+#: SelfTest
+msgid "Last short test: "
+msgstr "Laatste korte test: "
+
+#: SelfTest
+msgid "no errors"
+msgstr "geen fouten"
+
+#: SelfTest
+msgid "stopped before it finished"
+msgstr "gestopt voordat de test klaar was"
+
+#: SelfTest
+msgid "interrupted by a power-off or a reset"
+msgstr "onderbroken door uitschakelen of een reset"
+
+#: SelfTest
+msgid "the disk could not finish it"
+msgstr "de schijf kon de test niet voltooien"
+
+#: SelfTest
+msgid "FAILED – {0}"
+msgstr "MISLUKT – {0}"
+
+#: SelfTest
+msgid "within the last power-on hour"
+msgstr "in het laatste bedrijfsuur"
+
+#: SelfTest
+msgid "{0} power-on hours ago"
+msgstr "{0} bedrijfsuren geleden"
+
+#: SelfTest
+msgid "First unreadable place: sector {0}."
+msgstr "Eerste onleesbare plaats: sector {0}."
+
+#: SelfTest
+msgid "The disk runs the self-test itself, with its own electronics, and stores the result in its own memory. The short test checks the electronics, the mechanics and a small part of the surface. The extended test reads the whole surface. The data on the disk is not changed. The test runs inside the disk: you can close the program, but switching the computer off interrupts the test. Do not run it together with a surface test, they would only slow each other down."
+msgstr "De schijf voert de zelftest zelf uit, met de eigen elektronica, en slaat het resultaat op in het eigen geheugen. De korte test controleert de elektronica, de mechaniek en een klein deel van het oppervlak. De uitgebreide test leest het hele oppervlak. De gegevens op de schijf worden niet gewijzigd. De test loopt in de schijf zelf: u kunt het programma sluiten, maar het uitschakelen van de computer onderbreekt de test. Voer hem niet samen met een oppervlaktetest uit, ze zouden elkaar alleen maar vertragen."
+
+#: SelfTest
+msgid "The disk or its adapter refused the command."
+msgstr "De schijf of de adapter ervan heeft de opdracht geweigerd."
+
+#: SelfTest
+msgid "The disk refused the command. For NVMe disks Windows allows it only from version 10 1903."
+msgstr "De schijf heeft de opdracht geweigerd. Voor NVMe-schijven staat Windows dit pas toe vanaf versie 10 1903."
+
+#: SelfTest
+msgid "The test could not be started. "
+msgstr "De test kon niet worden gestart. "
+
+#: SelfTest
+msgid "The test could not be stopped. "
+msgstr "De test kon niet worden gestopt. "
+
+#: SelfTest
+msgid "test stopped."
+msgstr "test gestopt."
+
+#: SelfTest
+msgid "extended test started. It runs inside the disk, the data is not changed."
+msgstr "uitgebreide test gestart. Deze loopt in de schijf zelf, de gegevens worden niet gewijzigd."
+
+#: SelfTest
+msgid "short test started. It runs inside the disk, the data is not changed."
+msgstr "korte test gestart. Deze loopt in de schijf zelf, de gegevens worden niet gewijzigd."
+
+#: SelfTest
+msgid "Windows allows the next self-test of an NVMe disk only about ten minutes after the previous one. Try again in a while."
+msgstr "Windows staat de volgende zelftest van een NVMe-schijf pas ongeveer tien minuten na de vorige toe. Probeer het zo meteen opnieuw."
+
+#: SurfaceTest
+msgid " Geometry according to the disk itself (cylinders/heads/sectors per track): "
+msgstr " Geometrie volgens de schijf zelf (cilinders/koppen/sectoren per spoor): "

@@ -35,10 +35,20 @@ namespace TotalDiskTest
         public int BusType;
         public long Size;
         public int LogicalSector = 512;
+        public bool NoLba;          // disk podle odpovědi IDENTIFY DEVICE neumí adresování LBA; nastavuje SmartReader
+        public long GeoCylinders;   // geometrie disku podle Windows: válce, hlavy (stopy na válec), sektory na stopu;
+        public int GeoHeads;        // u dnešních disků je smyšlená, u disků bez LBA může odpovídat skutečnosti
+        public int GeoSectors;
+        public long IdCylinders;    // geometrie podle údajů samotného disku (IDENTIFY DEVICE); 0 = neznámá. Nastavuje SmartReader.
+        public int IdHeads;         // Windows u disku bez tabulky oddílů hlásí smyšlenou geometrii (255 hlav, 63 sektorů),
+        public int IdSectors;       // kdežto tahle říká, kde na disku bez LBA skutečně začínají stopy.
         public int PhysicalSector = 512;
         public bool? Rotational;          // true = plotnový disk, false = SSD, null = neznámé
+        public bool RemovableMedia;       // Windows hlásí vyměnitelné médium: flash disk nebo karta ve čtečce
+        public bool SmartProbed;          // první pokus o čtení SMART už proběhl (nastavuje SmartReader)
         public int RotationRate;          // otáčky za minutu, 0 = neznámé
         public bool IsSystem;             // disk s Windows
+        public bool IsBoot;               // disk s oddílem, ze kterého počítač startuje (oddíl EFI nebo „Rezervováno systémem“); může být jiný než disk s Windows
         public bool HostsProgram;         // disk, ze kterého běží tento program
         public UsbLink Usb;               // null = disk není připojen přes USB (nebo se rychlost nepodařilo zjistit)
         public List<VolumeInfo> Volumes = new List<VolumeInfo>();
@@ -54,9 +64,49 @@ namespace TotalDiskTest
         }
 
         public bool? TrimSupported;       // jen u SSD: umí disk uvolňovat bloky příkazem TRIM?
+        public bool? WriteCache;          // vyrovnávací paměť zápisu v disku: true = zapnutá, false = vypnutá, null = disk ji nemá nebo to nejde zjistit
 
         public bool IsNvme { get { return BusType == 17; } }
-        public bool IsSsd { get { return Rotational == false; } }
+        /// <summary>
+        /// Flash disk nebo paměťová karta: Windows hlásí vyměnitelné médium, nebo sběrnici SD či MMC. Takové médium nemá
+        /// SMART, bývá pomalé a jeho zápis prověří jen porovnání zapsaných dat: padělek s nepravdivou kapacitou zápis
+        /// přijme bez chyby a data zahodí nebo uloží jinam.
+        /// </summary>
+        public bool KnownFlash
+        {
+            get
+            {
+                if (IsImageFile) return RemovableMedia;                // vývojová pomůcka --flash
+                if (IsNvme || RotationRate > 0 || NoLba) return false;   // disk, který sám hlásí otáčky nebo neumí LBA, je plotnový
+                if (BusType == 12 || BusType == 13) return true;
+                return RemovableMedia && !(BusType == 7 && AtaIdentified);      // rámeček s diskem, který na příkazy ATA odpovídá, flash disk není
+            }
+        }
+
+        /// <summary>
+        /// Zařízení na USB, o kterém se nedá zjistit, co je zač: Windows neznají druh média a zařízení neodpovídá na
+        /// příkazy ATA. Bývá to flash disk, který se hlásí jako pevný disk, ale i disk v rámečku, který příkazy nepředává.
+        /// </summary>
+        public bool UnknownUsbMedia
+        {
+            get
+            {
+                return !IsImageFile && BusType == 7 && !RemovableMedia && Rotational == null && RotationRate <= 0 && SmartProbed && !AtaIdentified;
+            }
+        }
+
+        /// <summary>
+        /// Médium, se kterým test zachází jako s flash diskem: zapsaná data vždy přečte a porovná a pomalé úseky posuzuje
+        /// podle toho, co je u toho média obvyklé. Patří sem i zařízení na USB neznámého druhu: opatrnější postup
+        /// plotnovému disku neublíží, kdežto bez něj by padělaný flash disk testem prošel.
+        /// </summary>
+        public bool IsFlash { get { return KnownFlash || UnknownUsbMedia; } }
+
+        /// <summary>SSD, nebo médium, se kterým test zachází stejně (flash disk, karta): zapisuje náhodná data a pak je přečte a porovná.</summary>
+        public bool IsSsd { get { return Rotational == false || IsFlash; } }
+
+        /// <summary>Na tento disk program nezapisuje: jsou na něm Windows, počítač z něj startuje, nebo z něj běží tento program.</summary>
+        public bool WriteLocked { get { return IsSystem || IsBoot || HostsProgram; } }
 
         public string BusName
         {
@@ -89,6 +139,8 @@ namespace TotalDiskTest
             {
                 if (IsImageFile) return L.T("soubor", "file");
                 if (IsNvme) return "SSD";
+                if (KnownFlash) return BusType == 12 || BusType == 13 ? L.T("paměťová karta", "memory card") : L.T("flash disk nebo karta", "flash drive or card");
+                if (UnknownUsbMedia) return L.T("úložiště USB neznámého druhu", "USB storage of unknown kind");
                 if (Rotational == true) return RotationRate > 0 ? "HDD " + RotationRate + L.T(" ot./min", " rpm") : "HDD";
                 if (Rotational == false) return "SSD";
                 return "disk";
@@ -116,10 +168,11 @@ namespace TotalDiskTest
             get
             {
                 if (IsImageFile) return L.T("Soubor: ", "File: ") + Model + "  –  " + Fmt.Bytes(Size);
-                string s = "Disk " + Number + "  –  " + Model + "  –  " + Fmt.Bytes(Size) + "  –  " + KindName;
+                string s = L.T("Disk ", "Disk ") + Number + "  –  " + Model + "  –  " + Fmt.Bytes(Size) + "  –  " + KindName;
                 if (BusName.Length > 0 || Usb != null) s += ", " + InterfaceName;
                 if (Volumes.Count > 0) s += "  –  " + VolumeList;
                 if (IsSystem) s += L.T("  (systémový)", "  (system)");
+                else if (IsBoot) s += L.T("  (spouštěcí oddíl počítače)", "  (the computer's boot partition)");
                 return s;
             }
         }
@@ -127,7 +180,7 @@ namespace TotalDiskTest
         public override string ToString() { return Title; }
 
         /// <summary>Změní se, kdykoli se upřesní zobrazované údaje o disku.</summary>
-        public string Signature { get { return Title + "|" + Serial + "|" + Firmware; } }
+        public string Signature { get { return Title + "|" + Serial + "|" + Firmware + "|" + WriteCache; } }
 
         public static DiskInfo FromImage(string path)
         {
@@ -183,6 +236,34 @@ namespace TotalDiskTest
             return n < 0 ? null : Probe(n);
         }
 
+        /// <summary>
+        /// Windows 7 vracejí sériové číslo disku na portu IDE nebo SATA jako 40 znaků: 20 bajtů z odpovědi disku zapsaných
+        /// šestnáctkově, nulový bajt jako mezera a nula (" 0"). Znaky jsou v disku po dvojicích prohozené. Novější Windows
+        /// vracejí rovnou čitelný text, ten má nejvýš 20 znaků a zůstává beze změny.
+        /// </summary>
+        internal static string DecodeHexSerial(string s, int busType)
+        {
+            if (s == null || s.Length != 40 || (busType != 3 && busType != 11)) return s;
+            char[] c = new char[20];
+            for (int i = 0; i < 20; i++)
+            {
+                int hi = HexDigit(s[2 * i], true), lo = HexDigit(s[2 * i + 1], false);
+                if (hi < 0 || lo < 0) return s;
+                int b = hi * 16 + lo;
+                if (b != 0 && (b < 32 || b > 126)) return s;
+                c[i ^ 1] = b == 0 ? ' ' : (char)b;
+            }
+            return new string(c).Trim();
+        }
+
+        static int HexDigit(char ch, bool spaceIsZero)
+        {
+            if (ch >= '0' && ch <= '9') return ch - '0';
+            if (ch >= 'a' && ch <= 'f') return ch - 'a' + 10;
+            if (ch >= 'A' && ch <= 'F') return ch - 'A' + 10;
+            return spaceIsZero && ch == ' ' ? 0 : -1;
+        }
+
         static string Str(byte[] b, int off, int limit)
         {
             if (off <= 0 || off >= limit) return "";
@@ -217,8 +298,9 @@ namespace TotalDiskTest
                     else
                         d.Model = vendor + " " + productRaw.Trim();
                     d.Firmware = Str(o, BitConverter.ToInt32(o, 20), ret).Trim();
-                    d.Serial = Str(o, BitConverter.ToInt32(o, 24), ret).Trim();
                     d.BusType = BitConverter.ToInt32(o, 28);
+                    d.RemovableMedia = o[10] != 0;
+                    d.Serial = DecodeHexSerial(Str(o, BitConverter.ToInt32(o, 24), ret), d.BusType).Trim();
                     // Přes USB hlásí verzi firmwaru můstek v rámečku, ne disk. Skutečnou verzi doplní až čtení SMART.
                     if (d.BusType == 7) d.Firmware = "";
                 }
@@ -230,6 +312,9 @@ namespace TotalDiskTest
                 byte[] g = new byte[64];
                 if (Native.Ioctl(h, Native.IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, null, g, out ret) && ret >= 32)
                 {
+                    d.GeoCylinders = BitConverter.ToInt64(g, 0);
+                    d.GeoHeads = BitConverter.ToInt32(g, 12);
+                    d.GeoSectors = BitConverter.ToInt32(g, 16);
                     d.LogicalSector = BitConverter.ToInt32(g, 20);
                     d.Size = BitConverter.ToInt64(g, 24);
                 }
@@ -262,6 +347,31 @@ namespace TotalDiskTest
             }
         }
 
+        /// <summary>
+        /// Svazek, na kterém soubor programu opravdu leží, ve tvaru \\?\Volume{…}\. Samotné písmeno jednotky nestačí:
+        /// program může běžet z písmene vytvořeného příkazem SUBST, ze složky, do které je připojený jiný disk,
+        /// nebo přes odkaz na složku. Windows v těch případech vrátí skutečný svazek.
+        /// </summary>
+        static string ExeVolume()
+        {
+            try
+            {
+                using (SafeFileHandle h = Native.CreateFile(Application.ExecutablePath, 0, Native.FILE_SHARE_READ | Native.FILE_SHARE_WRITE | 4,
+                                                            IntPtr.Zero, Native.OPEN_EXISTING, 0, IntPtr.Zero))
+                {
+                    if (h.IsInvalid) return "";
+                    StringBuilder sb = new StringBuilder(1024);
+                    uint n = Native.GetFinalPathNameByHandle(h, sb, sb.Capacity, 1);     // 1 = VOLUME_NAME_GUID
+                    if (n == 0 || n >= sb.Capacity) return "";
+                    string p = sb.ToString();
+                    int end = p.IndexOf('}');
+                    if (p.StartsWith(@"\\?\Volume{", StringComparison.OrdinalIgnoreCase) && end > 0) return p.Substring(0, end + 1) + "\\";
+                }
+            }
+            catch (Exception) { }      // síťová cesta nebo starší systém: zůstane porovnání podle písmene jednotky
+            return "";
+        }
+
         /// <summary>Zjistí, které svazky (písmena jednotek) leží na kterém disku.</summary>
         public static void AssignVolumes(List<DiskInfo> disks)
         {
@@ -269,9 +379,10 @@ namespace TotalDiskTest
             {
                 d.Volumes = new List<VolumeInfo>();
                 d.IsSystem = false;
+                d.IsBoot = false;
                 d.HostsProgram = false;
             }
-            string sysRoot = "", exeRoot = "";
+            string sysRoot = "", exeRoot = "", exeVolume = ExeVolume();
             try { sysRoot = Path.GetPathRoot(Environment.SystemDirectory).ToUpperInvariant(); } catch (Exception) { }
             try { exeRoot = Path.GetPathRoot(Application.ExecutablePath).ToUpperInvariant(); } catch (Exception) { }
 
@@ -292,6 +403,7 @@ namespace TotalDiskTest
                         {
                             if (d.Number != num) continue;
                             d.Volumes.Add(v);
+                            if (exeVolume.Length > 0 && string.Equals(vol, exeVolume, StringComparison.OrdinalIgnoreCase)) d.HostsProgram = true;
                             foreach (string mp in v.MountPoints)
                             {
                                 string up = mp.ToUpperInvariant();
@@ -305,8 +417,27 @@ namespace TotalDiskTest
             }
             finally { Native.FindVolumeClose(find); }
 
+            // Oddíl, ze kterého počítač startuje (oddíl EFI nebo „Rezervováno systémem“), nemá písmeno a může ležet na jiném
+            // disku než Windows. Jeho smazáním by počítač přestal startovat, proto se na ten disk také nezapisuje.
+            foreach (int num in BootDisks())
+                foreach (DiskInfo d in disks)
+                    if (d.Number == num) d.IsBoot = true;
+
             foreach (DiskInfo d in disks)
                 d.Volumes.Sort(delegate(VolumeInfo a, VolumeInfo b) { return string.Compare(a.Label, b.Label, StringComparison.OrdinalIgnoreCase); });
+        }
+
+        /// <summary>Čísla disků, na kterých leží oddíl, ze kterého Windows nastartovaly (podle údaje SystemPartition v registru).</summary>
+        static List<int> BootDisks()
+        {
+            try
+            {
+                string dev = Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SYSTEM\Setup", "SystemPartition", null) as string;
+                if (dev != null && dev.StartsWith(@"\Device\", StringComparison.OrdinalIgnoreCase))
+                    return GetVolumeDisks(@"\\?\GLOBALROOT" + dev);
+            }
+            catch (Exception) { }
+            return new List<int>();
         }
 
         static List<string> GetMountPoints(string volume)
@@ -394,6 +525,17 @@ namespace TotalDiskTest
             return c != null && Same(d, c);
         }
 
+        /// <summary>
+        /// Je <paramref name="c"/> (disk z nově načteného seznamu) tímtéž diskem na tomtéž místě jako <paramref name="d"/>?
+        /// Podle toho se rozhoduje, jestli po novém načtení seznamu zůstanou v okně výsledky testu.
+        /// </summary>
+        public static bool SamePlace(DiskInfo d, DiskInfo c)
+        {
+            if (d.IsImageFile || c.IsImageFile)
+                return d.IsImageFile && c.IsImageFile && d.DevicePath == c.DevicePath && d.Size == c.Size;
+            return d.Number == c.Number && Same(d, c);
+        }
+
         /// <summary>Jde disk poznat podle sériového čísla? Bez něj se po odpojení nepokračuje v zápisu.</summary>
         public static bool HasSerial(DiskInfo d)
         {
@@ -441,6 +583,7 @@ namespace TotalDiskTest
             one.Add(disk);
             DiskEnumerator.AssignVolumes(one);
             if (disk.IsSystem) { error = L.T("Na tomto disku je systém Windows – test zápisu na něm nelze spustit.", "This disk holds Windows – a write test cannot be run on it."); return null; }
+            if (disk.IsBoot) { error = L.T("Z tohoto disku počítač startuje (je na něm spouštěcí oddíl) – test zápisu na něm nelze spustit.", "The computer starts from this disk (it holds the boot partition) – a write test cannot be run on it."); return null; }
             if (disk.HostsProgram) { error = L.T("Z tohoto disku je spuštěn tento program – test zápisu na něm nelze spustit.", "This program runs from this disk – a write test cannot be run on it."); return null; }
 
             DiskLock lk = new DiskLock();
@@ -473,6 +616,20 @@ namespace TotalDiskTest
                     error = L.T("Disk se nepodařilo otevřít pro zápis: ", "The disk could not be opened for writing: ") + Native.ErrorText(Marshal.GetLastWin32Error());
                     lk.Dispose();
                     return null;
+                }
+                if (disk.NoLba)
+                {
+                    // Conner CP-344 pod Windows 7 zapsal jen na válec, na kterém už měl hlavy (viz SurfaceTester.Run).
+                    // Smazání tabulky oddílů zapisuje do prvního sektoru disku, proto se ten sektor nejdřív přečte.
+                    int sector = Math.Max(512, disk.LogicalSector);
+                    IntPtr tmp = Native.VirtualAlloc(IntPtr.Zero, (UIntPtr)(uint)sector, Native.MEM_COMMIT | Native.MEM_RESERVE, Native.PAGE_READWRITE);
+                    if (tmp != IntPtr.Zero)
+                    {
+                        long np;
+                        int got;
+                        if (Native.SetFilePointerEx(hd, 0, out np, 0)) Native.ReadFile(hd, tmp, sector, out got, IntPtr.Zero);
+                        Native.VirtualFree(tmp, UIntPtr.Zero, Native.MEM_RELEASE);
+                    }
                 }
                 Native.Ioctl(hd, Native.IOCTL_DISK_DELETE_DRIVE_LAYOUT, null, null, out ret);
                 Native.Ioctl(hd, Native.IOCTL_DISK_UPDATE_PROPERTIES, null, null, out ret);

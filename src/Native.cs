@@ -8,6 +8,65 @@ using Microsoft.Win32.SafeHandles;
 namespace TotalDiskTest
 {
     /// <summary>Volání Windows API pro přímý přístup k diskům.</summary>
+    /// <summary>Průběh testu na tlačítku programu v hlavním panelu (Windows 7 a novější) a jeho zablikání po doběhnutí.</summary>
+    internal static class Taskbar
+    {
+        [ComImport, Guid("ea1afb91-9e28-4b86-90e9-9e9f8a5eefaf"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        interface ITaskbarList3
+        {
+            void HrInit();
+            void AddTab(IntPtr hwnd);
+            void DeleteTab(IntPtr hwnd);
+            void ActivateTab(IntPtr hwnd);
+            void SetActiveAlt(IntPtr hwnd);
+            void MarkFullscreenWindow(IntPtr hwnd, [MarshalAs(UnmanagedType.Bool)] bool fullscreen);
+            void SetProgressValue(IntPtr hwnd, ulong completed, ulong total);
+            void SetProgressState(IntPtr hwnd, int flags);
+        }
+
+        [ComImport, Guid("56fdf344-fd6d-11d0-958a-006097c9a090"), ClassInterface(ClassInterfaceType.None)]
+        class TaskbarList { }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct FLASHWINFO { public uint cbSize; public IntPtr hwnd; public uint dwFlags; public uint uCount; public uint dwTimeout; }
+
+        [DllImport("user32.dll")]
+        static extern bool FlashWindowEx(ref FLASHWINFO info);
+
+        static ITaskbarList3 list;
+        static bool failed;
+        static int lastState = -1, lastValue = -1;
+
+        /// <summary>Stav: 0 = bez ukazatele, 2 = běží (zeleně), 4 = běží a našly se chyby (červeně). Hodnota je 0 až 1000.</summary>
+        public static void Progress(IntPtr hwnd, int state, int value)
+        {
+            if (failed || (state == lastState && value == lastValue)) return;
+            try
+            {
+                if (list == null) { list = (ITaskbarList3)new TaskbarList(); list.HrInit(); }
+                if (state != lastState) list.SetProgressState(hwnd, state);
+                if (state != 0) list.SetProgressValue(hwnd, (ulong)Math.Max(0, Math.Min(1000, value)), 1000);
+                lastState = state; lastValue = value;
+            }
+            catch (Exception) { failed = true; }      // starší Windows nebo prostředí bez hlavního panelu: ukazatel se prostě nezobrazí
+        }
+
+        /// <summary>Tlačítko v hlavním panelu bliká, dokud se uživatel k oknu nevrátí. Je-li okno v popředí, nestane se nic.</summary>
+        public static void Flash(IntPtr hwnd)
+        {
+            try
+            {
+                FLASHWINFO f = new FLASHWINFO();
+                f.cbSize = (uint)Marshal.SizeOf(typeof(FLASHWINFO));
+                f.hwnd = hwnd;
+                f.dwFlags = 3 | 12;         // titulek i tlačítko, do návratu okna do popředí
+                f.uCount = uint.MaxValue;
+                FlashWindowEx(ref f);
+            }
+            catch (Exception) { }
+        }
+    }
+
     internal static class Native
     {
         public const uint GENERIC_READ = 0x80000000;
@@ -88,6 +147,9 @@ namespace TotalDiskTest
         public static extern UIntPtr RtlCompareMemory(IntPtr a, IntPtr b, UIntPtr count);
 
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        public static extern uint GetFinalPathNameByHandle(SafeFileHandle hFile, [Out] StringBuilder lpszFilePath, int cchFilePath, uint dwFlags);
+
+        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         public static extern IntPtr FindFirstVolume([Out] StringBuilder lpszVolumeName, int cchBufferLength);
 
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
@@ -146,6 +208,19 @@ namespace TotalDiskTest
         {
             Put32(b, o, (uint)v); Put32(b, o + 4, (uint)(v >> 32));
         }
+
+        /// <summary>Posune ukazatel o daný počet bajtů. Náhrada za IntPtr.Add, které .NET Framework 3.5 (varianta pro Windows 7) nemá.</summary>
+        public static IntPtr Add(IntPtr p, int offset)
+        {
+            return IntPtr.Size == 8 ? new IntPtr(p.ToInt64() + offset) : new IntPtr(p.ToInt32() + offset);
+        }
+
+        /// <summary>Vynuluje stopky a znovu je spustí. Náhrada za Stopwatch.Restart, které .NET Framework 3.5 nemá.</summary>
+        public static void Restart(System.Diagnostics.Stopwatch sw)
+        {
+            sw.Reset();
+            sw.Start();
+        }
     }
 
     /// <summary>
@@ -195,6 +270,8 @@ namespace TotalDiskTest
         public static string Speed(double bytesPerSecond)
         {
             double mb = bytesPerSecond / 1e6;
+            // Velmi pomalý disk (Conner CP-344 zapisoval 33 kB/s) by jinak ukazoval 0,0 MB/s.
+            if (bytesPerSecond > 0 && mb < 0.095) return (bytesPerSecond / 1e3).ToString(bytesPerSecond >= 950 ? "0" : "0.0") + " kB/s";
             return mb.ToString(mb >= 100 ? "0" : "0.0") + " MB/s";
         }
 
@@ -220,28 +297,5 @@ namespace TotalDiskTest
             }
             return sb.ToString();
         }
-    }
-
-    /// <summary>Barvy rozhraní.</summary>
-    internal static class Theme
-    {
-        public static readonly Color Back = Color.FromArgb(243, 245, 248);
-        public static readonly Color Card = Color.White;
-        public static readonly Color Border = Color.FromArgb(208, 214, 221);
-        public static readonly Color Grid = Color.FromArgb(232, 235, 239);
-        public static readonly Color Text = Color.FromArgb(32, 36, 42);
-        public static readonly Color Muted = Color.FromArgb(100, 108, 119);
-        public static readonly Color Good = Color.FromArgb(43, 150, 64);
-        public static readonly Color Warn = Color.FromArgb(214, 143, 0);
-        public static readonly Color Bad = Color.FromArgb(208, 44, 45);
-        public static readonly Color Gray = Color.FromArgb(134, 142, 150);
-        public static readonly Color Accent = Color.FromArgb(28, 126, 214);
-        public static readonly Color CellNone = Color.FromArgb(225, 229, 234);
-        public static readonly Color CellOk = Color.FromArgb(64, 192, 87);
-        public static readonly Color CellSlow = Color.FromArgb(250, 176, 5);
-        public static readonly Color CellBad = Color.FromArgb(224, 49, 49);
-        public static readonly Color CellNow = Color.FromArgb(28, 126, 214);
-        public static readonly Color RowWarn = Color.FromArgb(255, 244, 204);
-        public static readonly Color RowBad = Color.FromArgb(255, 221, 221);
     }
 }

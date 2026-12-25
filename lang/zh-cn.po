@@ -1,0 +1,2541 @@
+# 简体中文 translation of Total Disk Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: zh-cn\n"
+"X-Native-Name: 简体中文\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LegendControl.OnPaint
+msgid "not tested"
+msgstr "未测试"
+
+#: LegendControl.OnPaint
+msgid "OK"
+msgstr "正常"
+
+#: LegendControl.OnPaint
+msgid "slow response"
+msgstr "响应缓慢"
+
+#: LegendControl.OnPaint
+msgid "error"
+msgstr "错误"
+
+#: LegendControl.OnPaint
+msgid "being tested now"
+msgstr "正在测试"
+
+#: WriteConfirmDialog..ctor
+msgid "Write test – confirmation"
+msgstr "写入测试 – 确认"
+
+#: WriteConfirmDialog..ctor
+msgid "The write test erases all data on the disk"
+msgstr "写入测试会擦除磁盘上的所有数据"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nCapacity: "
+msgstr "\r\n容量: "
+
+#: WriteConfirmDialog..ctor
+msgid "   ·   serial number: "
+msgstr "   ·   序列号: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nVolumes on the disk: "
+msgstr "\r\n磁盘上的卷: "
+
+#: WriteConfirmDialog..ctor
+msgid "File: "
+msgstr "文件: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nSize: "
+msgstr "\r\n大小: "
+
+#: WriteConfirmDialog..ctor
+msgid "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "快速测试只覆盖分布在整个磁盘上的样本，但仍会删除所有分区和文件系统。磁盘上的数据将会丢失。"
+
+#: WriteConfirmDialog..ctor
+msgid "The retest overwrites only the blocks that were slow or bad in the previous test ("
+msgstr "重测只覆盖上次测试中的慢块和坏块 ("
+
+#: WriteConfirmDialog..ctor
+msgid "), but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr ")，但仍会删除所有分区和文件系统。磁盘上的数据将会丢失。"
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles the memory can take."
+msgstr "所有分区都将被删除，整个磁盘都将被覆盖。数据无法恢复。存储器可承受数百至数千次擦写，一次完整写入会消耗其中一次。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and, once the whole disk has been written, read back and compared. This also reveals a disk that reports more capacity than it has."
+msgstr "\r\n\r\n测试会写入随机数据，待整个磁盘写完后再读回并比较。这样也能识别虚报容量的磁盘。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and then read back and compared. Only the full test reliably checks that the disk really has the capacity it reports."
+msgstr "\r\n\r\n测试会写入随机数据，然后读回并比较。只有完整测试才能可靠地验证磁盘是否真的具有其报告的容量。"
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take."
+msgstr "所有分区都将被删除，整个磁盘都将被覆盖。数据无法恢复。SSD 可承受数百至数千次擦写，一次完整写入会消耗其中一次。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nOn an SSD, random data is written and then immediately read back and compared. Finally the whole disk is released with the TRIM command."
+msgstr "\r\n\r\n对于 SSD，测试会写入随机数据，并立即读回比较。最后使用 TRIM 命令释放整个磁盘。"
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered."
+msgstr "所有分区都将被删除，整个磁盘表面都将用零覆盖。数据无法恢复。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management."
+msgstr "\r\n\r\n测试后磁盘将为空。再次使用前，请在“磁盘管理”中将其初始化并格式化。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nThe read test runs first; the write test starts automatically after it."
+msgstr "\r\n\r\n先运行读取测试，完成后自动开始写入测试。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the whole written disk."
+msgstr "\r\n\r\n写入完成后会自动开始读取测试，读取整个已写入的磁盘。"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the written samples."
+msgstr "\r\n\r\n写入完成后会自动开始读取测试，读取已写入的样本。"
+
+#: WriteConfirmDialog..ctor
+msgid "I understand that all data on this disk will be permanently erased."
+msgstr "我明白，此磁盘上的所有数据都将被永久擦除。"
+
+#: WriteConfirmDialog..ctor
+msgid "Erase the disk and start the test"
+msgstr "擦除磁盘并开始测试"
+
+#: WriteConfirmDialog..ctor
+msgid "Cancel"
+msgstr "取消"
+
+#: VolumeInfo.get_Label
+msgid "(no letter)"
+msgstr "(无盘符)"
+
+#: DiskInfo.get_InterfaceName
+msgid "unknown"
+msgstr "未知"
+
+#: DiskInfo.get_BusName
+msgid "virtual"
+msgstr "虚拟"
+
+#: DiskInfo.get_BusName
+msgid "Storage Spaces"
+msgstr "存储空间"
+
+#: DiskInfo.get_KindName
+msgid "file"
+msgstr "文件"
+
+#: DiskInfo.get_KindName
+msgid "flash drive or card"
+msgstr "U 盘或存储卡"
+
+#: DiskInfo.get_KindName
+msgid "memory card"
+msgstr "存储卡"
+
+#: DiskInfo.get_KindName
+msgid "USB storage of unknown kind"
+msgstr "未知类型的 USB 存储设备"
+
+#: DiskInfo.get_KindName
+msgid " rpm"
+msgstr " 转/分"
+
+#: DiskInfo.get_VolumeList
+msgid "none"
+msgstr "无"
+
+#: DiskInfo.get_VolumeList
+msgid " without a letter"
+msgstr " 个无盘符"
+
+#: DiskInfo.get_Title
+msgid "  (system)"
+msgstr "  (系统)"
+
+#: DiskInfo.get_Title
+msgid "  (the computer's boot partition)"
+msgstr "  (计算机的启动分区)"
+
+#: DiskEnumerator.Probe
+msgid "Unknown disk"
+msgstr "未知磁盘"
+
+#: DiskPrep.PrepareForWrite
+msgid "This disk holds Windows – a write test cannot be run on it."
+msgstr "此磁盘上装有 Windows – 无法对其运行写入测试。"
+
+#: DiskPrep.PrepareForWrite
+msgid "The computer starts from this disk (it holds the boot partition) – a write test cannot be run on it."
+msgstr "计算机从此磁盘启动（启动分区位于其上） – 无法对其运行写入测试。"
+
+#: DiskPrep.PrepareForWrite
+msgid "This program runs from this disk – a write test cannot be run on it."
+msgstr "本程序正从此磁盘运行 – 无法对其运行写入测试。"
+
+#: DiskPrep.PrepareForWrite
+msgid "Volume "
+msgstr "卷 "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be opened: "
+msgstr " 无法打开: "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be dismounted (it is probably in use by the system): "
+msgstr " 无法卸载 (可能正被系统使用): "
+
+#: DiskPrep.PrepareForWrite
+msgid "The disk could not be opened for writing: "
+msgstr "无法打开磁盘进行写入: "
+
+#: App.get_Title
+msgid " – HDD and SSD health check"
+msgstr " – HDD 和 SSD 健康检测"
+
+#: MainForm.BuildUi
+msgid "Reload disks"
+msgstr "重新加载磁盘"
+
+#: MainForm.BuildUi
+msgid "Save report…"
+msgstr "保存报告…"
+
+#: MainForm.BuildUi
+msgid "temperature not available"
+msgstr "温度不可用"
+
+#: MainForm.BuildUi
+msgid "Surface test"
+msgstr "表面测试"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "日志"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "自由软件（MIT 许可证），不提供任何担保"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "下载更新"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "项目主页 (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "支持作者"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\n网址已复制到剪贴板。"
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "无法打开链接:\n"
+
+#: MainForm.BuildTestTab
+msgid "Quick – samples spread across the whole disk (minutes)"
+msgstr "快速 – 分布在整个磁盘上的样本（数分钟）"
+
+#: MainForm.BuildTestTab
+msgid "Full – entire surface (hours)"
+msgstr "完整 – 整个表面（数小时）"
+
+#: MainForm.BuildTestTab
+msgid "Test scope:"
+msgstr "测试范围:"
+
+#: MainForm.BuildTestTab
+msgid "▶  Read test"
+msgstr "▶  读取测试"
+
+#: MainForm.BuildTestTab
+msgid "▶  Write test"
+msgstr "▶  写入测试"
+
+#: MainForm.BuildTestTab
+msgid "▶  Both tests in sequence (read, then write)"
+msgstr "▶  依次运行两项测试（先读取，后写入）"
+
+#: MainForm.BuildTestTab
+msgid "■  Stop"
+msgstr "■  停止"
+
+#: MainForm.BuildTestTab
+msgid "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."
+msgstr "仅重新测试当前区块图所示测试中标记为慢块或坏块的区块。\r\n每个区块测试三次，以最差结果为准。"
+
+#: MainForm.BuildTestTab
+msgid "Show map:"
+msgstr "显示区块图:"
+
+#: MainForm.BuildTestTab
+msgid "read"
+msgstr "读取"
+
+#: MainForm.BuildTestTab
+msgid "write"
+msgstr "写入"
+
+#: MainForm.BuildTestTab
+msgid "the chart is drawn during the test"
+msgstr "测试期间将绘制图表"
+
+#: MainForm.BuildSmartTab
+msgid "Attribute"
+msgstr "属性"
+
+#: MainForm.BuildSmartTab
+msgid "Value"
+msgstr "当前值"
+
+#: MainForm.BuildSmartTab
+msgid "Worst"
+msgstr "最差值"
+
+#: MainForm.BuildSmartTab
+msgid "Thresh."
+msgstr "阈值"
+
+#: MainForm.BuildSmartTab
+msgid "Raw value"
+msgstr "原始值"
+
+#: MainForm.BuildSmartTab
+msgid "Status"
+msgstr "状态"
+
+#: MainForm.BuildSmartTab
+msgid "Value and Worst are the manufacturer's normalized scores – the higher, the better. When Value drops to Threshold, the disk itself reports a failure. "
+msgstr "“当前值”和“最差值”是制造商换算后的评分，越高越好。当“当前值”降至“阈值”时，即表示磁盘自身报告故障。 "
+
+#: MainForm.BuildSmartTab
+msgid "For hard disks the most important attributes are 05, C5 and C6: their raw value should be 0."
+msgstr "对于机械硬盘，最重要的属性是 05、C5 和 C6：它们的原始值应为 0。"
+
+#: MainForm.DisksScanned
+msgid "Disk disconnected: "
+msgstr "磁盘已断开: "
+
+#: MainForm.DisksScanned
+msgid "New disk connected: "
+msgstr "已连接新磁盘: "
+
+#: MainForm.SelectDisk
+msgid "Disk temperature"
+msgstr "磁盘温度"
+
+#: MainForm.SelectDisk
+msgid "Disk load"
+msgstr "磁盘负载"
+
+#: MainForm.SelectDisk
+msgid "Choose the scope and start a test."
+msgstr "请选择测试范围并开始测试。"
+
+#: MainForm.SelectDisk
+msgid "No disk was found."
+msgstr "未找到磁盘。"
+
+#: MainForm.UpdateInfo
+msgid "Test file: "
+msgstr "测试文件: "
+
+#: MainForm.UpdateInfo
+msgid "size "
+msgstr "大小 "
+
+#: MainForm.UpdateInfo
+msgid "Type: "
+msgstr "类型: "
+
+#: MainForm.UpdateInfo
+msgid "interface: "
+msgstr "接口: "
+
+#: MainForm.UpdateInfo
+msgid "capacity: "
+msgstr "容量: "
+
+#: MainForm.UpdateInfo
+msgid "serial number: "
+msgstr "序列号: "
+
+#: MainForm.UpdateInfo
+msgid "sector: "
+msgstr "扇区: "
+
+#: MainForm.UpdateInfo
+msgid " (physical "
+msgstr " (物理 "
+
+#: MainForm.UpdateInfo
+msgid "no"
+msgstr "否"
+
+#: MainForm.UpdateInfo
+msgid "yes"
+msgstr "是"
+
+#: MainForm.UpdateInfo
+msgid "volumes: "
+msgstr "卷: "
+
+#: MainForm.UpdateInfo
+msgid "shares its enclosure with: "
+msgstr "与以下磁盘共用硬盘盒: "
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program could not be started as administrator ("
+msgstr "⚠  程序无法以管理员身份启动 ("
+
+#: MainForm.UpdateInfo
+msgid "), so it cannot run surface tests or, for most disks, read SMART data. Copy it to a local disk and start it from there."
+msgstr ")，因此无法运行表面测试，也无法读取大多数磁盘的 SMART 数据。请将程序复制到本地磁盘，再从那里启动。"
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program is not running as administrator, so it cannot run surface tests or, for most disks, read SMART data. "
+msgstr "⚠  程序未以管理员身份运行，因此无法运行表面测试，也无法读取大多数磁盘的 SMART 数据。 "
+
+#: MainForm.UpdateInfo
+msgid "Close it, start it again and confirm the Windows permission prompt."
+msgstr "请关闭程序并重新启动，然后在 Windows 权限提示中选择允许。"
+
+#: MainForm.HoursText
+msgid " days)"
+msgstr " 天)"
+
+#: MainForm.WriteCacheWarning
+msgid "The disk has its write cache turned off, so it writes much more slowly than it reads and write tests will take longer. "
+msgstr "磁盘的写入缓存已关闭，因此写入速度远低于读取速度，写入测试耗时会更长。 "
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault: on USB it can be turned off by the default Windows policy \"Quick removal\". To turn it on, open Device Manager → the disk → Properties → Policies and choose \"Better performance\" with \"Enable write caching on the device\"; after that always remove the disk safely before unplugging it."
+msgstr "这是设置问题，不是故障：对于 USB 磁盘，Windows 的默认策略“快速删除”可能会将其关闭。要开启写入缓存，请打开“设备管理器”→ 该磁盘 →“属性”→“策略”，选择“更好的性能”并勾选“启用设备上的写入缓存”；此后拔出磁盘前，请务必先安全删除硬件。"
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault. To turn it on, open Device Manager → the disk → Properties → Policies and tick \"Enable write caching on the device\"."
+msgstr "这是设置问题，不是故障。要开启写入缓存，请打开“设备管理器”→ 该磁盘 →“属性”→“策略”，勾选“启用设备上的写入缓存”。"
+
+#: MainForm.UsbWarning
+msgid "The flash drive or card reader supports USB 3, but it is connected through the slower "
+msgstr "该 U 盘或读卡器支持 USB 3，但当前使用的连接较慢: "
+
+#: MainForm.UsbWarning
+msgid ". Plug it into a USB 3 port (usually blue) and the tests will run faster."
+msgstr "。请将其插入 USB 3 端口（通常为蓝色），测试会更快。"
+
+#: MainForm.UsbWarning
+msgid "The disk is connected through the slow interface "
+msgstr "磁盘当前通过慢速接口连接: "
+
+#: MainForm.UsbWarning
+msgid ", which in practice transfers only around "
+msgstr "，实际传输速度仅约 "
+
+#: MainForm.UsbWarning
+msgid ". The disk itself is usually faster, often several times, so the tests will take needlessly long"
+msgstr "。磁盘本身通常更快，往往快数倍，因此测试会花费不必要的长时间"
+
+#: MainForm.UsbWarning
+msgid " – a full read test about "
+msgstr " – 完整读取测试约需 "
+
+#: MainForm.UsbWarning
+msgid "The enclosure or adapter does support USB 3: plug it into a USB 3 port (usually blue) with a USB 3 cable."
+msgstr "该硬盘盒或转接器本身支持 USB 3：请使用 USB 3 数据线将其插入 USB 3 端口（通常为蓝色）。"
+
+#: MainForm.UsbWarning
+msgid "We recommend connecting through USB 3 (blue port, USB 3 enclosure and cable) or directly through SATA."
+msgstr "建议通过 USB 3（蓝色端口、USB 3 硬盘盒和数据线）连接，或直接通过 SATA 连接。"
+
+#: MainForm.NeighbourName
+msgid "disk "
+msgstr "磁盘 "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: "
+msgstr "磁盘温度: "
+
+#: MainForm.OnSmart
+msgid " °C over "
+msgstr " °C，监测时长 "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: not available"
+msgstr "磁盘温度: 不可用"
+
+#: MainForm.OnLoad
+msgid "Disk load: the disk is not connected right now"
+msgstr "磁盘负载: 磁盘当前未连接"
+
+#: MainForm.OnLoad
+msgid "Disk load: measuring…"
+msgstr "磁盘负载: 正在测量…"
+
+#: MainForm.OnLoad
+msgid "Disk load: not measured for a file"
+msgstr "磁盘负载: 不对文件进行测量"
+
+#: MainForm.OnLoad
+msgid "Disk load: "
+msgstr "磁盘负载: "
+
+#: MainForm.OnLoad
+msgid " %   (read "
+msgstr " %   (读取 "
+
+#: MainForm.OnLoad
+msgid ", write "
+msgstr "，写入 "
+
+#: MainForm.UpdateLifeTile
+msgid "SSD life remaining"
+msgstr "SSD 剩余寿命"
+
+#: MainForm.UpdateLifeTile
+msgid "loading…"
+msgstr "正在加载…"
+
+#: MainForm.UpdateLifeTile
+msgid "not known for this disk model"
+msgstr "此型号的剩余寿命未知"
+
+#: MainForm.UpdateLifeTile
+msgid "SMART is not available"
+msgstr "SMART 不可用"
+
+#: MainForm.UpdateLifeTile
+msgid "as reported by the disk"
+msgstr "由磁盘报告"
+
+#: MainForm.UpdateLifeTile
+msgid "total written "
+msgstr "总写入量 "
+
+#: MainForm.UpdateTiles
+msgid "Disk status (SMART)"
+msgstr "磁盘状态 (SMART)"
+
+#: MainForm.UpdateTiles
+msgid "Temperature"
+msgstr "温度"
+
+#: MainForm.UpdateTiles
+msgid "Power-on count"
+msgstr "通电次数"
+
+#: MainForm.UpdateTiles
+msgid "Power-on hours"
+msgstr "通电时间"
+
+#: MainForm.UpdateTiles
+msgid " more)"
+msgstr " 项)"
+
+#: MainForm.UpdateTiles
+msgid "SMART reports no problem"
+msgstr "SMART 未报告问题"
+
+#: MainForm.UpdateTiles
+msgid "normal"
+msgstr "正常"
+
+#: MainForm.UpdateTiles
+msgid "elevated"
+msgstr "偏高"
+
+#: MainForm.UpdateTiles
+msgid "too high – provide cooling"
+msgstr "过高 – 请加强散热"
+
+#: MainForm.UpdateTiles
+msgid "not available"
+msgstr "不可用"
+
+#: MainForm.UpdateTiles
+msgid "number of power-ups"
+msgstr "磁盘累计通电次数"
+
+#: MainForm.UpdateTiles
+msgid " days of continuous use"
+msgstr " 天连续运行"
+
+#: MainForm.UpdateTiles
+msgid " years of continuous use"
+msgstr " 年连续运行"
+
+#: MainForm.UpdateSmartList
+msgid "bad"
+msgstr "不良"
+
+#: MainForm.UpdateSmartList
+msgid "caution"
+msgstr "警告"
+
+#: MainForm.UpdateSmartList
+msgid "Loading SMART data…"
+msgstr "正在加载 SMART 数据…"
+
+#: MainForm.UpdateSmartList
+msgid "SMART data is not available: "
+msgstr "SMART 数据不可用: "
+
+#: MainForm.UpdateSmartList
+msgid "unknown reason"
+msgstr "原因未知"
+
+#: MainForm.UpdateSmartList
+msgid "Overall status: "
+msgstr "总体状态: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   data source: "
+msgstr "   ·   数据来源: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   refreshed every 5 s"
+msgstr "   ·   每 5 s 刷新一次"
+
+#: MainForm.UpdateButtons
+msgid "This disk holds Windows – it can only be tested by reading."
+msgstr "此磁盘上装有 Windows – 只能进行读取测试。"
+
+#: MainForm.UpdateButtons
+msgid "The computer starts from this disk (it holds the boot partition) – it can only be tested by reading."
+msgstr "计算机从此磁盘启动（启动分区位于其上） – 只能进行读取测试。"
+
+#: MainForm.UpdateButtons
+msgid "The program runs from this disk – it can only be tested by reading."
+msgstr "本程序正从此磁盘运行 – 只能进行读取测试。"
+
+#: MainForm.RetestText
+msgid "↻  Retest slow and bad blocks"
+msgstr "↻  重测慢块和坏块"
+
+#: MainForm.JudgeSpeed
+msgid "disk 9 (demo)"
+msgstr "磁盘 9 (演示)"
+
+#: MainForm.SmartSummary
+msgid "status "
+msgstr "状态 "
+
+#: MainForm.SmartSummary
+msgid "temperature "
+msgstr "温度 "
+
+#: MainForm.SmartSummary
+msgid "reallocated sectors"
+msgstr "重新分配的扇区"
+
+#: MainForm.SmartSummary
+msgid "pending sectors"
+msgstr "待映射的扇区"
+
+#: MainForm.SmartSummary
+msgid "uncorrectable sectors"
+msgstr "无法纠正的扇区"
+
+#: MainForm.CounterName
+msgid "uncorrectable errors"
+msgstr "无法纠正的错误"
+
+#: MainForm.CounterName
+msgid "data integrity errors"
+msgstr "数据完整性错误"
+
+#: MainForm.LogRunHeader
+msgid "The program is running with development switches ("
+msgstr "程序正在使用开发用开关运行 ("
+
+#: MainForm.LogRunHeader
+msgid "); the result may differ from a normal test."
+msgstr ")；结果可能与正常测试不同。"
+
+#: MainForm.ConfirmDiskInPlace
+msgid "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started."
+msgstr "所选磁盘已不在程序上次检测到的位置。它可能曾断开并重新连接，Windows 为其分配了不同的编号。因此测试未启动。"
+
+#: MainForm.ConfirmDiskInPlace
+msgid "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."
+msgstr "\r\n\r\n现在将重新加载磁盘列表。请确认所选磁盘正确，然后再次开始测试。"
+
+#: MainForm.StartRetest
+msgid "SMART before the test: "
+msgstr "测试前的 SMART: "
+
+#: MainForm.StartRetest
+msgid "There were more slow and bad blocks than the program remembers. The first "
+msgstr "慢块和坏块的数量超出了程序可记录的上限。将重测其中的前 "
+
+#: MainForm.StartRetest
+msgid " are tested again."
+msgstr " 个。"
+
+#: MainForm.StartRetest
+msgid "Started "
+msgstr "已开始: "
+
+#: MainForm.StartRetest
+msgid "blocks: "
+msgstr "区块: "
+
+#: MainForm.StartRetest
+msgid " (in the previous test slow: "
+msgstr " (上次测试中的慢块: "
+
+#: MainForm.StartRetest
+msgid ", bad: "
+msgstr "，坏块: "
+
+#: MainForm.StartRetest
+msgid "), "
+msgstr ")，共 "
+
+#: MainForm.StartRetest
+msgid " in total; each is tried "
+msgstr " – 每块测试 "
+
+#: MainForm.StartRetest
+msgid " times"
+msgstr " 次"
+
+#: MainForm.StartRetest
+msgid "; random data is written, then read back and compared"
+msgstr "；写入随机数据，然后读回并比较"
+
+#: MainForm.BothText
+msgid "▶  Both tests in sequence (write, then read)"
+msgstr "▶  依次运行两项测试（先写入，后读取）"
+
+#: MainForm.StartTest
+msgid "\r\n\r\nDo you want to start the full test anyway?"
+msgstr "\r\n\r\n仍要开始完整测试吗？"
+
+#: MainForm.StartTest
+msgid "Slow disk connection"
+msgstr "磁盘连接速度慢"
+
+#: MainForm.StartTest
+msgid "The disk has its write cache turned off, so writing will be much slower than reading."
+msgstr "磁盘的写入缓存已关闭，因此写入速度将远低于读取速度。"
+
+#: MainForm.BeginPhase
+msgid " – entire surface, "
+msgstr " – 整个表面， "
+
+#: MainForm.BeginPhase
+msgid " samples of "
+msgstr " 个样本，每个 "
+
+#: MainForm.BeginPhase
+msgid " (total "
+msgstr " (共 "
+
+#: MainForm.BeginPhase
+msgid "The disk is so small that a quick test would not be faster than a full one. The whole surface is tested instead."
+msgstr "磁盘容量太小，快速测试不会比完整测试更快。因此将改为测试整个表面。"
+
+#: MainForm.StopTest
+msgid "Stopping the test…"
+msgstr "正在停止测试…"
+
+#: MainForm.StatusLine
+msgid ":  block "
+msgstr ":  区块 "
+
+#: MainForm.StatusLine
+msgid " of "
+msgstr " / "
+
+#: MainForm.StatusLine
+msgid ", attempt "
+msgstr "，尝试 "
+
+#: MainForm.StatusLine
+msgid "   ·   position "
+msgstr "   ·   位置 "
+
+#: MainForm.StatusLine
+msgid "   ·   elapsed "
+msgstr "   ·   已用时间 "
+
+#: MainForm.StatusLine
+msgid "   ·   bad: "
+msgstr "   ·   坏块: "
+
+#: MainForm.StatusLine
+msgid "   ·   slow: "
+msgstr "   ·   慢块: "
+
+#: MainForm.StatusLine
+msgid "   ·   disconnections: "
+msgstr "   ·   断开次数: "
+
+#: MainForm.StatusLine
+msgid "   ·   remaining about "
+msgstr "   ·   剩余约 "
+
+#: MainForm.StatusLine
+msgid " + read-back check"
+msgstr " + 读回校验"
+
+#: MainForm.StatusLine
+msgid "   ·   bad blocks: "
+msgstr "   ·   坏块: "
+
+#: MainForm.StatusLine
+msgid "   ·   ⚠ the disk is clearly damaged, you can stop the test"
+msgstr "   ·   ⚠ 磁盘已明显损坏，可以停止测试"
+
+#: MainForm.OnUiTick
+msgid "The disk is clearly damaged (many slow or bad blocks). The full test keeps running, but you can stop it – the result is already clear."
+msgstr "磁盘已明显损坏（慢块或坏块很多）。完整测试仍在继续，但您可以停止 – 结果已经很明确。"
+
+#: MainForm.UpdateSpeedChart
+msgid "Speed along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr "磁盘各位置的速度 (MB/s) – 左侧为磁盘开头，右侧为末尾"
+
+#: MainForm.UpdateSpeedChart
+msgid "Write speed"
+msgstr "写入速度"
+
+#: MainForm.UpdateSpeedChart
+msgid "Read speed"
+msgstr "读取速度"
+
+#: MainForm.UpdateSpeedChart
+msgid " along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr " 随磁盘位置的变化 (MB/s) – 左侧为磁盘开头，右侧为末尾"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   average "
+msgstr "   ·   平均 "
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   dashed: reading, for comparison"
+msgstr "   ·   虚线: 读取速度，供对比"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   orange: slower than the disk can go"
+msgstr "   ·   橙色: 低于磁盘可达到的速度"
+
+#: MainForm.OnMapHover
+msgid "Blocks "
+msgstr "区块 "
+
+#: MainForm.OnMapHover
+msgid "Block "
+msgstr "区块 "
+
+#: MainForm.OnMapHover
+msgid ", OK"
+msgstr "，正常"
+
+#: MainForm.OnMapHover
+msgid ", slow response"
+msgstr "，响应缓慢"
+
+#: MainForm.OnMapHover
+msgid ", ERROR"
+msgstr "，错误"
+
+#: MainForm.OnMapHover
+msgid ", not tested"
+msgstr "，未测试"
+
+#: MainForm.OnMapHover
+msgid " (partly not tested)"
+msgstr " (部分未测试)"
+
+#: MainForm.DropNote
+msgid " In addition, the disk was disconnected and reconnected "
+msgstr " 此外，磁盘在测试期间断开并重新连接了 "
+
+#: MainForm.DropNote
+msgid " times during the test."
+msgstr " 次。"
+
+#: MainForm.DropNote
+msgid " time during the test."
+msgstr " 次。"
+
+#: MainForm.PhaseFinished
+msgid "  write error"
+msgstr "  写入错误"
+
+#: MainForm.PhaseFinished
+msgid "  read error"
+msgstr "  读取错误"
+
+#: MainForm.PhaseFinished
+msgid " at position "
+msgstr " 位置 "
+
+#: MainForm.PhaseFinished
+msgid ", length "
+msgstr "，长度 "
+
+#: MainForm.PhaseFinished
+msgid "  verification error"
+msgstr "  校验错误"
+
+#: MainForm.PhaseFinished
+msgid "the data read back does not match the data written"
+msgstr "读回的数据与写入的数据不一致"
+
+#: MainForm.PhaseFinished
+msgid "the written data cannot be read – "
+msgstr "无法读取已写入的数据 – "
+
+#: MainForm.PhaseFinished
+msgid "  … and "
+msgstr "  … 另有 "
+
+#: MainForm.PhaseFinished
+msgid " more errors"
+msgstr " 个错误"
+
+#: MainForm.PhaseFinished
+msgid " failed: "
+msgstr " 失败: "
+
+#: MainForm.PhaseFinished
+msgid " ended early at "
+msgstr " 提前结束，进度 "
+
+#: MainForm.PhaseFinished
+msgid " because the disk is clearly faulty"
+msgstr " (磁盘明显有故障)"
+
+#: MainForm.PhaseFinished
+msgid " aborted at "
+msgstr " 已中止，进度 "
+
+#: MainForm.PhaseFinished
+msgid " finished"
+msgstr " 已完成"
+
+#: MainForm.PhaseFinished
+msgid ", disconnections: "
+msgstr "，断开次数: "
+
+#: MainForm.PhaseFinished
+msgid " (positions: "
+msgstr " (位置: "
+
+#: MainForm.PhaseFinished
+msgid ", time "
+msgstr "，用时 "
+
+#: MainForm.PhaseFinished
+msgid " – bad blocks: "
+msgstr " – 坏块: "
+
+#: MainForm.PhaseFinished
+msgid ", slow blocks: "
+msgstr "，慢块: "
+
+#: MainForm.PhaseFinished
+msgid ", average speed "
+msgstr "，平均速度 "
+
+#: MainForm.PhaseFinished
+msgid "Read-back check: compared "
+msgstr "读回校验: 已比较 "
+
+#: MainForm.PhaseFinished
+msgid ", mismatches and read errors: "
+msgstr "，不一致和读取错误: "
+
+#: MainForm.PhaseFinished
+msgid "Speed: "
+msgstr "速度: "
+
+#: MainForm.PhaseFinished
+msgid "Empty space: "
+msgstr "空白区域: "
+
+#: MainForm.PhaseFinished
+msgid "SMART after the test: "
+msgstr "测试后的 SMART: "
+
+#: MainForm.PhaseFinished
+msgid "CAUTION: SMART data got worse during the test – "
+msgstr "警告: 测试期间 SMART 数据恶化 – "
+
+#: MainForm.PhaseFinished
+msgid "The read test was therefore not started."
+msgstr "因此未启动读取测试。"
+
+#: MainForm.PhaseFinished
+msgid "The write test was therefore not started."
+msgstr "因此未启动写入测试。"
+
+#: MainForm.PhaseFinished
+msgid "The read test was not started: the disk is no longer where the program last saw it."
+msgstr "未启动读取测试：磁盘已不在程序上次检测到的位置。"
+
+#: MainForm.PhaseFinished
+msgid "The write test was not started: the disk is no longer where the program last saw it."
+msgstr "未启动写入测试：磁盘已不在程序上次检测到的位置。"
+
+#: MainForm.RetestCounts
+msgid ", OK "
+msgstr "，正常 "
+
+#: MainForm.RetestCounts
+msgid ", slow "
+msgstr "，慢块 "
+
+#: MainForm.RetestCounts
+msgid ", bad "
+msgstr "，坏块 "
+
+#: MainForm.RetestCounts
+msgid ", not tried "
+msgstr "，未测试 "
+
+#: MainForm.ShowRetestVerdict
+msgid "Retest of slow and bad blocks ("
+msgstr "慢块和坏块重测 ("
+
+#: MainForm.ShowRetestVerdict
+msgid "The retest was aborted – "
+msgstr "重测已中止 – "
+
+#: MainForm.ShowRetestVerdict
+msgid "bad "
+msgstr "坏块 "
+
+#: MainForm.ShowRetestVerdict
+msgid ". The error repeats at the same place; the disk is not reliable."
+msgstr "。错误在同一位置重复出现，磁盘不可靠。"
+
+#: MainForm.ShowRetestVerdict
+msgid "slow again "
+msgstr "仍为慢块 "
+
+#: MainForm.ShowRetestVerdict
+msgid ", none bad. The slow response repeats at the same place, so the disk probably has a weak spot there. Keep an eye on SMART and keep important data backed up."
+msgstr "，无坏块。同一位置再次响应缓慢，说明磁盘在该处可能存在薄弱点。请留意 SMART，并备份重要数据。"
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed this time (each "
+msgstr "本次全部通过 (每块 "
+
+#: MainForm.ShowRetestVerdict
+msgid "), including those that reported an error before ("
+msgstr ")，包括之前报错的区块 ("
+
+#: MainForm.ShowRetestVerdict
+msgid "). A block that fails once and passes another time is unstable – do not rely on the disk and keep an eye on SMART."
+msgstr ")。时而失败、时而通过的区块是不稳定的 – 请勿依赖此磁盘，并留意 SMART。"
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed without delay this time (each "
+msgstr "本次全部通过且无延迟 (每块 "
+
+#: MainForm.ShowRetestVerdict
+msgid "). The slow response in the previous test was most likely a momentary delay, not a faulty spot on the disk."
+msgstr ")。上次测试中的响应缓慢很可能只是暂时延迟，而非磁盘存在缺陷。"
+
+#: MainForm.ShowVerdict
+msgid "bad blocks: "
+msgstr "坏块: "
+
+#: MainForm.ShowVerdict
+msgid ", slow: "
+msgstr "，慢块: "
+
+#: MainForm.ShowVerdict
+msgid " In addition, SMART data got worse during the test: "
+msgstr " 此外，测试期间 SMART 数据恶化: "
+
+#: MainForm.ShowVerdict
+msgid " The disk is faulty or badly connected (cable, enclosure, port)."
+msgstr " 磁盘有故障或连接不良（数据线、硬盘盒、端口）。"
+
+#: MainForm.ShowVerdict
+msgid " In addition, the disk status according to SMART is "
+msgstr " 此外，SMART 显示的磁盘状态为 "
+
+#: MainForm.ShowVerdict
+msgid " Do not store anything on such a disk."
+msgstr " 请勿在此磁盘上存储任何数据。"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk responds extremely slowly"
+msgstr "✖  磁盘响应极其缓慢"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk has too many unreadable places"
+msgstr "✖  磁盘上无法读取的位置过多"
+
+#: MainForm.ShowVerdict
+msgid "), so the test ended early."
+msgstr ")，因此测试提前结束。"
+
+#: MainForm.ShowVerdict
+msgid "The test was aborted."
+msgstr "测试已中止。"
+
+#: MainForm.ShowVerdict
+msgid " Until then it found errors ("
+msgstr " 中止前已发现错误 ("
+
+#: MainForm.ShowVerdict
+msgid "). The disk is not reliable."
+msgstr ")。磁盘不可靠。"
+
+#: MainForm.ShowVerdict
+msgid " Until then the disk responded very slowly ("
+msgstr " 中止前磁盘响应非常缓慢 ("
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples – to be sure, run the full test as well."
+msgstr " 快速测试只检查了样本 – 为确保可靠，请再运行完整测试。"
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples. Only the full write test makes sure the disk really has the capacity it reports."
+msgstr " 快速测试只检查了样本。只有完整写入测试才能确认磁盘真的具有其报告的容量。"
+
+#: MainForm.ShowVerdict
+msgid " Both tests in sequence (write, then read) check the whole surface, but the write erases the disk."
+msgstr " 依次运行两项测试（先写入，后读取）可检查整个表面，但写入会擦除磁盘上的所有数据。"
+
+#: MainForm.ShowVerdict
+msgid " The write test checks the whole disk, but it erases it."
+msgstr " 写入测试可检查整个磁盘，但会擦除其中的所有数据。"
+
+#: MainForm.ShowVerdict
+msgid "✖  The test found errors – "
+msgstr "✖  测试发现错误 – "
+
+#: MainForm.ShowVerdict
+msgid ". The disk is not reliable."
+msgstr "。磁盘不可靠。"
+
+#: MainForm.ShowVerdict
+msgid "✖  No errors, but the disk responds very slowly (slow blocks: "
+msgstr "✖  没有错误，但磁盘响应非常缓慢 (慢块: "
+
+#: MainForm.ShowVerdict
+msgid "⚠  The disk was disconnected and reconnected "
+msgstr "⚠  磁盘在测试期间断开并重新连接了 "
+
+#: MainForm.ShowVerdict
+msgid " times during the test. Every place passed without an error in the end"
+msgstr " 次。所有位置最终均无错误通过"
+
+#: MainForm.ShowVerdict
+msgid " time during the test. Every place passed without an error in the end"
+msgstr " 次。所有位置最终均无错误通过"
+
+#: MainForm.ShowVerdict
+msgid " (slow blocks: "
+msgstr " (慢块: "
+
+#: MainForm.ShowVerdict
+msgid ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection."
+msgstr "，但这样的测试不能视为正常通过。原因可能在于磁盘，也可能在于连接：数据线、硬盘盒、端口或同一硬盘盒中的另一块磁盘。请更换连接方式后重新测试。"
+
+#: MainForm.ShowVerdict
+msgid "⚠  No errors, but slow response (slow blocks: "
+msgstr "⚠  没有错误，但响应缓慢 (慢块: "
+
+#: MainForm.ShowVerdict
+msgid "). Keep an eye on SMART and repeat the test."
+msgstr ")。请留意 SMART 并重新测试。"
+
+#: MainForm.ShowVerdict
+msgid "). On flash drives and cards an occasional delay need not be a fault. Retest the slow blocks: if the same ones stay slow, the medium is weakening there."
+msgstr ")。U 盘和存储卡偶尔出现延迟不一定是故障。请重测慢块：如果仍是同样的区块缓慢，说明存储介质在这些位置正在老化。"
+
+#: MainForm.ShowVerdict
+msgid "; the test did not check it."
+msgstr "；测试并未检查这部分。"
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but SMART data got worse during it: "
+msgstr "⚠  测试未发现错误，但测试期间 SMART 数据恶化: "
+
+#: MainForm.ShowVerdict
+msgid ". Keep an eye on the disk and repeat the test."
+msgstr "。请留意此磁盘并重新测试。"
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but it did not check most "
+msgstr "⚠  测试未发现错误，但未能检查大部分 "
+
+#: MainForm.ShowVerdict
+msgid "of the disk"
+msgstr "的磁盘空间"
+
+#: MainForm.ShowVerdict
+msgid "of the sampled area"
+msgstr "的抽样区域"
+
+#: MainForm.ShowVerdict
+msgid ": "
+msgstr ": "
+
+#: MainForm.ShowVerdict
+msgid ": the whole disk was written and then read."
+msgstr "：整个磁盘已先写入，再读取。"
+
+#: MainForm.ShowVerdict
+msgid ": the samples were written and then read."
+msgstr "：样本已先写入，再读取。"
+
+#: MainForm.ShowVerdict
+msgid ", the written data was read back correctly."
+msgstr "，写入的数据已正确读回。"
+
+#: MainForm.ShowVerdict
+msgid " However, something held the test speed back; the log says what."
+msgstr " 不过，测试速度受到了限制；原因见日志。"
+
+#: MainForm.ShowVerdict
+msgid " However, the disk status according to SMART is "
+msgstr " 但是，SMART 显示的磁盘状态为 "
+
+#: MainForm.ShowVerdict
+msgid ". A clean test does not change that: do not rely on the disk and keep important data backed up."
+msgstr "。测试无错误并不改变这一点：请勿依赖此磁盘，并备份重要数据。"
+
+#: MainForm.ShowVerdict
+msgid "Test finished without errors"
+msgstr "测试完成，未发现错误"
+
+#: MainForm.ShowVerdict
+msgid " However, "
+msgstr " 但是， "
+
+#: MainForm.ShowVerdict
+msgid " In addition, "
+msgstr " 此外， "
+
+#: MainForm.FakeText
+msgid "The disk reports a false capacity: it claims "
+msgstr "磁盘报告的容量不真实: 标称 "
+
+#: MainForm.FakeText
+msgid ", but written data does not stay where it belongs."
+msgstr "，但写入的数据并未保存在应在的位置。"
+
+#: MainForm.FakeText
+msgid ", but it keeps data on only about "
+msgstr "，但实际能保存数据的容量仅约 "
+
+#: MainForm.FakeText
+msgid " At position "
+msgstr " 在位置 "
+
+#: MainForm.FakeText
+msgid " it returned the data the program had written at position "
+msgstr " 读回的数据，原本由程序写入到位置 "
+
+#: MainForm.FakeText
+msgid " (such places: "
+msgstr " (此类位置: "
+
+#: MainForm.FakeText
+msgid " From position "
+msgstr " 从位置 "
+
+#: MainForm.FakeText
+msgid " to the end of the disk the written data did not come back."
+msgstr " 到磁盘末尾，写入的数据均未能读回。"
+
+#: MainForm.SmartBadReason
+msgid " and more"
+msgstr " 等"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk normally returns without reading it"
+msgstr "磁盘通常不实际读取就直接返回结果"
+
+#: MainForm.EmptyPhrase
+msgid "that an SSD normally returns without reading its memory cells"
+msgstr "SSD 通常不读取存储单元就直接返回结果"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk answered for without reading its platters"
+msgstr "磁盘未读取盘片就返回了结果"
+
+#: MainForm.EmptyPhrase
+msgid " is empty space "
+msgstr " 是空白区域， "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "文本文件 (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "无法保存报告: "
+
+#: MainForm.OnClosing
+msgid "A disk test is running. Do you really want to stop it and close the program?"
+msgstr "磁盘测试正在运行。确定要停止测试并关闭程序吗？"
+
+#: MainForm.AutomationFailed
+msgid "AUTOMATIC START CANCELLED: "
+msgstr "自动启动已取消: "
+
+#: Native.ErrorText
+msgid " (code "
+msgstr " (代码 "
+
+#: Program.ReportCrash
+msgid "unknown error"
+msgstr "未知错误"
+
+#: Program.ReportCrash
+msgid "An unexpected error occurred in the program:"
+msgstr "程序发生意外错误:"
+
+#: Program.ReportCrash
+msgid "The program keeps running. If it behaves oddly, close it and start it again."
+msgstr "程序将继续运行。如果出现异常，请关闭后重新启动。"
+
+#: Program.ReportCrash
+msgid "The program will now close. A running test ends with it; nothing more will be written to the disk."
+msgstr "程序即将关闭。正在运行的测试也会随之结束；不会再向磁盘写入任何数据。"
+
+#: Program.ReportCrash
+msgid "Please report the error on the project page (the link is at the bottom of the program window)."
+msgstr "请在项目主页上报告此错误（链接位于程序窗口底部）。"
+
+#: Report.get_NotReported
+msgid "the program cannot tell for this disk model"
+msgstr "程序无法判断此型号的数据"
+
+#: Report.BuildAll
+msgid " – overview of all disks"
+msgstr " – 所有磁盘概览"
+
+#: Report.BuildAll
+msgid "Created: "
+msgstr "创建时间: "
+
+#: Report.BuildAll
+msgid "Administrator rights: "
+msgstr "管理员权限: "
+
+#: Report.BuildAll
+msgid "Load"
+msgstr "负载"
+
+#: Report.BuildAll
+msgid "could not be measured"
+msgstr "无法测量"
+
+#: Report.BuildOne
+msgid " – report"
+msgstr " – 报告"
+
+#: Report.AppendDisk
+msgid "Model"
+msgstr "型号"
+
+#: Report.AppendDisk
+msgid "Serial number"
+msgstr "序列号"
+
+#: Report.AppendDisk
+msgid "Firmware"
+msgstr "固件"
+
+#: Report.AppendDisk
+msgid "Type"
+msgstr "类型"
+
+#: Report.AppendDisk
+msgid "Interface"
+msgstr "接口"
+
+#: Report.AppendDisk
+msgid "  (SLOW – tests will take needlessly long)"
+msgstr "  (慢速 – 测试会花费不必要的长时间)"
+
+#: Report.AppendDisk
+msgid "Capacity"
+msgstr "容量"
+
+#: Report.AppendDisk
+msgid " bytes)"
+msgstr " 字节)"
+
+#: Report.AppendDisk
+msgid "Sector"
+msgstr "扇区"
+
+#: Report.AppendDisk
+msgid " B logical, "
+msgstr " B 逻辑， "
+
+#: Report.AppendDisk
+msgid " B physical"
+msgstr " B 物理"
+
+#: Report.AppendDisk
+msgid "Write cache"
+msgstr "写入缓存"
+
+#: Report.AppendDisk
+msgid "off – so the disk writes more slowly than it reads"
+msgstr "已关闭 – 因此磁盘的写入速度低于读取速度"
+
+#: Report.AppendDisk
+msgid "on"
+msgstr "已开启"
+
+#: Report.AppendDisk
+msgid "Volumes"
+msgstr "卷"
+
+#: Report.AppendDisk
+msgid "  (disk with the computer's boot partition)"
+msgstr "  (计算机启动分区所在磁盘)"
+
+#: Report.AppendDisk
+msgid "  (system disk)"
+msgstr "  (系统磁盘)"
+
+#: Report.AppendDisk
+msgid "Status (SMART)"
+msgstr "状态 (SMART)"
+
+#: Report.AppendDisk
+msgid "SMART source"
+msgstr "SMART 来源"
+
+#: Report.AppendDisk
+msgid "unavailable – "
+msgstr "不可用 – "
+
+#: Report.AppendDisk
+msgid "Life remaining"
+msgstr "剩余寿命"
+
+#: Report.AppendDisk
+msgid "Total written"
+msgstr "总写入量"
+
+#: Report.AppendDisk
+msgid "TRIM"
+msgstr "TRIM"
+
+#: Report.AppendDisk
+msgid "Value Worst   Thr  "
+msgstr "当前值 最差  阈值  "
+
+#: Report.AppendDisk
+msgid "  Status"
+msgstr "  状态"
+
+#: Report.AppendDisk
+msgid "BAD"
+msgstr "不良"
+
+#: Report.AppendDisk
+msgid "CAUTION"
+msgstr "警告"
+
+#: Report.AppendTest
+msgid "finished"
+msgstr "已完成"
+
+#: Report.AppendTest
+msgid "aborted"
+msgstr "已中止"
+
+#: Report.AppendTest
+msgid "ended early – the disk is clearly faulty ("
+msgstr "提前结束 – 磁盘明显有故障 ("
+
+#: Report.AppendTest
+msgid " tested blocks slow or bad)"
+msgstr " 个已测试区块为慢块或坏块)"
+
+#: Report.AppendTest
+msgid "failed: "
+msgstr "失败: "
+
+#: Report.AppendTest
+msgid "running"
+msgstr "正在运行"
+
+#: Report.AppendTest
+msgid "Started"
+msgstr "开始时间"
+
+#: Report.AppendTest
+msgid "Duration"
+msgstr "用时"
+
+#: Report.AppendTest
+msgid "Processed"
+msgstr "已处理"
+
+#: Report.AppendTest
+msgid "  (samples of "
+msgstr "  (样本 "
+
+#: Report.AppendTest
+msgid " at "
+msgstr " × "
+
+#: Report.AppendTest
+msgid " places on the disk)"
+msgstr " 个位置)"
+
+#: Report.AppendTest
+msgid "; skipped "
+msgstr "；已跳过 "
+
+#: Report.AppendTest
+msgid " after slow or bad places"
+msgstr " (位于慢块或坏块之后)"
+
+#: Report.AppendTest
+msgid "Average speed"
+msgstr "平均速度"
+
+#: Report.AppendTest
+msgid "Bad blocks"
+msgstr "坏块"
+
+#: Report.AppendTest
+msgid "Slow blocks"
+msgstr "慢块"
+
+#: Report.AppendTest
+msgid "Disconnections"
+msgstr "断开次数"
+
+#: Report.AppendTest
+msgid "Read-back check"
+msgstr "读回校验"
+
+#: Report.AppendTest
+msgid "compared "
+msgstr "已比较 "
+
+#: Report.AppendTest
+msgid ", average "
+msgstr "，平均 "
+
+#: Report.AppendTest
+msgid "False capacity"
+msgstr "虚假容量"
+
+#: Report.AppendTest
+msgid "Note"
+msgstr "备注"
+
+#: Report.AppendTest
+msgid "Speed"
+msgstr "速度"
+
+#: Report.AppendTest
+msgid "Empty space"
+msgstr "空白区域"
+
+#: Report.AppendRetest
+msgid " (slow and bad blocks only)"
+msgstr " (仅慢块和坏块)"
+
+#: Report.AppendRetest
+msgid "Blocks retested"
+msgstr "重测区块"
+
+#: Report.AppendRetest
+msgid "), each tried up to "
+msgstr ")，每块最多测试 "
+
+#: Report.AppendRetest
+msgid "Result"
+msgstr "结果"
+
+#: Report.AppendRetest
+msgid "OK "
+msgstr "正常 "
+
+#: Report.AppendRetest
+msgid "mismatches and read errors: "
+msgstr "不一致和读取错误: "
+
+#: SmartData.HealthText
+msgid "Good"
+msgstr "良好"
+
+#: SmartData.HealthText
+msgid "Caution"
+msgstr "警告"
+
+#: SmartData.HealthText
+msgid "Bad"
+msgstr "不良"
+
+#: SmartData.HealthText
+msgid "Unknown"
+msgstr "未知"
+
+#: SmartReader.Read
+msgid "A file has no SMART data."
+msgstr "文件没有 SMART 数据。"
+
+#: SmartReader.ReadCore
+msgid "The NVMe disk did not provide health data."
+msgstr "NVMe 磁盘未提供健康数据。"
+
+#: SmartReader.ReadCore
+msgid "Reading SMART requires running as administrator."
+msgstr "读取 SMART 需要以管理员身份运行。"
+
+#: SmartReader.ReadCore
+msgid "SMART data could not be read right now."
+msgstr "目前无法读取 SMART 数据。"
+
+#: SmartReader.NoSmartText
+msgid "The disk has no SMART function. Only a surface test can show its condition."
+msgstr "此磁盘没有 SMART 功能。只有表面测试才能反映其状况。"
+
+#: SmartReader.NoSmartText
+msgid "SMART is switched off on this disk. It is usually switched on in the BIOS setup."
+msgstr "此磁盘的 SMART 已关闭。通常可在 BIOS 设置中开启。"
+
+#: SmartReader.NoSmartText
+msgid "The disk or its USB adapter does not allow reading SMART."
+msgstr "此磁盘或其 USB 转接器不允许读取 SMART。"
+
+#: SmartReader.NoSmartText
+msgid "The disk is connected through a RAID controller (for example Intel RST) and its driver does not pass SMART data on to the program. The controller maker's tool shows the disk's condition."
+msgstr "磁盘通过 RAID 控制器（例如 Intel RST）连接，其驱动程序未将 SMART 数据传递给本程序。请使用控制器制造商的工具查看磁盘状况。"
+
+#: SmartReader.NoSmartText
+msgid "SAS disks have their own counterpart of SMART, which this program does not read."
+msgstr "SAS 磁盘有自己的一套类似 SMART 的机制，本程序不读取。"
+
+#: SmartReader.NoSmartText
+msgid "A virtual disk has no SMART data."
+msgstr "虚拟磁盘没有 SMART 数据。"
+
+#: SmartReader.NoSmartText
+msgid "The disk does not provide SMART data."
+msgstr "此磁盘不提供 SMART 数据。"
+
+#: SmartReader.FlashNoSmart
+msgid "Flash drives and memory cards do not provide SMART data. Only a surface test can show their condition."
+msgstr "U 盘和存储卡不提供 SMART 数据。只有表面测试才能反映其状况。"
+
+#: SmartReader.MethodName
+msgid "ATA (legacy interface)"
+msgstr "ATA (旧式接口)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 16)"
+msgstr "ATA over USB (SAT 16)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 12)"
+msgstr "ATA over USB (SAT 12)"
+
+#: SmartReader.ParseForTest
+msgid "test data"
+msgstr "测试数据"
+
+#: SmartReader.ParseAta
+msgid " below the manufacturer's threshold"
+msgstr " 低于制造商设定的阈值"
+
+#: SmartReader.ParseAta
+msgid "Number of times in its whole life that the disk reported a read error it could not correct: "
+msgstr "磁盘在整个使用期间报告无法纠正的读取错误的次数: "
+
+#: SmartReader.ParseAta
+msgid "The disk stores two numbers side by side here (the whole value is "
+msgstr "磁盘在此处并排存储了两个数值 (完整数值为 "
+
+#: SmartReader.ParseAta
+msgid "). The program takes the first of them as the number of errors, because the disk itself rates this attribute at "
+msgstr ")。程序取其中第一个作为错误数，因为磁盘自身对该属性的评分为 "
+
+#: SmartReader.ParseAta
+msgid " points out of 100, which does not fit so large a number of errors. "
+msgstr " 分（满分 100 分），与如此大的错误数不相符。 "
+
+#: SmartReader.ParseAta
+msgid "Uncorrectable errors are growing: "
+msgstr "无法纠正的错误正在增加: "
+
+#: SmartReader.ParseAta
+msgid "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."
+msgstr "自程序开始监测此磁盘以来，错误又有增加。这是损坏的迹象：请备份数据并准备更换磁盘。"
+
+#: SmartReader.ParseAta
+msgid "Repeated errors are a sign of damage: back up your data and plan a replacement."
+msgstr "反复出现错误是损坏的迹象：请备份数据并准备更换磁盘。"
+
+#: SmartReader.ParseAta
+msgid "Isolated uncorrectable errors: "
+msgstr "个别无法纠正的错误: "
+
+#: SmartReader.ParseAta
+msgid "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."
+msgstr "该计数器永不清零，因此这可能是很久以前的事件。个别错误不足以成为更换磁盘的理由，关键在于数值是否增长。请保留备份并运行一次完整读取测试。"
+
+#: SmartReader.ParseAta
+msgid "sectors read: "
+msgstr "已读取扇区: "
+
+#: SmartReader.ParseAta
+msgid "whole value: "
+msgstr "完整数值: "
+
+#: SmartReader.LifeNote
+msgid "Life remaining: "
+msgstr "剩余寿命: "
+
+#: SmartReader.LifeNote
+msgid "Only "
+msgstr "寿命仅剩 "
+
+#: SmartReader.LifeNote
+msgid " % of life left"
+msgstr " %"
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9"
+msgstr "属性 A9"
+
+#: SmartReader.InterpretSsd
+msgid "attribute "
+msgstr "属性 "
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9, agrees with the erase counts"
+msgstr "属性 A9，与擦除次数相符"
+
+#: SmartReader.ParseNvme
+msgid "Percentage Used value"
+msgstr "Percentage Used 值"
+
+#: SmartReader.ParseNvme
+msgid "spare capacity is running out"
+msgstr "备用空间即将耗尽"
+
+#: SmartReader.ParseNvme
+msgid "temperature out of limits"
+msgstr "温度超出限值"
+
+#: SmartReader.ParseNvme
+msgid "reduced reliability"
+msgstr "可靠性下降"
+
+#: SmartReader.ParseNvme
+msgid "disk is read-only"
+msgstr "磁盘处于只读状态"
+
+#: SmartReader.ParseNvme
+msgid "memory backup failed"
+msgstr "内存备份失败"
+
+#: SmartReader.ParseNvme
+msgid "Critical warning: "
+msgstr "严重警告: "
+
+#: SmartReader.ParseNvme
+msgid "Spare capacity below the threshold"
+msgstr "备用空间低于阈值"
+
+#: SmartReader.ParseNvme
+msgid "Number of times in its whole life that the disk could not read data back correctly: "
+msgstr "磁盘在整个使用期间未能正确读回数据的次数: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors are growing: "
+msgstr "数据完整性错误正在增加: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors: "
+msgstr "数据完整性错误: "
+
+#: SmartReader.ParseNvme
+msgid "Isolated data integrity errors: "
+msgstr "个别数据完整性错误: "
+
+#: SpeedJudge.PossibleCauses
+msgid "possible causes: "
+msgstr "可能的原因: "
+
+#: SpeedJudge.PossibleCauses
+msgid "a write cache that is turned off, "
+msgstr "写入缓存已关闭， "
+
+#: SpeedJudge.PossibleCauses
+msgid "shingled recording (SMR) or another program working with the disk"
+msgstr "叠瓦式磁记录 (SMR) 或其他程序正在使用磁盘"
+
+#: SpeedJudge.UsbLimit
+msgid " is slow"
+msgstr " 速度较慢"
+
+#: SpeedJudge.UsbLimit
+msgid " carries only around "
+msgstr " 的传输速度仅约 "
+
+#: SpeedJudge.Judge
+msgid "the connection through "
+msgstr "所用连接 "
+
+#: SpeedJudge.Judge
+msgid "in the same enclosure "
+msgstr "同一硬盘盒中的 "
+
+#: SpeedJudge.Judge
+msgid " is working at the same time and both disks share one chip"
+msgstr " 也在同时工作，两块磁盘共用一个芯片"
+
+#: SpeedJudge.Judge
+msgid "writing runs at "
+msgstr "此处的写入速度为读取速度的 "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place"
+msgstr " %"
+
+#: SpeedJudge.Judge
+msgid "the disk has its write cache turned off"
+msgstr "磁盘的写入缓存已关闭"
+
+#: SpeedJudge.Judge
+msgid "The speed is most likely limited by the connection: "
+msgstr "速度很可能受连接限制: "
+
+#: SpeedJudge.Judge
+msgid "Slower than the disk can go: "
+msgstr "低于磁盘可达到的速度: "
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing runs at "
+msgstr "速度正常: 此处的写入速度为读取速度的 "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place."
+msgstr " %。"
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing is as fast as reading here."
+msgstr "速度正常：此处的写入速度与读取速度相同。"
+
+#: TestResult.get_SpeedText
+msgid "On average, writing ran at "
+msgstr "在磁盘的相同位置，写入速度平均为读取速度的 "
+
+#: TestResult.get_SpeedText
+msgid " % of the read speed in the same places on the disk."
+msgstr " %。"
+
+#: TestResult.get_SpeedText
+msgid "Writing was as fast as reading in the same places on the disk."
+msgstr "在磁盘的相同位置，写入速度与读取速度相同。"
+
+#: TestResult.get_SpeedText
+msgid "The test speed was most likely limited by the slow USB port (in "
+msgstr "测试速度很可能受慢速 USB 端口限制 (占已测试区块的 "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested)."
+msgstr " %)。"
+
+#: TestResult.get_SpeedText
+msgid "The test ran slower than the disk can go in "
+msgstr "测试速度低于磁盘可达到速度的区块，占已测试区块的 "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested."
+msgstr " %。"
+
+#: TestResult.get_SpeedText
+msgid "The disk was connected through a slow USB port."
+msgstr "磁盘通过慢速 USB 端口连接。"
+
+#: TestResult.get_SpeedText
+msgid "In the same enclosure, "
+msgstr "同一硬盘盒中的 "
+
+#: TestResult.get_SpeedText
+msgid "another disk"
+msgstr "另一块磁盘"
+
+#: TestResult.get_SpeedText
+msgid " was working at the same time; both disks share one chip."
+msgstr " 当时也在工作；两块磁盘共用一个芯片。"
+
+#: TestResult.get_SpeedText
+msgid "The disk has its write cache turned off."
+msgstr "磁盘的写入缓存已关闭。"
+
+#: TestResult.get_EmptyText
+msgid "of the data read was all zeros. "
+msgstr "的已读数据全为零。 "
+
+#: TestResult.get_EmptyText
+msgid "A disk that supports TRIM normally returns such places without reading them, so the test did not check them."
+msgstr "支持 TRIM 的磁盘通常不实际读取就直接返回这些位置的结果，因此测试并未检查它们。"
+
+#: TestResult.get_EmptyText
+msgid "Whether the disk really read them could not be measured."
+msgstr "无法测定磁盘是否真的读取了这些位置。"
+
+#: TestResult.get_EmptyText
+msgid "Response of the disk in these places: "
+msgstr "磁盘在这些位置的响应时间: "
+
+#: TestResult.get_EmptyText
+msgid ", in places with data: "
+msgstr "，在有数据的位置: "
+
+#: TestResult.get_EmptyText
+msgid "The disk really read them."
+msgstr "磁盘确实读取了这些位置。"
+
+#: TestResult.get_EmptyText
+msgid "The disk returned them without reading its platters, so the test did not check them."
+msgstr "磁盘未读取盘片就返回了结果，因此测试并未检查这些位置。"
+
+#: TestResult.get_DropoutPlaces
+msgid " and "
+msgstr " 和 "
+
+#: TestResult.get_Title
+msgid "Write retest"
+msgstr "写入重测"
+
+#: TestResult.get_Title
+msgid "Read retest"
+msgstr "读取重测"
+
+#: TestResult.get_Title
+msgid "Quick write test"
+msgstr "快速写入测试"
+
+#: TestResult.get_Title
+msgid "Quick read test"
+msgstr "快速读取测试"
+
+#: TestResult.get_Title
+msgid "Full write test"
+msgstr "完整写入测试"
+
+#: TestResult.get_Title
+msgid "Full read test"
+msgstr "完整读取测试"
+
+#: SurfaceTester.Run
+msgid "The disk is no longer where the program last saw it: it was disconnected, or Windows gave it a different number. The test did not start and nothing was written to any disk."
+msgstr "磁盘已不在程序上次检测到的位置：它已断开，或 Windows 为其分配了不同的编号。测试未启动，也未向任何磁盘写入数据。"
+
+#: SurfaceTester.Run
+msgid "dismounting volumes and preparing the disk…"
+msgstr "正在卸载卷并准备磁盘…"
+
+#: SurfaceTester.Run
+msgid "The disk could not be opened: "
+msgstr "无法打开磁盘: "
+
+#: SurfaceTester.Run
+msgid "Access to the disk was denied. The program must run as administrator."
+msgstr "对磁盘的访问被拒绝。程序必须以管理员身份运行。"
+
+#: SurfaceTester.Run
+msgid "Out of memory."
+msgstr "内存不足。"
+
+#: SurfaceTester.Run
+msgid "A disk this old may not manage a write for which it has to move its heads. Before each write the program therefore briefly reads the start of the track it writes to, so that the heads move during the read."
+msgstr "如此老旧的磁盘可能无法完成需要移动磁头的写入。因此，程序在每次写入前会先短暂读取目标磁道的开头，使磁头在读取时完成移动。"
+
+#: SurfaceTester.Run
+msgid " Windows does not give the track size, so the place of the write itself is read."
+msgstr " Windows 未提供磁道大小，因此直接读取写入位置本身。"
+
+#: SurfaceTester.Run
+msgid " Disk geometry according to Windows (cylinders/heads/sectors per track): "
+msgstr " Windows 报告的磁盘几何参数（柱面/磁头/每磁道扇区数）: "
+
+#: SurfaceTester.Run
+msgid "waiting for Windows to finish working with the disk after preparing it…"
+msgstr "正在等待 Windows 在磁盘准备完成后结束对磁盘的操作…"
+
+#: SurfaceTester.Run
+msgid "preparing random data…"
+msgstr "正在准备随机数据…"
+
+#: SurfaceTester.Run
+msgid "verifying the written data by reading it back…"
+msgstr "正在读回并校验已写入的数据…"
+
+#: SurfaceTester.Run
+msgid "At some places the write did not succeed at first and the program repeated it after a short pause (repeats: "
+msgstr "某些位置的写入首次未成功，程序在短暂停顿后进行了重试 (重试次数: "
+
+#: SurfaceTester.Run
+msgid "; most attempts for one place that was written: "
+msgstr "；单个位置写入成功前的最多尝试次数: "
+
+#: SurfaceTester.Run
+msgid "finishing the write…"
+msgstr "正在完成写入…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk predates LBA addressing. Disks this old may not handle large requests, so the test works in pieces of "
+msgstr "此磁盘早于 LBA 寻址时代。如此老旧的磁盘可能无法处理较大的请求，因此测试每次处理的数据量为 "
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk cannot handle requests of "
+msgstr "磁盘无法处理的请求大小: "
+
+#: SurfaceTester.CheckRequestSize
+msgid " (found during the previous test). The test therefore works in pieces of "
+msgstr " (在上次测试中发现)。因此测试每次处理的数据量为 "
+
+#: SurfaceTester.CheckRequestSize
+msgid "checking how large requests the disk can handle (this can take several minutes on a very old disk)…"
+msgstr "正在检查磁盘能处理多大的请求（对于非常老旧的磁盘，可能需要几分钟）…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "A stretch of "
+msgstr "磁盘开头 "
+
+#: SurfaceTester.CheckRequestSize
+msgid " at the start of the disk could not be read in one request ("
+msgstr " 的区域无法通过单次请求读取 ("
+
+#: SurfaceTester.CheckRequestSize
+msgid "), but in pieces of "
+msgstr ")，但按每次 "
+
+#: SurfaceTester.CheckRequestSize
+msgid " all of it was read. Some very old disks behave this way. The test therefore works in smaller pieces."
+msgstr " 分次读取时全部成功。某些非常老旧的磁盘会出现这种情况。因此测试将以较小的数据量分次进行。"
+
+#: SurfaceTester.WarmUp
+msgid "waking the disk…"
+msgstr "正在唤醒磁盘…"
+
+#: SurfaceTester.MeasureReference
+msgid "measuring the read speed for comparison…"
+msgstr "正在测量用于对比的读取速度…"
+
+#: SurfaceTester.MeasureReference
+msgid "Read speed for comparison with writing: "
+msgstr "用于与写入对比的读取速度: "
+
+#: SurfaceTester.MeasureReference
+msgid " at the start of the disk, "
+msgstr " (磁盘开头)， "
+
+#: SurfaceTester.MeasureReference
+msgid " at the end."
+msgstr " (磁盘末尾)。"
+
+#: SurfaceTester.FinishSsd
+msgid "The disk does not report TRIM support, so its blocks were not released after the test."
+msgstr "磁盘未报告支持 TRIM，因此测试后未释放其数据块。"
+
+#: SurfaceTester.FinishSsd
+msgid "zeroing the start and end of the disk…"
+msgstr "正在将磁盘的开头和末尾清零…"
+
+#: SurfaceTester.TrimAll
+msgid "releasing SSD blocks with TRIM – "
+msgstr "正在使用 TRIM 释放 SSD 数据块 – "
+
+#: SurfaceTester.TrimAll
+msgid "The TRIM command failed after the test ("
+msgstr "测试后 TRIM 命令执行失败 ("
+
+#: SurfaceTester.TrimAll
+msgid "). The disk is usable; the blocks will be released when it is formatted."
+msgstr ")。磁盘仍可使用；格式化时会释放这些数据块。"
+
+#: SurfaceTester.TrimAll
+msgid "After the test the whole disk was released with the TRIM command."
+msgstr "测试后已使用 TRIM 命令释放整个磁盘。"
+
+#: SurfaceTester.DoChunk
+msgid "The disk stopped responding (a long run of instant errors) at position "
+msgstr "磁盘停止响应（连续出现大量即时错误），位置 "
+
+#: SurfaceTester.DoChunk
+msgid ". Last error: "
+msgstr "。最后一个错误: "
+
+#: SurfaceTester.JudgeEmpty
+msgid "checking whether the disk really read the empty areas…"
+msgstr "正在检查磁盘是否真的读取了空白区域…"
+
+#: SurfaceTester.VerifyChunk
+msgid "verifying the written data by reading it back – "
+msgstr "正在读回并校验已写入的数据 – "
+
+#: SurfaceTester.WriteWithSeek
+msgid "  the write at position "
+msgstr "  位置 "
+
+#: SurfaceTester.WriteWithSeek
+msgid " succeeded only on attempt "
+msgstr " 的写入重试后成功，总尝试次数: "
+
+#: SurfaceTester.WriteWithSeek
+msgid "."
+msgstr "。"
+
+#: SurfaceTester.Transfer
+msgid "The place where the disk was disconnected ("
+msgstr "磁盘断开时所处的位置 ("
+
+#: SurfaceTester.Transfer
+msgid ") was read successfully after the disk returned."
+msgstr ") 在磁盘恢复连接后已成功读取。"
+
+#: SurfaceTester.Transfer
+msgid ") was written successfully after the disk returned."
+msgstr ") 在磁盘恢复连接后已成功写入。"
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected "
+msgstr "磁盘在测试期间断开了 "
+
+#: SurfaceTester.Reconnect
+msgid " times during the test, most recently at position "
+msgstr " 次，最近一次的位置为 "
+
+#: SurfaceTester.Reconnect
+msgid ". The test therefore ended."
+msgstr "。因此测试已结束。"
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected at position "
+msgstr "磁盘已断开，位置 "
+
+#: SurfaceTester.Reconnect
+msgid ". Waiting for it to return, at most "
+msgstr "。正在等待其恢复连接，最多 "
+
+#: SurfaceTester.Reconnect
+msgid " and did not return within "
+msgstr " – 未恢复连接，等待时间 "
+
+#: SurfaceTester.Reconnect
+msgid " s ("
+msgstr " s ("
+
+#: SurfaceTester.Reconnect
+msgid "the disk was disconnected, waiting for it to return ("
+msgstr "磁盘已断开，正在等待其恢复连接 (剩余"
+
+#: SurfaceTester.Reconnect
+msgid " s left)…"
+msgstr " s)…"
+
+#: SurfaceTester.Reconnect
+msgid " (now as Disk "
+msgstr " (现为磁盘 "
+
+#: SurfaceTester.Reconnect
+msgid "The disk returned after "
+msgstr "磁盘已恢复连接，用时 "
+
+#: SurfaceTester.Reconnect
+msgid " s"
+msgstr " s"
+
+#: SurfaceTester.Reconnect
+msgid "; the test continues."
+msgstr "；测试继续。"
+
+#: SurfaceTester.TryReattach
+msgid "Several disks with the same identification are connected now, so the tested one cannot be told apart safely. The test therefore does not continue."
+msgstr "当前连接了多个标识相同的磁盘，无法可靠地分辨哪一个是正在测试的磁盘。因此测试不再继续。"
+
+#: SurfaceTester.TryReattach
+msgid "The disk reports no serial number by which it could be recognised safely after it returns. The write test therefore does not continue."
+msgstr "磁盘未报告序列号，恢复连接后无法可靠地识别。因此写入测试不再继续。"
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, the program did not find the data that was on it before the disconnection, so it cannot be sure this is the same disk. The test therefore does not continue."
+msgstr "磁盘恢复连接后，程序未找到断开前磁盘上的数据，因此无法确定这是同一块磁盘。因此测试不再继续。"
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, it could not be prepared for writing again: "
+msgstr "磁盘恢复连接后，无法再次为写入做好准备: "
+
+#: SurfaceTester.FatalText
+msgid "Windows did not allow writing to the disk (access denied). A volume on the disk could not be dismounted."
+msgstr "Windows 不允许写入磁盘（访问被拒绝）。磁盘上的某个卷无法卸载。"
+
+#: SurfaceTester.FatalText
+msgid "The disk is write-protected."
+msgstr "磁盘处于写保护状态。"
+
+#: SurfaceTester.FatalText
+msgid "The disk was disconnected or stopped responding during the test: "
+msgstr "磁盘在测试期间断开或停止响应: "
+
+#: SurfaceTester.FatalText
+msgid "The test cannot continue: "
+msgstr "测试无法继续: "
+
+#: UsbLink.get_Name
+msgid "USB 1.x (1.5 Mb/s)"
+msgstr "USB 1.x (1.5 Mb/s)"
+
+#: UsbLink.get_Name
+msgid "USB 3.1/3.2 (10 Gb/s or more)"
+msgstr "USB 3.1/3.2 (10 Gb/s 或更高)"
+
+#: MainForm.StartAutomation
+msgid "Automatic writing to a real disk requires the --erase-serial parameter."
+msgstr "向真实磁盘自动写入需要 --erase-serial 参数。"
+
+#: MainForm.StartAutomation
+msgid "The disk's SMART data could not be read, so the serial number cannot be verified."
+msgstr "无法读取磁盘的 SMART 数据，因此无法验证序列号。"
+
+#: MainForm.StartAutomation
+msgid "The serial number of the selected disk ("
+msgstr "所选磁盘的序列号 ("
+
+#: MainForm.StartAutomation
+msgid ") does not match the one given ("
+msgstr ") 与指定的序列号 ("
+
+#: MainForm.StartAutomation
+msgid "). Nothing was written."
+msgstr ") 不符。未写入任何数据。"
+
+#: MainForm.StartAutomation
+msgid "The test could not be started."
+msgstr "无法启动测试。"
+
+#: DiskInfo.get_Title
+msgid "Disk "
+msgstr "磁盘 "
+
+#: MainForm.BuildUi
+msgid "Disk:"
+msgstr "磁盘:"
+
+#: MainForm.ShowDisk
+msgid "firmware: "
+msgstr "固件: "
+
+#: SmartHelp.Realloc
+msgid "Places the disk could no longer use and has replaced with spare ones. A healthy disk has 0. A number that keeps growing means the disk is wearing out: back up your data and plan a replacement."
+msgstr "磁盘已无法使用、并用备用区域替换的位置数量。健康的磁盘为 0。如果数值持续增长，说明磁盘正在老化：请备份数据并准备更换磁盘。"
+
+#: SmartHelp.Pending
+msgid "Places the disk could not read and has set aside. The next write to them either repairs them or replaces them with spare ones. Anything above 0 means that some data may be unreadable; a full write test shows whether the places recover."
+msgstr "磁盘无法读取并已做标记的位置数量。下次写入时，这些位置要么被修复，要么被备用区域替换。只要大于 0，就说明部分数据可能无法读取；运行一次完整写入测试可以看出这些位置能否恢复。"
+
+#: SmartHelp.OfflineBad
+msgid "Unreadable places the disk found during its own background check. They may mean lost data; a full write test shows whether they recover."
+msgstr "磁盘在自身的后台检查中发现的无法读取的位置。这可能意味着数据丢失；运行一次完整写入测试可以看出它们能否恢复。"
+
+#: SmartHelp.Uncorrectable
+msgid "How many times the disk failed to read or write data even with its own error correction. The counter never goes back down, so a small number may be years old. A number that grows is a bad sign."
+msgstr "磁盘即使使用了自身的纠错功能，仍未能读取或写入数据的次数。该计数器永不减小，因此较小的数值可能是多年前留下的。数值增长则是不好的迹象。"
+
+#: SmartHelp.Crc
+msgid "Errors on the way between the disk and the computer, not on the disk itself. The usual cause is a poor or loose cable, enclosure or port. The counter never resets; if it keeps growing, replace the cable."
+msgstr "磁盘与电脑之间传输时发生的错误，并非磁盘本身的错误。常见原因是数据线、硬盘盒或端口质量不佳或松动。该计数器永不清零；如果数值持续增长，请更换数据线。"
+
+#: SmartHelp.MakerFigure
+msgid "Every maker counts this figure in its own way and a large raw number is often normal, on Seagate disks for example. Only the Value and Threshold columns matter here."
+msgstr "各厂商对这一数据的计算方式不同，原始值很大往往是正常的，例如 Seagate 磁盘。这里只需看“当前值”和“阈值”两列。"
+
+#: SmartHelp.Unknown
+msgid "The maker does not publish what this number means. Only the Value and Threshold columns matter here."
+msgstr "厂商没有公开这个数值的含义。这里只需看“当前值”和“阈值”两列。"
+
+#: SmartHelp.Hours
+msgid "How long the disk has been switched on in its whole life. It tells you how old the disk is, not how healthy."
+msgstr "磁盘自开始使用以来的累计通电时间。它反映磁盘的使用年限，而不是健康状况。"
+
+#: SmartHelp.Cycles
+msgid "How many times the disk has been switched on or started spinning."
+msgstr "磁盘通电或开始旋转的次数。"
+
+#: SmartHelp.SpinRetry
+msgid "How many times the disk needed more than one attempt to get its platters up to speed. Anything above 0 points to a worn motor or a weak power supply."
+msgstr "磁盘需要不止一次尝试才能让盘片达到正常转速的次数。只要大于 0，就说明电机可能磨损或电源供电不足。"
+
+#: SmartHelp.Parking
+msgid "How many times the heads have parked. Disks are built for hundreds of thousands of such cycles, so a high number alone is not a fault."
+msgstr "磁头归位停放的次数。磁盘的设计可承受数十万次这样的循环，因此仅仅数值大并不代表有故障。"
+
+#: SmartHelp.PowerLoss
+msgid "How many times the disk lost power without being shut down properly. It is not a fault of the disk, but data being written at that moment can be lost."
+msgstr "磁盘未经正常关机就断电的次数。这不是磁盘的故障，但断电时正在写入的数据可能会丢失。"
+
+#: SmartHelp.Temperature
+msgid "The temperature of the disk now. Long-term heat shortens a disk's life; good airflow around the disk helps."
+msgstr "磁盘当前的温度。长期高温会缩短磁盘寿命；保持磁盘周围通风良好会有帮助。"
+
+#: SmartHelp.Life
+msgid "How much of the life in writes that the SSD was designed for is used up or left. An SSD usually keeps working past the end of it, but then it should be replaced."
+msgstr "SSD 的设计写入寿命已消耗或剩余多少。超过这一寿命后，SSD 通常仍能继续工作，但应当更换。"
+
+#: SmartHelp.Cells
+msgid "Memory cells that have failed, or the spare ones that stand in for them. A few failures over the years are normal. A number that grows quickly, or a reserve that is running out, means the SSD is wearing out."
+msgstr "已失效的存储单元，或用来替代它们的备用单元。多年使用中出现少量失效是正常的。如果数值快速增长，或备用单元即将耗尽，说明 SSD 正在老化。"
+
+#: SmartHelp.Totals
+msgid "How much the disk has read or written in its whole life. It is a measure of use, not of health."
+msgstr "磁盘自开始使用以来读取或写入的数据总量。它反映使用量，而不是健康状况。"
+
+#: SmartHelp.Timeout
+msgid "Commands the disk did not finish in time. The cause is often a cable or the power supply; together with other errors it points to the disk itself."
+msgstr "磁盘未能按时完成的命令。原因往往是数据线或电源；如果同时还有其他错误，则说明问题出在磁盘本身。"
+
+#: SmartHelp.EndToEnd
+msgid "Data that got damaged inside the disk on its way to or from the platters. Anything above 0 is a serious fault of the disk."
+msgstr "数据在写入盘片或从盘片读出的途中，在磁盘内部发生的损坏。只要大于 0，就说明磁盘有严重故障。"
+
+#: SmartHelp.Shocks
+msgid "Shocks or falls the disk registered while it was running."
+msgstr "磁盘在运行时记录到的冲击或跌落。"
+
+#: SmartHelp.CriticalWarning
+msgid "Warnings the SSD raises about itself: little spare capacity, overheating, lost reliability, read-only mode or a failed backup of its memory. Any warning is a reason to back up at once."
+msgstr "SSD 针对自身状态发出的警告：备用空间不足、过热、可靠性下降、只读模式或内存备份失败。出现任何警告都应立即备份数据。"
+
+#: SmartHelp.ErrorLog
+msgid "How many entries the SSD has in its error log. Many of them are harmless, such as a command the SSD does not support, so the number alone says little."
+msgstr "SSD 错误日志中的条目数量。其中许多是无害的，例如 SSD 不支持的命令，因此仅凭数值说明不了什么。"
+
+#: MainForm.BuildSmartTab
+msgid "Click a row to see what it means."
+msgstr "单击某一行可查看该数值的含义。"
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "窗口外观：浅色、深色或跟随系统"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "跟随系统"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "浅色"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "深色"
+
+#: SelfTest
+msgid "Stop"
+msgstr "停止"
+
+#: SelfTest
+msgid "Stops the self-test that is running on the disk."
+msgstr "停止磁盘上正在运行的自检。"
+
+#: SelfTest
+msgid "Disk self-test: "
+msgstr "磁盘自检: "
+
+#: SelfTest
+msgid "Disk self-test"
+msgstr "磁盘自检"
+
+#: SelfTest
+msgid "Short"
+msgstr "短测试"
+
+#: SelfTest
+msgid "Short (about {0})"
+msgstr "短测试 (约 {0})"
+
+#: SelfTest
+msgid "Extended"
+msgstr "扩展测试"
+
+#: SelfTest
+msgid "Extended (about {0})"
+msgstr "扩展测试 (约 {0})"
+
+#: SelfTest
+msgid "electronics"
+msgstr "电子部件"
+
+#: SelfTest
+msgid "the disk's mechanics"
+msgstr "磁盘的机械部件"
+
+#: SelfTest
+msgid "reading data"
+msgstr "数据读取"
+
+#: SelfTest
+msgid "the disk shows signs of a knock or a fall"
+msgstr "磁盘有受过撞击或摔落的迹象"
+
+#: SelfTest
+msgid "controller memory"
+msgstr "控制器内存"
+
+#: SelfTest
+msgid "SMART data"
+msgstr "SMART 数据"
+
+#: SelfTest
+msgid "memory backup"
+msgstr "内存备份"
+
+#: SelfTest
+msgid "the disk's internal records"
+msgstr "磁盘的内部记录"
+
+#: SelfTest
+msgid "remaining life"
+msgstr "剩余寿命"
+
+#: SelfTest
+msgid "the disk did not say which part"
+msgstr "磁盘未说明是哪个部分"
+
+#: SelfTest
+msgid "This disk or its adapter offers no self-test."
+msgstr "此磁盘或其转接器不提供自检功能。"
+
+#: SelfTest
+msgid "Test running: {0} % done."
+msgstr "测试进行中: 已完成 {0} %。"
+
+#: SelfTest
+msgid "Extended test running: {0} % done."
+msgstr "扩展测试进行中: 已完成 {0} %。"
+
+#: SelfTest
+msgid "Short test running: {0} % done."
+msgstr "短测试进行中: 已完成 {0} %。"
+
+#: SelfTest
+msgid "The disk has no test on record."
+msgstr "磁盘上没有测试记录。"
+
+#: SelfTest
+msgid "Results of earlier tests cannot be read from this disk."
+msgstr "无法从此磁盘读取以前的测试结果。"
+
+#: SelfTest
+msgid "Last test: "
+msgstr "上次测试: "
+
+#: SelfTest
+msgid "Last extended test: "
+msgstr "上次扩展测试: "
+
+#: SelfTest
+msgid "Last short test: "
+msgstr "上次短测试: "
+
+#: SelfTest
+msgid "no errors"
+msgstr "无错误"
+
+#: SelfTest
+msgid "stopped before it finished"
+msgstr "在完成前被停止"
+
+#: SelfTest
+msgid "interrupted by a power-off or a reset"
+msgstr "因断电或复位而中断"
+
+#: SelfTest
+msgid "the disk could not finish it"
+msgstr "磁盘无法完成测试"
+
+#: SelfTest
+msgid "FAILED – {0}"
+msgstr "失败 – {0}"
+
+#: SelfTest
+msgid "within the last power-on hour"
+msgstr "在最近 1 个通电小时内"
+
+#: SelfTest
+msgid "{0} power-on hours ago"
+msgstr "{0} 个通电小时之前"
+
+#: SelfTest
+msgid "First unreadable place: sector {0}."
+msgstr "第一个无法读取的位置: 扇区 {0}。"
+
+#: SelfTest
+msgid "The disk runs the self-test itself, with its own electronics, and stores the result in its own memory. The short test checks the electronics, the mechanics and a small part of the surface. The extended test reads the whole surface. The data on the disk is not changed. The test runs inside the disk: you can close the program, but switching the computer off interrupts the test. Do not run it together with a surface test, they would only slow each other down."
+msgstr "自检由磁盘用自身的电子部件完成，结果保存在磁盘自己的存储器中。短测试检查电子部件、机械部件和一小部分盘面。扩展测试读取整个盘面。磁盘上的数据不会被更改。测试在磁盘内部运行：可以关闭本程序，但关闭计算机会中断测试。请勿与表面测试同时运行，否则两者只会互相拖慢。"
+
+#: SelfTest
+msgid "The disk or its adapter refused the command."
+msgstr "磁盘或其转接器拒绝了该命令。"
+
+#: SelfTest
+msgid "The disk refused the command. For NVMe disks Windows allows it only from version 10 1903."
+msgstr "磁盘拒绝了该命令。对于 NVMe 磁盘，Windows 从版本 10 1903 起才允许使用该命令。"
+
+#: SelfTest
+msgid "The test could not be started. "
+msgstr "无法启动测试。 "
+
+#: SelfTest
+msgid "The test could not be stopped. "
+msgstr "无法停止测试。 "
+
+#: SelfTest
+msgid "test stopped."
+msgstr "测试已停止。"
+
+#: SelfTest
+msgid "extended test started. It runs inside the disk, the data is not changed."
+msgstr "扩展测试已开始。测试在磁盘内部运行，数据不会被更改。"
+
+#: SelfTest
+msgid "short test started. It runs inside the disk, the data is not changed."
+msgstr "短测试已开始。测试在磁盘内部运行，数据不会被更改。"
+
+#: SelfTest
+msgid "Windows allows the next self-test of an NVMe disk only about ten minutes after the previous one. Try again in a while."
+msgstr "Windows 要求两次 NVMe 磁盘自检之间间隔约十分钟。请稍后再试。"
+
+#: SurfaceTest
+msgid " Geometry according to the disk itself (cylinders/heads/sectors per track): "
+msgstr " 磁盘自身报告的几何参数（柱面/磁头/每磁道扇区数）: "

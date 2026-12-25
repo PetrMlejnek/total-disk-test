@@ -1,0 +1,2541 @@
+# Slovenčina translation of Total Disk Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: sk\n"
+"X-Native-Name: Slovenčina\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LegendControl.OnPaint
+msgid "not tested"
+msgstr "netestované"
+
+#: LegendControl.OnPaint
+msgid "OK"
+msgstr "v poriadku"
+
+#: LegendControl.OnPaint
+msgid "slow response"
+msgstr "pomalá odozva"
+
+#: LegendControl.OnPaint
+msgid "error"
+msgstr "chyba"
+
+#: LegendControl.OnPaint
+msgid "being tested now"
+msgstr "práve sa testuje"
+
+#: WriteConfirmDialog..ctor
+msgid "Write test – confirmation"
+msgstr "Test zápisu – potvrdenie"
+
+#: WriteConfirmDialog..ctor
+msgid "The write test erases all data on the disk"
+msgstr "Test zápisu vymaže všetky údaje na disku"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nCapacity: "
+msgstr "\r\nKapacita: "
+
+#: WriteConfirmDialog..ctor
+msgid "   ·   serial number: "
+msgstr "   ·   sériové číslo: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nVolumes on the disk: "
+msgstr "\r\nZväzky na disku: "
+
+#: WriteConfirmDialog..ctor
+msgid "File: "
+msgstr "Súbor: "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nSize: "
+msgstr "\r\nVeľkosť: "
+
+#: WriteConfirmDialog..ctor
+msgid "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "Rýchly test prepíše len vzorky rozložené po celom disku, no aj tak zruší všetky oblasti a systém súborov. Údaje na disku sa stratia."
+
+#: WriteConfirmDialog..ctor
+msgid "The retest overwrites only the blocks that were slow or bad in the previous test ("
+msgstr "Opakovaný test prepíše len bloky, ktoré boli pri predchádzajúcom teste pomalé alebo chybné ("
+
+#: WriteConfirmDialog..ctor
+msgid "), but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "), no aj tak zruší všetky oblasti a systém súborov. Údaje na disku sa stratia."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles the memory can take."
+msgstr "Všetky oblasti sa zrušia a celý disk sa prepíše. Údaje sa nebudú dať obnoviť. Úplný zápis spotrebuje jeden z niekoľkých stoviek až tisícov prepisovacích cyklov, ktoré pamäť vydrží."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and, once the whole disk has been written, read back and compared. This also reveals a disk that reports more capacity than it has."
+msgstr "\r\n\r\nZapisujú sa náhodné údaje, ktoré sa po zapísaní celého disku prečítajú a porovnajú. Tak sa odhalí aj disk, ktorý uvádza väčšiu kapacitu, než v skutočnosti má."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and then read back and compared. Only the full test reliably checks that the disk really has the capacity it reports."
+msgstr "\r\n\r\nZapisujú sa náhodné údaje, ktoré sa potom prečítajú a porovnajú. Či má disk naozaj uvádzanú kapacitu, spoľahlivo overí až úplný test."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take."
+msgstr "Všetky oblasti sa zrušia a celý disk sa prepíše. Údaje sa nebudú dať obnoviť. Úplný zápis spotrebuje jeden z niekoľkých stoviek až tisícov prepisovacích cyklov, ktoré SSD vydrží."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nOn an SSD, random data is written and then immediately read back and compared. Finally the whole disk is released with the TRIM command."
+msgstr "\r\n\r\nNa SSD sa zapisujú náhodné údaje, ktoré sa hneď potom prečítajú a porovnajú. Nakoniec sa celý disk uvoľní príkazom TRIM."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered."
+msgstr "Všetky oblasti sa zrušia a celý povrch disku sa prepíše nulami. Údaje sa nebudú dať obnoviť."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management."
+msgstr "\r\n\r\nPo teste bude disk prázdny. Pred ďalším použitím ho inicializujte a naformátujte v Správe diskov."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nThe read test runs first; the write test starts automatically after it."
+msgstr "\r\n\r\nNajprv prebehne test čítania, test zápisu sa po ňom spustí automaticky."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the whole written disk."
+msgstr "\r\n\r\nPo zápise sa automaticky spustí test čítania, ktorý celý zapísaný disk prečíta."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the written samples."
+msgstr "\r\n\r\nPo zápise sa automaticky spustí test čítania, ktorý zapísané vzorky prečíta."
+
+#: WriteConfirmDialog..ctor
+msgid "I understand that all data on this disk will be permanently erased."
+msgstr "Rozumiem, že všetky údaje na tomto disku sa natrvalo vymažú."
+
+#: WriteConfirmDialog..ctor
+msgid "Erase the disk and start the test"
+msgstr "Vymazať disk a spustiť test"
+
+#: WriteConfirmDialog..ctor
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: VolumeInfo.get_Label
+msgid "(no letter)"
+msgstr "(bez písmena)"
+
+#: DiskInfo.get_InterfaceName
+msgid "unknown"
+msgstr "neznáme"
+
+#: DiskInfo.get_BusName
+msgid "virtual"
+msgstr "virtuálny"
+
+#: DiskInfo.get_BusName
+msgid "Storage Spaces"
+msgstr "Priestory úložiska"
+
+#: DiskInfo.get_KindName
+msgid "file"
+msgstr "súbor"
+
+#: DiskInfo.get_KindName
+msgid "flash drive or card"
+msgstr "flash disk alebo karta"
+
+#: DiskInfo.get_KindName
+msgid "memory card"
+msgstr "pamäťová karta"
+
+#: DiskInfo.get_KindName
+msgid "USB storage of unknown kind"
+msgstr "úložisko USB neznámeho druhu"
+
+#: DiskInfo.get_KindName
+msgid " rpm"
+msgstr " ot./min"
+
+#: DiskInfo.get_VolumeList
+msgid "none"
+msgstr "žiadne"
+
+#: DiskInfo.get_VolumeList
+msgid " without a letter"
+msgstr " bez písmena"
+
+#: DiskInfo.get_Title
+msgid "  (system)"
+msgstr "  (systémový)"
+
+#: DiskInfo.get_Title
+msgid "  (the computer's boot partition)"
+msgstr "  (spúšťacia oblasť počítača)"
+
+#: DiskEnumerator.Probe
+msgid "Unknown disk"
+msgstr "Neznámy disk"
+
+#: DiskPrep.PrepareForWrite
+msgid "This disk holds Windows – a write test cannot be run on it."
+msgstr "Na tomto disku je systém Windows – test zápisu na ňom nemožno spustiť."
+
+#: DiskPrep.PrepareForWrite
+msgid "The computer starts from this disk (it holds the boot partition) – a write test cannot be run on it."
+msgstr "Počítač sa spúšťa z tohto disku (je na ňom spúšťacia oblasť) – test zápisu na ňom nemožno spustiť."
+
+#: DiskPrep.PrepareForWrite
+msgid "This program runs from this disk – a write test cannot be run on it."
+msgstr "Tento program je spustený z tohto disku – test zápisu na ňom nemožno spustiť."
+
+#: DiskPrep.PrepareForWrite
+msgid "Volume "
+msgstr "Zväzok "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be opened: "
+msgstr " sa nepodarilo otvoriť: "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be dismounted (it is probably in use by the system): "
+msgstr " sa nepodarilo odpojiť (pravdepodobne ho používa systém): "
+
+#: DiskPrep.PrepareForWrite
+msgid "The disk could not be opened for writing: "
+msgstr "Disk sa nepodarilo otvoriť na zápis: "
+
+#: App.get_Title
+msgid " – HDD and SSD health check"
+msgstr " – kontrola diskov HDD a SSD"
+
+#: MainForm.BuildUi
+msgid "Reload disks"
+msgstr "Znova načítať disky"
+
+#: MainForm.BuildUi
+msgid "Save report…"
+msgstr "Uložiť správu…"
+
+#: MainForm.BuildUi
+msgid "temperature not available"
+msgstr "teplota nie je k dispozícii"
+
+#: MainForm.BuildUi
+msgid "Surface test"
+msgstr "Test povrchu"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "Protokol"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "slobodný softvér (licencia MIT), bez záruky"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "Aktualizácie na stiahnutie"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "Stránka projektu (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "Podporiť autora"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nAdresa sa skopírovala do schránky."
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "Odkaz sa nepodarilo otvoriť:\n"
+
+#: MainForm.BuildTestTab
+msgid "Quick – samples spread across the whole disk (minutes)"
+msgstr "Rýchly – vzorky rozložené po celom disku (minúty)"
+
+#: MainForm.BuildTestTab
+msgid "Full – entire surface (hours)"
+msgstr "Úplný – celý povrch (hodiny)"
+
+#: MainForm.BuildTestTab
+msgid "Test scope:"
+msgstr "Rozsah testu:"
+
+#: MainForm.BuildTestTab
+msgid "▶  Read test"
+msgstr "▶  Test čítania"
+
+#: MainForm.BuildTestTab
+msgid "▶  Write test"
+msgstr "▶  Test zápisu"
+
+#: MainForm.BuildTestTab
+msgid "▶  Both tests in sequence (read, then write)"
+msgstr "▶  Oba testy za sebou (čítanie, potom zápis)"
+
+#: MainForm.BuildTestTab
+msgid "■  Stop"
+msgstr "■  Zastaviť"
+
+#: MainForm.BuildTestTab
+msgid "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."
+msgstr "Znova otestuje len bloky, ktoré test zobrazený v mape označil ako pomalé alebo chybné.\r\nKaždý blok vyskúša trikrát a počíta sa najhorší výsledok."
+
+#: MainForm.BuildTestTab
+msgid "Show map:"
+msgstr "Zobraziť mapu:"
+
+#: MainForm.BuildTestTab
+msgid "read"
+msgstr "čítania"
+
+#: MainForm.BuildTestTab
+msgid "write"
+msgstr "zápisu"
+
+#: MainForm.BuildTestTab
+msgid "the chart is drawn during the test"
+msgstr "graf sa vykreslí počas testu"
+
+#: MainForm.BuildSmartTab
+msgid "Attribute"
+msgstr "Atribút"
+
+#: MainForm.BuildSmartTab
+msgid "Value"
+msgstr "Hodnota"
+
+#: MainForm.BuildSmartTab
+msgid "Worst"
+msgstr "Najhoršia"
+
+#: MainForm.BuildSmartTab
+msgid "Thresh."
+msgstr "Prah"
+
+#: MainForm.BuildSmartTab
+msgid "Raw value"
+msgstr "Nameraný údaj"
+
+#: MainForm.BuildSmartTab
+msgid "Status"
+msgstr "Stav"
+
+#: MainForm.BuildSmartTab
+msgid "Value and Worst are the manufacturer's normalized scores – the higher, the better. When Value drops to Threshold, the disk itself reports a failure. "
+msgstr "Hodnota a Najhoršia sú prepočítané body výrobcu – čím vyššie, tým lepšie. Ak Hodnota klesne na Prah, disk sám hlási zlyhanie. "
+
+#: MainForm.BuildSmartTab
+msgid "For hard disks the most important attributes are 05, C5 and C6: their raw value should be 0."
+msgstr "Pri pevných diskoch (HDD) sú najdôležitejšie atribúty 05, C5 a C6: ich nameraný údaj má byť 0."
+
+#: MainForm.DisksScanned
+msgid "Disk disconnected: "
+msgstr "Disk odpojený: "
+
+#: MainForm.DisksScanned
+msgid "New disk connected: "
+msgstr "Pripojený nový disk: "
+
+#: MainForm.SelectDisk
+msgid "Disk temperature"
+msgstr "Teplota disku"
+
+#: MainForm.SelectDisk
+msgid "Disk load"
+msgstr "Vyťaženie disku"
+
+#: MainForm.SelectDisk
+msgid "Choose the scope and start a test."
+msgstr "Vyberte rozsah a spustite test."
+
+#: MainForm.SelectDisk
+msgid "No disk was found."
+msgstr "Nenašiel sa žiadny disk."
+
+#: MainForm.UpdateInfo
+msgid "Test file: "
+msgstr "Testovací súbor: "
+
+#: MainForm.UpdateInfo
+msgid "size "
+msgstr "veľkosť "
+
+#: MainForm.UpdateInfo
+msgid "Type: "
+msgstr "Typ: "
+
+#: MainForm.UpdateInfo
+msgid "interface: "
+msgstr "rozhranie: "
+
+#: MainForm.UpdateInfo
+msgid "capacity: "
+msgstr "kapacita: "
+
+#: MainForm.UpdateInfo
+msgid "serial number: "
+msgstr "sériové číslo: "
+
+#: MainForm.UpdateInfo
+msgid "sector: "
+msgstr "sektor: "
+
+#: MainForm.UpdateInfo
+msgid " (physical "
+msgstr " (fyzicky "
+
+#: MainForm.UpdateInfo
+msgid "no"
+msgstr "nie"
+
+#: MainForm.UpdateInfo
+msgid "yes"
+msgstr "áno"
+
+#: MainForm.UpdateInfo
+msgid "volumes: "
+msgstr "zväzky: "
+
+#: MainForm.UpdateInfo
+msgid "shares its enclosure with: "
+msgstr "v spoločnom externom boxe s: "
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program could not be started as administrator ("
+msgstr "⚠  Program sa nepodarilo spustiť ako správca ("
+
+#: MainForm.UpdateInfo
+msgid "), so it cannot run surface tests or, for most disks, read SMART data. Copy it to a local disk and start it from there."
+msgstr "), preto nemôže spúšťať testy povrchu a pri väčšine diskov ani čítať údaje SMART. Skopírujte ho na lokálny disk a spustite odtiaľ."
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program is not running as administrator, so it cannot run surface tests or, for most disks, read SMART data. "
+msgstr "⚠  Program nie je spustený ako správca, preto nemôže spúšťať testy povrchu a pri väčšine diskov ani čítať údaje SMART. "
+
+#: MainForm.UpdateInfo
+msgid "Close it, start it again and confirm the Windows permission prompt."
+msgstr "Zavrite ho, spustite znova a potvrďte výzvu systému Windows na povolenie."
+
+#: MainForm.HoursText
+msgid " days)"
+msgstr " dňa)"
+
+#: MainForm.WriteCacheWarning
+msgid "The disk has its write cache turned off, so it writes much more slowly than it reads and write tests will take longer. "
+msgstr "Disk má vypnutú vyrovnávaciu pamäť zápisu, preto zapisuje výrazne pomalšie, než číta, a testy zápisu potrvajú dlhšie. "
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault: on USB it can be turned off by the default Windows policy \"Quick removal\". To turn it on, open Device Manager → the disk → Properties → Policies and choose \"Better performance\" with \"Enable write caching on the device\"; after that always remove the disk safely before unplugging it."
+msgstr "Nie je to porucha, ale nastavenie: pri USB ju môže vypínať predvolená politika systému Windows „Rýchle odstránenie“. Zapnete ju v Správcovi zariadení (disk → Vlastnosti → Politiky → „Lepší výkon“ a povolenie ukladania do vyrovnávacej pamäte zápisu v zariadení). Disk potom pred odpojením vždy bezpečne odstráňte."
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault. To turn it on, open Device Manager → the disk → Properties → Policies and tick \"Enable write caching on the device\"."
+msgstr "Nie je to porucha, ale nastavenie. Zapnete ju v Správcovi zariadení (disk → Vlastnosti → Politiky → povolenie ukladania do vyrovnávacej pamäte zápisu v zariadení)."
+
+#: MainForm.UsbWarning
+msgid "The flash drive or card reader supports USB 3, but it is connected through the slower "
+msgstr "Flash disk alebo čítačka kariet podporuje USB 3, ale je pripojená cez pomalšie rozhranie "
+
+#: MainForm.UsbWarning
+msgid ". Plug it into a USB 3 port (usually blue) and the tests will run faster."
+msgstr ". Pripojte zariadenie do portu USB 3 (zvyčajne modrý) a testy pobežia rýchlejšie."
+
+#: MainForm.UsbWarning
+msgid "The disk is connected through the slow interface "
+msgstr "Disk je pripojený cez pomalé rozhranie "
+
+#: MainForm.UsbWarning
+msgid ", which in practice transfers only around "
+msgstr ", ktoré v praxi prenesie len okolo "
+
+#: MainForm.UsbWarning
+msgid ". The disk itself is usually faster, often several times, so the tests will take needlessly long"
+msgstr ". Samotný disk býva rýchlejší, často niekoľkonásobne, preto testy potrvajú zbytočne dlho"
+
+#: MainForm.UsbWarning
+msgid " – a full read test about "
+msgstr " – úplný test čítania približne "
+
+#: MainForm.UsbWarning
+msgid "The enclosure or adapter does support USB 3: plug it into a USB 3 port (usually blue) with a USB 3 cable."
+msgstr "Externý box alebo adaptér pritom USB 3 podporuje: pripojte ho do portu USB 3 (zvyčajne modrý) káblom pre USB 3."
+
+#: MainForm.UsbWarning
+msgid "We recommend connecting through USB 3 (blue port, USB 3 enclosure and cable) or directly through SATA."
+msgstr "Odporúčame pripojenie cez USB 3 (modrý port, externý box aj kábel pre USB 3) alebo priamo cez SATA."
+
+#: MainForm.NeighbourName
+msgid "disk "
+msgstr "disk "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: "
+msgstr "Teplota disku: "
+
+#: MainForm.OnSmart
+msgid " °C over "
+msgstr " °C za "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: not available"
+msgstr "Teplota disku: nie je k dispozícii"
+
+#: MainForm.OnLoad
+msgid "Disk load: the disk is not connected right now"
+msgstr "Vyťaženie disku: disk teraz nie je pripojený"
+
+#: MainForm.OnLoad
+msgid "Disk load: measuring…"
+msgstr "Vyťaženie disku: meria sa…"
+
+#: MainForm.OnLoad
+msgid "Disk load: not measured for a file"
+msgstr "Vyťaženie disku: pri súbore sa nemeria"
+
+#: MainForm.OnLoad
+msgid "Disk load: "
+msgstr "Vyťaženie disku: "
+
+#: MainForm.OnLoad
+msgid " %   (read "
+msgstr " %   (čítanie "
+
+#: MainForm.OnLoad
+msgid ", write "
+msgstr ", zápis "
+
+#: MainForm.UpdateLifeTile
+msgid "SSD life remaining"
+msgstr "Zostávajúca životnosť SSD"
+
+#: MainForm.UpdateLifeTile
+msgid "loading…"
+msgstr "načítava sa…"
+
+#: MainForm.UpdateLifeTile
+msgid "not known for this disk model"
+msgstr "pri tomto modeli disku nie je známa"
+
+#: MainForm.UpdateLifeTile
+msgid "SMART is not available"
+msgstr "SMART nie je k dispozícii"
+
+#: MainForm.UpdateLifeTile
+msgid "as reported by the disk"
+msgstr "podľa údajov disku"
+
+#: MainForm.UpdateLifeTile
+msgid "total written "
+msgstr "celkovo zapísané "
+
+#: MainForm.UpdateTiles
+msgid "Disk status (SMART)"
+msgstr "Stav disku (SMART)"
+
+#: MainForm.UpdateTiles
+msgid "Temperature"
+msgstr "Teplota"
+
+#: MainForm.UpdateTiles
+msgid "Power-on count"
+msgstr "Počet zapnutí"
+
+#: MainForm.UpdateTiles
+msgid "Power-on hours"
+msgstr "Hodiny prevádzky"
+
+#: MainForm.UpdateTiles
+msgid " more)"
+msgstr " ďalšie)"
+
+#: MainForm.UpdateTiles
+msgid "SMART reports no problem"
+msgstr "SMART nehlási žiadny problém"
+
+#: MainForm.UpdateTiles
+msgid "normal"
+msgstr "v norme"
+
+#: MainForm.UpdateTiles
+msgid "elevated"
+msgstr "zvýšená"
+
+#: MainForm.UpdateTiles
+msgid "too high – provide cooling"
+msgstr "príliš vysoká – zabezpečte chladenie"
+
+#: MainForm.UpdateTiles
+msgid "not available"
+msgstr "nie je k dispozícii"
+
+#: MainForm.UpdateTiles
+msgid "number of power-ups"
+msgstr "koľkokrát bol disk zapnutý"
+
+#: MainForm.UpdateTiles
+msgid " days of continuous use"
+msgstr " dní nepretržitej prevádzky"
+
+#: MainForm.UpdateTiles
+msgid " years of continuous use"
+msgstr " roka nepretržitej prevádzky"
+
+#: MainForm.UpdateSmartList
+msgid "bad"
+msgstr "zlý"
+
+#: MainForm.UpdateSmartList
+msgid "caution"
+msgstr "pozor"
+
+#: MainForm.UpdateSmartList
+msgid "Loading SMART data…"
+msgstr "Načítavajú sa údaje SMART…"
+
+#: MainForm.UpdateSmartList
+msgid "SMART data is not available: "
+msgstr "Údaje SMART nie sú k dispozícii: "
+
+#: MainForm.UpdateSmartList
+msgid "unknown reason"
+msgstr "neznámy dôvod"
+
+#: MainForm.UpdateSmartList
+msgid "Overall status: "
+msgstr "Celkový stav: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   data source: "
+msgstr "   ·   zdroj údajov: "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   refreshed every 5 s"
+msgstr "   ·   obnovuje sa každých 5 s"
+
+#: MainForm.UpdateButtons
+msgid "This disk holds Windows – it can only be tested by reading."
+msgstr "Na disku je systém Windows – možno ho testovať len čítaním."
+
+#: MainForm.UpdateButtons
+msgid "The computer starts from this disk (it holds the boot partition) – it can only be tested by reading."
+msgstr "Počítač sa spúšťa z tohto disku (je na ňom spúšťacia oblasť) – možno ho testovať len čítaním."
+
+#: MainForm.UpdateButtons
+msgid "The program runs from this disk – it can only be tested by reading."
+msgstr "Program je spustený z tohto disku – možno ho testovať len čítaním."
+
+#: MainForm.RetestText
+msgid "↻  Retest slow and bad blocks"
+msgstr "↻  Zopakovať pomalé a chybné bloky"
+
+#: MainForm.JudgeSpeed
+msgid "disk 9 (demo)"
+msgstr "disk 9 (ukážka)"
+
+#: MainForm.SmartSummary
+msgid "status "
+msgstr "stav "
+
+#: MainForm.SmartSummary
+msgid "temperature "
+msgstr "teplota "
+
+#: MainForm.SmartSummary
+msgid "reallocated sectors"
+msgstr "premapované sektory"
+
+#: MainForm.SmartSummary
+msgid "pending sectors"
+msgstr "sektory čakajúce na premapovanie"
+
+#: MainForm.SmartSummary
+msgid "uncorrectable sectors"
+msgstr "neopraviteľné sektory"
+
+#: MainForm.CounterName
+msgid "uncorrectable errors"
+msgstr "neopraviteľné chyby"
+
+#: MainForm.CounterName
+msgid "data integrity errors"
+msgstr "chyby integrity údajov"
+
+#: MainForm.LogRunHeader
+msgid "The program is running with development switches ("
+msgstr "Program je spustený s vývojárskymi prepínačmi ("
+
+#: MainForm.LogRunHeader
+msgid "); the result may differ from a normal test."
+msgstr "); výsledok sa môže líšiť od bežného testu."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started."
+msgstr "Vybraný disk už nie je tam, kde ho program naposledy videl. Pravdepodobne sa odpojil a znova pripojil a systém Windows mu pridelil iné číslo. Test sa preto nespustil."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."
+msgstr "\r\n\r\nZoznam diskov sa teraz načíta znova. Skontrolujte, či je vybraný správny disk, a spustite test ešte raz."
+
+#: MainForm.StartRetest
+msgid "SMART before the test: "
+msgstr "SMART pred testom: "
+
+#: MainForm.StartRetest
+msgid "There were more slow and bad blocks than the program remembers. The first "
+msgstr "Pomalých a chybných blokov bolo viac, než si program pamätá. Opakuje sa prvých "
+
+#: MainForm.StartRetest
+msgid " are tested again."
+msgstr " blokov."
+
+#: MainForm.StartRetest
+msgid "Started "
+msgstr "Spustil sa "
+
+#: MainForm.StartRetest
+msgid "blocks: "
+msgstr "blokov: "
+
+#: MainForm.StartRetest
+msgid " (in the previous test slow: "
+msgstr " (v predchádzajúcom teste pomalé: "
+
+#: MainForm.StartRetest
+msgid ", bad: "
+msgstr ", chybné: "
+
+#: MainForm.StartRetest
+msgid "), "
+msgstr "), "
+
+#: MainForm.StartRetest
+msgid " in total; each is tried "
+msgstr " spolu; každý sa vyskúša "
+
+#: MainForm.StartRetest
+msgid " times"
+msgstr " ×"
+
+#: MainForm.StartRetest
+msgid "; random data is written, then read back and compared"
+msgstr "; zapisujú sa náhodné údaje, ktoré sa potom prečítajú a porovnajú"
+
+#: MainForm.BothText
+msgid "▶  Both tests in sequence (write, then read)"
+msgstr "▶  Oba testy za sebou (zápis, potom čítanie)"
+
+#: MainForm.StartTest
+msgid "\r\n\r\nDo you want to start the full test anyway?"
+msgstr "\r\n\r\nChcete úplný test aj tak spustiť?"
+
+#: MainForm.StartTest
+msgid "Slow disk connection"
+msgstr "Pomalé pripojenie disku"
+
+#: MainForm.StartTest
+msgid "The disk has its write cache turned off, so writing will be much slower than reading."
+msgstr "Disk má vypnutú vyrovnávaciu pamäť zápisu, preto zápis pobeží výrazne pomalšie než čítanie."
+
+#: MainForm.BeginPhase
+msgid " – entire surface, "
+msgstr " – celý povrch, "
+
+#: MainForm.BeginPhase
+msgid " samples of "
+msgstr " vzoriek po "
+
+#: MainForm.BeginPhase
+msgid " (total "
+msgstr " (spolu "
+
+#: MainForm.BeginPhase
+msgid "The disk is so small that a quick test would not be faster than a full one. The whole surface is tested instead."
+msgstr "Disk je taký malý, že rýchly test by nebol rýchlejší než úplný. Preto sa testuje celý povrch."
+
+#: MainForm.StopTest
+msgid "Stopping the test…"
+msgstr "Test sa zastavuje…"
+
+#: MainForm.StatusLine
+msgid ":  block "
+msgstr ":  blok "
+
+#: MainForm.StatusLine
+msgid " of "
+msgstr " z "
+
+#: MainForm.StatusLine
+msgid ", attempt "
+msgstr ", pokus "
+
+#: MainForm.StatusLine
+msgid "   ·   position "
+msgstr "   ·   pozícia "
+
+#: MainForm.StatusLine
+msgid "   ·   elapsed "
+msgstr "   ·   uplynulo "
+
+#: MainForm.StatusLine
+msgid "   ·   bad: "
+msgstr "   ·   chybné: "
+
+#: MainForm.StatusLine
+msgid "   ·   slow: "
+msgstr "   ·   pomalé: "
+
+#: MainForm.StatusLine
+msgid "   ·   disconnections: "
+msgstr "   ·   odpojenia disku: "
+
+#: MainForm.StatusLine
+msgid "   ·   remaining about "
+msgstr "   ·   zostáva asi "
+
+#: MainForm.StatusLine
+msgid " + read-back check"
+msgstr " + overenie čítaním"
+
+#: MainForm.StatusLine
+msgid "   ·   bad blocks: "
+msgstr "   ·   chybné bloky: "
+
+#: MainForm.StatusLine
+msgid "   ·   ⚠ the disk is clearly damaged, you can stop the test"
+msgstr "   ·   ⚠ disk je zjavne poškodený, test môžete zastaviť"
+
+#: MainForm.OnUiTick
+msgid "The disk is clearly damaged (many slow or bad blocks). The full test keeps running, but you can stop it – the result is already clear."
+msgstr "Disk je zjavne poškodený (veľa pomalých alebo chybných blokov). Úplný test beží ďalej, ale môžete ho zastaviť – výsledok je už jasný."
+
+#: MainForm.UpdateSpeedChart
+msgid "Speed along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr "Rýchlosť pozdĺž disku (MB/s) – vľavo začiatok disku, vpravo koniec"
+
+#: MainForm.UpdateSpeedChart
+msgid "Write speed"
+msgstr "Rýchlosť zápisu"
+
+#: MainForm.UpdateSpeedChart
+msgid "Read speed"
+msgstr "Rýchlosť čítania"
+
+#: MainForm.UpdateSpeedChart
+msgid " along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr " pozdĺž disku (MB/s) – vľavo začiatok disku, vpravo koniec"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   average "
+msgstr "   ·   priemer "
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   dashed: reading, for comparison"
+msgstr "   ·   čiarkovane: čítanie na porovnanie"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   orange: slower than the disk can go"
+msgstr "   ·   oranžovo: pomalšie, než disk dokáže"
+
+#: MainForm.OnMapHover
+msgid "Blocks "
+msgstr "Bloky "
+
+#: MainForm.OnMapHover
+msgid "Block "
+msgstr "Blok "
+
+#: MainForm.OnMapHover
+msgid ", OK"
+msgstr ", v poriadku"
+
+#: MainForm.OnMapHover
+msgid ", slow response"
+msgstr ", pomalá odozva"
+
+#: MainForm.OnMapHover
+msgid ", ERROR"
+msgstr ", CHYBA"
+
+#: MainForm.OnMapHover
+msgid ", not tested"
+msgstr ", netestované"
+
+#: MainForm.OnMapHover
+msgid " (partly not tested)"
+msgstr " (sčasti netestované)"
+
+#: MainForm.DropNote
+msgid " In addition, the disk was disconnected and reconnected "
+msgstr " Disk sa navyše počas testu "
+
+#: MainForm.DropNote
+msgid " times during the test."
+msgstr " × odpojil a znova pripojil."
+
+#: MainForm.DropNote
+msgid " time during the test."
+msgstr " × odpojil a znova pripojil."
+
+#: MainForm.PhaseFinished
+msgid "  write error"
+msgstr "  chyba zápisu"
+
+#: MainForm.PhaseFinished
+msgid "  read error"
+msgstr "  chyba čítania"
+
+#: MainForm.PhaseFinished
+msgid " at position "
+msgstr " na pozícii "
+
+#: MainForm.PhaseFinished
+msgid ", length "
+msgstr ", dĺžka "
+
+#: MainForm.PhaseFinished
+msgid "  verification error"
+msgstr "  chyba overenia"
+
+#: MainForm.PhaseFinished
+msgid "the data read back does not match the data written"
+msgstr "prečítané údaje sa nezhodujú so zapísanými"
+
+#: MainForm.PhaseFinished
+msgid "the written data cannot be read – "
+msgstr "zapísané údaje sa nedajú prečítať – "
+
+#: MainForm.PhaseFinished
+msgid "  … and "
+msgstr "  … a ešte "
+
+#: MainForm.PhaseFinished
+msgid " more errors"
+msgstr " chýb"
+
+#: MainForm.PhaseFinished
+msgid " failed: "
+msgstr " zlyhal: "
+
+#: MainForm.PhaseFinished
+msgid " ended early at "
+msgstr " sa skončil predčasne po "
+
+#: MainForm.PhaseFinished
+msgid " because the disk is clearly faulty"
+msgstr " – disk je zjavne chybný"
+
+#: MainForm.PhaseFinished
+msgid " aborted at "
+msgstr " bol prerušený po "
+
+#: MainForm.PhaseFinished
+msgid " finished"
+msgstr " sa dokončil"
+
+#: MainForm.PhaseFinished
+msgid ", disconnections: "
+msgstr ", odpojenia disku: "
+
+#: MainForm.PhaseFinished
+msgid " (positions: "
+msgstr " (pozície: "
+
+#: MainForm.PhaseFinished
+msgid ", time "
+msgstr ", čas "
+
+#: MainForm.PhaseFinished
+msgid " – bad blocks: "
+msgstr " – chybné bloky: "
+
+#: MainForm.PhaseFinished
+msgid ", slow blocks: "
+msgstr ", pomalé bloky: "
+
+#: MainForm.PhaseFinished
+msgid ", average speed "
+msgstr ", priemerná rýchlosť "
+
+#: MainForm.PhaseFinished
+msgid "Read-back check: compared "
+msgstr "Overenie spätným čítaním: porovnané "
+
+#: MainForm.PhaseFinished
+msgid ", mismatches and read errors: "
+msgstr ", nezhody a chyby čítania: "
+
+#: MainForm.PhaseFinished
+msgid "Speed: "
+msgstr "Rýchlosť: "
+
+#: MainForm.PhaseFinished
+msgid "Empty space: "
+msgstr "Prázdne miesta: "
+
+#: MainForm.PhaseFinished
+msgid "SMART after the test: "
+msgstr "SMART po teste: "
+
+#: MainForm.PhaseFinished
+msgid "CAUTION: SMART data got worse during the test – "
+msgstr "POZOR: počas testu sa zhoršili údaje SMART – "
+
+#: MainForm.PhaseFinished
+msgid "The read test was therefore not started."
+msgstr "Test čítania sa preto nespustil."
+
+#: MainForm.PhaseFinished
+msgid "The write test was therefore not started."
+msgstr "Test zápisu sa preto nespustil."
+
+#: MainForm.PhaseFinished
+msgid "The read test was not started: the disk is no longer where the program last saw it."
+msgstr "Test čítania sa nespustil: disk už nie je tam, kde ho program naposledy videl."
+
+#: MainForm.PhaseFinished
+msgid "The write test was not started: the disk is no longer where the program last saw it."
+msgstr "Test zápisu sa nespustil: disk už nie je tam, kde ho program naposledy videl."
+
+#: MainForm.RetestCounts
+msgid ", OK "
+msgstr ", v poriadku "
+
+#: MainForm.RetestCounts
+msgid ", slow "
+msgstr ", pomalé "
+
+#: MainForm.RetestCounts
+msgid ", bad "
+msgstr ", chybné "
+
+#: MainForm.RetestCounts
+msgid ", not tried "
+msgstr ", nevyskúšané "
+
+#: MainForm.ShowRetestVerdict
+msgid "Retest of slow and bad blocks ("
+msgstr "Opakovaný test pomalých a chybných blokov ("
+
+#: MainForm.ShowRetestVerdict
+msgid "The retest was aborted – "
+msgstr "Opakovaný test bol prerušený – "
+
+#: MainForm.ShowRetestVerdict
+msgid "bad "
+msgstr "chybné "
+
+#: MainForm.ShowRetestVerdict
+msgid ". The error repeats at the same place; the disk is not reliable."
+msgstr ". Chyba sa na tom istom mieste opakuje, disk nie je spoľahlivý."
+
+#: MainForm.ShowRetestVerdict
+msgid "slow again "
+msgstr "znova pomalé "
+
+#: MainForm.ShowRetestVerdict
+msgid ", none bad. The slow response repeats at the same place, so the disk probably has a weak spot there. Keep an eye on SMART and keep important data backed up."
+msgstr ", chybné žiadne. Pomalá odozva sa na tom istom mieste opakuje, disk tam má pravdepodobne slabé miesto. Sledujte SMART a dôležité údaje majte zálohované."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed this time (each "
+msgstr "tentoraz prešli všetky (každý "
+
+#: MainForm.ShowRetestVerdict
+msgid "), including those that reported an error before ("
+msgstr "), aj tie, ktoré predtým hlásili chybu ("
+
+#: MainForm.ShowRetestVerdict
+msgid "). A block that fails once and passes another time is unstable – do not rely on the disk and keep an eye on SMART."
+msgstr "). Blok, ktorý raz zlyhá a inokedy prejde, je nestabilný – na disk sa nespoliehajte a sledujte SMART."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed without delay this time (each "
+msgstr "tentoraz prešli všetky bez oneskorenia (každý "
+
+#: MainForm.ShowRetestVerdict
+msgid "). The slow response in the previous test was most likely a momentary delay, not a faulty spot on the disk."
+msgstr "). Pomalá odozva v predchádzajúcom teste bola pravdepodobne len chvíľkové zdržanie, nie chybné miesto na disku."
+
+#: MainForm.ShowVerdict
+msgid "bad blocks: "
+msgstr "chybné bloky: "
+
+#: MainForm.ShowVerdict
+msgid ", slow: "
+msgstr ", pomalé: "
+
+#: MainForm.ShowVerdict
+msgid " In addition, SMART data got worse during the test: "
+msgstr " Počas testu sa navyše zhoršili údaje SMART: "
+
+#: MainForm.ShowVerdict
+msgid " The disk is faulty or badly connected (cable, enclosure, port)."
+msgstr " Disk je chybný alebo zle pripojený (kábel, externý box, port)."
+
+#: MainForm.ShowVerdict
+msgid " In addition, the disk status according to SMART is "
+msgstr " Stav disku podľa SMART je navyše "
+
+#: MainForm.ShowVerdict
+msgid " Do not store anything on such a disk."
+msgstr " Na taký disk nič neukladajte."
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk responds extremely slowly"
+msgstr "✖  Disk odpovedá extrémne pomaly"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk has too many unreadable places"
+msgstr "✖  Disk má príliš veľa nečitateľných miest"
+
+#: MainForm.ShowVerdict
+msgid "), so the test ended early."
+msgstr "), preto sa test skončil predčasne."
+
+#: MainForm.ShowVerdict
+msgid "The test was aborted."
+msgstr "Test bol prerušený."
+
+#: MainForm.ShowVerdict
+msgid " Until then it found errors ("
+msgstr " Dovtedy našiel chyby ("
+
+#: MainForm.ShowVerdict
+msgid "). The disk is not reliable."
+msgstr "). Disk nie je spoľahlivý."
+
+#: MainForm.ShowVerdict
+msgid " Until then the disk responded very slowly ("
+msgstr " Disk dovtedy odpovedal veľmi pomaly ("
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples – to be sure, run the full test as well."
+msgstr " Rýchly test preveril len vzorky – pre istotu spustite aj úplný test."
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples. Only the full write test makes sure the disk really has the capacity it reports."
+msgstr " Rýchly test preveril len vzorky. Istotu, že disk má naozaj uvádzanú kapacitu, dá až úplný test zápisu."
+
+#: MainForm.ShowVerdict
+msgid " Both tests in sequence (write, then read) check the whole surface, but the write erases the disk."
+msgstr " Celý povrch preveria oba testy za sebou (zápis, potom čítanie), zápis však disk vymaže."
+
+#: MainForm.ShowVerdict
+msgid " The write test checks the whole disk, but it erases it."
+msgstr " Celý disk preverí test zápisu, ten ho však vymaže."
+
+#: MainForm.ShowVerdict
+msgid "✖  The test found errors – "
+msgstr "✖  Test našiel chyby – "
+
+#: MainForm.ShowVerdict
+msgid ". The disk is not reliable."
+msgstr ". Disk nie je spoľahlivý."
+
+#: MainForm.ShowVerdict
+msgid "✖  No errors, but the disk responds very slowly (slow blocks: "
+msgstr "✖  Bez chýb, ale disk odpovedá veľmi pomaly (pomalé bloky: "
+
+#: MainForm.ShowVerdict
+msgid "⚠  The disk was disconnected and reconnected "
+msgstr "⚠  Disk sa počas testu "
+
+#: MainForm.ShowVerdict
+msgid " times during the test. Every place passed without an error in the end"
+msgstr " × odpojil a znova pripojil. Všetky miesta nakoniec prešli bez chyby"
+
+#: MainForm.ShowVerdict
+msgid " time during the test. Every place passed without an error in the end"
+msgstr " × odpojil a znova pripojil. Všetky miesta nakoniec prešli bez chyby"
+
+#: MainForm.ShowVerdict
+msgid " (slow blocks: "
+msgstr " (pomalé bloky: "
+
+#: MainForm.ShowVerdict
+msgid ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection."
+msgstr ", takýto test však nemožno považovať za bezchybný. Príčinou môže byť disk, ale aj jeho pripojenie: kábel, externý box, port alebo iný disk v tom istom boxe. Zopakujte test s iným pripojením."
+
+#: MainForm.ShowVerdict
+msgid "⚠  No errors, but slow response (slow blocks: "
+msgstr "⚠  Bez chýb, ale s pomalou odozvou (pomalé bloky: "
+
+#: MainForm.ShowVerdict
+msgid "). Keep an eye on SMART and repeat the test."
+msgstr "). Sledujte SMART a test zopakujte."
+
+#: MainForm.ShowVerdict
+msgid "). On flash drives and cards an occasional delay need not be a fault. Retest the slow blocks: if the same ones stay slow, the medium is weakening there."
+msgstr "). Pri flash diskoch a kartách občasné zdržanie nemusí znamenať poruchu. Zopakujte pomalé bloky: ak zostanú pomalé tie isté, médium na nich slabne."
+
+#: MainForm.ShowVerdict
+msgid "; the test did not check it."
+msgstr "; tie test nepreveril."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but SMART data got worse during it: "
+msgstr "⚠  Test nenašiel chyby, ale počas neho sa zhoršili údaje SMART: "
+
+#: MainForm.ShowVerdict
+msgid ". Keep an eye on the disk and repeat the test."
+msgstr ". Disk sledujte a test zopakujte."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but it did not check most "
+msgstr "⚠  Test nenašiel chyby, ale nepreveril väčšinu "
+
+#: MainForm.ShowVerdict
+msgid "of the disk"
+msgstr "disku"
+
+#: MainForm.ShowVerdict
+msgid "of the sampled area"
+msgstr "vzoriek"
+
+#: MainForm.ShowVerdict
+msgid ": "
+msgstr ": "
+
+#: MainForm.ShowVerdict
+msgid ": the whole disk was written and then read."
+msgstr ": celý disk sa zapísal a potom prečítal."
+
+#: MainForm.ShowVerdict
+msgid ": the samples were written and then read."
+msgstr ": vzorky sa zapísali a potom prečítali."
+
+#: MainForm.ShowVerdict
+msgid ", the written data was read back correctly."
+msgstr ", zapísané údaje sa prečítali správne."
+
+#: MainForm.ShowVerdict
+msgid " However, something held the test speed back; the log says what."
+msgstr " Rýchlosť testu však niečo brzdilo; čo, je uvedené v protokole."
+
+#: MainForm.ShowVerdict
+msgid " However, the disk status according to SMART is "
+msgstr " Stav disku podľa SMART je však "
+
+#: MainForm.ShowVerdict
+msgid ". A clean test does not change that: do not rely on the disk and keep important data backed up."
+msgstr ". Bezchybný test na tom nič nemení: na disk sa nespoliehajte a dôležité údaje majte zálohované."
+
+#: MainForm.ShowVerdict
+msgid "Test finished without errors"
+msgstr "Test sa dokončil bez chýb"
+
+#: MainForm.ShowVerdict
+msgid " However, "
+msgstr " Ale "
+
+#: MainForm.ShowVerdict
+msgid " In addition, "
+msgstr " Navyše "
+
+#: MainForm.FakeText
+msgid "The disk reports a false capacity: it claims "
+msgstr "Disk hlási falošnú kapacitu: uvádza "
+
+#: MainForm.FakeText
+msgid ", but written data does not stay where it belongs."
+msgstr ", ale zapísané údaje na ňom nezostávajú tam, kam patria."
+
+#: MainForm.FakeText
+msgid ", but it keeps data on only about "
+msgstr ", ale údaje udrží len asi na "
+
+#: MainForm.FakeText
+msgid " At position "
+msgstr " Na pozícii "
+
+#: MainForm.FakeText
+msgid " it returned the data the program had written at position "
+msgstr " vrátil údaje, ktoré program zapísal na pozíciu "
+
+#: MainForm.FakeText
+msgid " (such places: "
+msgstr " (takýchto miest: "
+
+#: MainForm.FakeText
+msgid " From position "
+msgstr " Od pozície "
+
+#: MainForm.FakeText
+msgid " to the end of the disk the written data did not come back."
+msgstr " do konca disku sa zapísané údaje nevrátili."
+
+#: MainForm.SmartBadReason
+msgid " and more"
+msgstr " a ďalšie"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk normally returns without reading it"
+msgstr "ktoré disk spravidla vracia bez toho, aby ich čítal"
+
+#: MainForm.EmptyPhrase
+msgid "that an SSD normally returns without reading its memory cells"
+msgstr "ktoré SSD spravidla vracia bez čítania pamäťových buniek"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk answered for without reading its platters"
+msgstr "na ktoré disk odpovedal bez čítania platní"
+
+#: MainForm.EmptyPhrase
+msgid " is empty space "
+msgstr " sú prázdne miesta, "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "Textový súbor (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "Správu sa nepodarilo uložiť: "
+
+#: MainForm.OnClosing
+msgid "A disk test is running. Do you really want to stop it and close the program?"
+msgstr "Prebieha test disku. Naozaj ho chcete ukončiť a zavrieť program?"
+
+#: MainForm.AutomationFailed
+msgid "AUTOMATIC START CANCELLED: "
+msgstr "AUTOMATICKÉ SPUSTENIE ZRUŠENÉ: "
+
+#: Native.ErrorText
+msgid " (code "
+msgstr " (kód "
+
+#: Program.ReportCrash
+msgid "unknown error"
+msgstr "neznáma chyba"
+
+#: Program.ReportCrash
+msgid "An unexpected error occurred in the program:"
+msgstr "V programe sa vyskytla neočakávaná chyba:"
+
+#: Program.ReportCrash
+msgid "The program keeps running. If it behaves oddly, close it and start it again."
+msgstr "Program beží ďalej. Ak sa bude správať zvláštne, zavrite ho a spustite znova."
+
+#: Program.ReportCrash
+msgid "The program will now close. A running test ends with it; nothing more will be written to the disk."
+msgstr "Program sa teraz ukončí. Spustený test sa tým končí; na disk sa už nič ďalšie nezapíše."
+
+#: Program.ReportCrash
+msgid "Please report the error on the project page (the link is at the bottom of the program window)."
+msgstr "Chybu nahláste na stránke projektu (odkaz je dole v okne programu)."
+
+#: Report.get_NotReported
+msgid "the program cannot tell for this disk model"
+msgstr "program to pri tomto modeli disku nevie určiť"
+
+#: Report.BuildAll
+msgid " – overview of all disks"
+msgstr " – prehľad všetkých diskov"
+
+#: Report.BuildAll
+msgid "Created: "
+msgstr "Vytvorené: "
+
+#: Report.BuildAll
+msgid "Administrator rights: "
+msgstr "Oprávnenia správcu: "
+
+#: Report.BuildAll
+msgid "Load"
+msgstr "Vyťaženie"
+
+#: Report.BuildAll
+msgid "could not be measured"
+msgstr "nepodarilo sa zmerať"
+
+#: Report.BuildOne
+msgid " – report"
+msgstr " – správa"
+
+#: Report.AppendDisk
+msgid "Model"
+msgstr "Model"
+
+#: Report.AppendDisk
+msgid "Serial number"
+msgstr "Sériové číslo"
+
+#: Report.AppendDisk
+msgid "Firmware"
+msgstr "Firmvér"
+
+#: Report.AppendDisk
+msgid "Type"
+msgstr "Typ"
+
+#: Report.AppendDisk
+msgid "Interface"
+msgstr "Rozhranie"
+
+#: Report.AppendDisk
+msgid "  (SLOW – tests will take needlessly long)"
+msgstr "  (POMALÉ – testy potrvajú zbytočne dlho)"
+
+#: Report.AppendDisk
+msgid "Capacity"
+msgstr "Kapacita"
+
+#: Report.AppendDisk
+msgid " bytes)"
+msgstr " bajtov)"
+
+#: Report.AppendDisk
+msgid "Sector"
+msgstr "Sektor"
+
+#: Report.AppendDisk
+msgid " B logical, "
+msgstr " B logický, "
+
+#: Report.AppendDisk
+msgid " B physical"
+msgstr " B fyzický"
+
+#: Report.AppendDisk
+msgid "Write cache"
+msgstr "Pamäť zápisu"
+
+#: Report.AppendDisk
+msgid "off – so the disk writes more slowly than it reads"
+msgstr "vypnutá – disk preto zapisuje pomalšie, než číta"
+
+#: Report.AppendDisk
+msgid "on"
+msgstr "zapnutá"
+
+#: Report.AppendDisk
+msgid "Volumes"
+msgstr "Zväzky"
+
+#: Report.AppendDisk
+msgid "  (disk with the computer's boot partition)"
+msgstr "  (disk so spúšťacou oblasťou počítača)"
+
+#: Report.AppendDisk
+msgid "  (system disk)"
+msgstr "  (systémový disk)"
+
+#: Report.AppendDisk
+msgid "Status (SMART)"
+msgstr "Stav (SMART)"
+
+#: Report.AppendDisk
+msgid "SMART source"
+msgstr "Zdroj SMART"
+
+#: Report.AppendDisk
+msgid "unavailable – "
+msgstr "nedostupné – "
+
+#: Report.AppendDisk
+msgid "Life remaining"
+msgstr "Zostáva životnosti"
+
+#: Report.AppendDisk
+msgid "Total written"
+msgstr "Celkovo zapísané"
+
+#: Report.AppendDisk
+msgid "TRIM"
+msgstr "TRIM"
+
+#: Report.AppendDisk
+msgid "Value Worst   Thr  "
+msgstr "Hodn. Najh.  Prah  "
+
+#: Report.AppendDisk
+msgid "  Status"
+msgstr "  Stav"
+
+#: Report.AppendDisk
+msgid "BAD"
+msgstr "ZLÝ"
+
+#: Report.AppendDisk
+msgid "CAUTION"
+msgstr "POZOR"
+
+#: Report.AppendTest
+msgid "finished"
+msgstr "dokončený"
+
+#: Report.AppendTest
+msgid "aborted"
+msgstr "prerušený"
+
+#: Report.AppendTest
+msgid "ended early – the disk is clearly faulty ("
+msgstr "skončil sa predčasne – disk je zjavne chybný ("
+
+#: Report.AppendTest
+msgid " tested blocks slow or bad)"
+msgstr " testovaných blokov pomalých alebo chybných)"
+
+#: Report.AppendTest
+msgid "failed: "
+msgstr "zlyhal: "
+
+#: Report.AppendTest
+msgid "running"
+msgstr "prebieha"
+
+#: Report.AppendTest
+msgid "Started"
+msgstr "Spustený"
+
+#: Report.AppendTest
+msgid "Duration"
+msgstr "Trvanie"
+
+#: Report.AppendTest
+msgid "Processed"
+msgstr "Spracované"
+
+#: Report.AppendTest
+msgid "  (samples of "
+msgstr "  (vzorky po "
+
+#: Report.AppendTest
+msgid " at "
+msgstr " na "
+
+#: Report.AppendTest
+msgid " places on the disk)"
+msgstr " miestach disku)"
+
+#: Report.AppendTest
+msgid "; skipped "
+msgstr "; preskočené "
+
+#: Report.AppendTest
+msgid " after slow or bad places"
+msgstr " za pomalými alebo chybnými miestami"
+
+#: Report.AppendTest
+msgid "Average speed"
+msgstr "Priemerná rýchlosť"
+
+#: Report.AppendTest
+msgid "Bad blocks"
+msgstr "Chybné bloky"
+
+#: Report.AppendTest
+msgid "Slow blocks"
+msgstr "Pomalé bloky"
+
+#: Report.AppendTest
+msgid "Disconnections"
+msgstr "Odpojenia disku"
+
+#: Report.AppendTest
+msgid "Read-back check"
+msgstr "Overenie čítaním"
+
+#: Report.AppendTest
+msgid "compared "
+msgstr "porovnané "
+
+#: Report.AppendTest
+msgid ", average "
+msgstr ", priemerne "
+
+#: Report.AppendTest
+msgid "False capacity"
+msgstr "Falošná kapacita"
+
+#: Report.AppendTest
+msgid "Note"
+msgstr "Poznámka"
+
+#: Report.AppendTest
+msgid "Speed"
+msgstr "Rýchlosť"
+
+#: Report.AppendTest
+msgid "Empty space"
+msgstr "Prázdne miesta"
+
+#: Report.AppendRetest
+msgid " (slow and bad blocks only)"
+msgstr " (len pomalé a chybné bloky)"
+
+#: Report.AppendRetest
+msgid "Blocks retested"
+msgstr "Opakované bloky"
+
+#: Report.AppendRetest
+msgid "), each tried up to "
+msgstr "), každý skúšaný najviac "
+
+#: Report.AppendRetest
+msgid "Result"
+msgstr "Výsledok"
+
+#: Report.AppendRetest
+msgid "OK "
+msgstr "v poriadku "
+
+#: Report.AppendRetest
+msgid "mismatches and read errors: "
+msgstr "nezhody a chyby čítania: "
+
+#: SmartData.HealthText
+msgid "Good"
+msgstr "Dobrý"
+
+#: SmartData.HealthText
+msgid "Caution"
+msgstr "Pozor"
+
+#: SmartData.HealthText
+msgid "Bad"
+msgstr "Zlý"
+
+#: SmartData.HealthText
+msgid "Unknown"
+msgstr "Neznámy"
+
+#: SmartReader.Read
+msgid "A file has no SMART data."
+msgstr "Súbor nemá údaje SMART."
+
+#: SmartReader.ReadCore
+msgid "The NVMe disk did not provide health data."
+msgstr "Disk NVMe neposkytol údaje o stave."
+
+#: SmartReader.ReadCore
+msgid "Reading SMART requires running as administrator."
+msgstr "Čítanie údajov SMART vyžaduje spustenie programu ako správca."
+
+#: SmartReader.ReadCore
+msgid "SMART data could not be read right now."
+msgstr "Údaje SMART sa teraz nepodarilo načítať."
+
+#: SmartReader.NoSmartText
+msgid "The disk has no SMART function. Only a surface test can show its condition."
+msgstr "Disk nemá funkciu SMART. Jeho stav ukáže len test povrchu."
+
+#: SmartReader.NoSmartText
+msgid "SMART is switched off on this disk. It is usually switched on in the BIOS setup."
+msgstr "Disk má funkciu SMART vypnutú. Zvyčajne sa zapína v nastavení systému BIOS."
+
+#: SmartReader.NoSmartText
+msgid "The disk or its USB adapter does not allow reading SMART."
+msgstr "Disk alebo jeho adaptér USB neumožňuje čítanie údajov SMART."
+
+#: SmartReader.NoSmartText
+msgid "The disk is connected through a RAID controller (for example Intel RST) and its driver does not pass SMART data on to the program. The controller maker's tool shows the disk's condition."
+msgstr "Disk je pripojený cez radič RAID (napríklad Intel RST) a jeho ovládač programu neodovzdáva údaje SMART. Stav disku ukáže nástroj výrobcu radiča."
+
+#: SmartReader.NoSmartText
+msgid "SAS disks have their own counterpart of SMART, which this program does not read."
+msgstr "Disky SAS majú vlastnú obdobu funkcie SMART, ktorú tento program nečíta."
+
+#: SmartReader.NoSmartText
+msgid "A virtual disk has no SMART data."
+msgstr "Virtuálny disk nemá údaje SMART."
+
+#: SmartReader.NoSmartText
+msgid "The disk does not provide SMART data."
+msgstr "Disk neposkytuje údaje SMART."
+
+#: SmartReader.FlashNoSmart
+msgid "Flash drives and memory cards do not provide SMART data. Only a surface test can show their condition."
+msgstr "Flash disky a pamäťové karty neposkytujú údaje SMART. Ich stav ukáže len test povrchu."
+
+#: SmartReader.MethodName
+msgid "ATA (legacy interface)"
+msgstr "ATA (staršie rozhranie)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 16)"
+msgstr "ATA cez USB (SAT 16)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 12)"
+msgstr "ATA cez USB (SAT 12)"
+
+#: SmartReader.ParseForTest
+msgid "test data"
+msgstr "testovacie údaje"
+
+#: SmartReader.ParseAta
+msgid " below the manufacturer's threshold"
+msgstr " pod prahom výrobcu"
+
+#: SmartReader.ParseAta
+msgid "Number of times in its whole life that the disk reported a read error it could not correct: "
+msgstr "Počet prípadov za celý čas prevádzky, keď disk ohlásil chybu čítania, ktorú nedokázal opraviť: "
+
+#: SmartReader.ParseAta
+msgid "The disk stores two numbers side by side here (the whole value is "
+msgstr "Disk sem ukladá dve čísla vedľa seba (celý údaj je "
+
+#: SmartReader.ParseAta
+msgid "). The program takes the first of them as the number of errors, because the disk itself rates this attribute at "
+msgstr "). Za počet chýb program považuje prvé z nich, pretože sám disk hodnotí tento atribút "
+
+#: SmartReader.ParseAta
+msgid " points out of 100, which does not fit so large a number of errors. "
+msgstr " bodmi zo 100, čo takému veľkému počtu chýb nezodpovedá. "
+
+#: SmartReader.ParseAta
+msgid "Uncorrectable errors are growing: "
+msgstr "Neopraviteľné chyby pribúdajú: "
+
+#: SmartReader.ParseAta
+msgid "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."
+msgstr "Odkedy program disk sleduje, pribudli ďalšie. Je to známka poškodenia: zálohujte údaje a počítajte s výmenou disku."
+
+#: SmartReader.ParseAta
+msgid "Repeated errors are a sign of damage: back up your data and plan a replacement."
+msgstr "Opakované chyby sú známkou poškodenia: zálohujte údaje a počítajte s výmenou disku."
+
+#: SmartReader.ParseAta
+msgid "Isolated uncorrectable errors: "
+msgstr "Ojedinelé neopraviteľné chyby: "
+
+#: SmartReader.ParseAta
+msgid "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."
+msgstr "Počítadlo sa nikdy nenuluje, takže môže ísť o starú udalosť. Ojedinelá chyba nie je dôvodom na výmenu disku; dôležité je, či číslo rastie. Majte zálohu a spustite úplný test čítania."
+
+#: SmartReader.ParseAta
+msgid "sectors read: "
+msgstr "prečítané sektory: "
+
+#: SmartReader.ParseAta
+msgid "whole value: "
+msgstr "celý údaj: "
+
+#: SmartReader.LifeNote
+msgid "Life remaining: "
+msgstr "Zostávajúca životnosť: "
+
+#: SmartReader.LifeNote
+msgid "Only "
+msgstr "Zostáva len "
+
+#: SmartReader.LifeNote
+msgid " % of life left"
+msgstr " % životnosti"
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9"
+msgstr "atribút A9"
+
+#: SmartReader.InterpretSsd
+msgid "attribute "
+msgstr "atribút "
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9, agrees with the erase counts"
+msgstr "atribút A9, zhoduje sa s počtami vymazaní buniek"
+
+#: SmartReader.ParseNvme
+msgid "Percentage Used value"
+msgstr "údaj Percentage Used"
+
+#: SmartReader.ParseNvme
+msgid "spare capacity is running out"
+msgstr "dochádza rezervná kapacita"
+
+#: SmartReader.ParseNvme
+msgid "temperature out of limits"
+msgstr "teplota mimo povolených hodnôt"
+
+#: SmartReader.ParseNvme
+msgid "reduced reliability"
+msgstr "znížená spoľahlivosť"
+
+#: SmartReader.ParseNvme
+msgid "disk is read-only"
+msgstr "disk je len na čítanie"
+
+#: SmartReader.ParseNvme
+msgid "memory backup failed"
+msgstr "zlyhalo zálohovanie pamäte"
+
+#: SmartReader.ParseNvme
+msgid "Critical warning: "
+msgstr "Kritické varovanie: "
+
+#: SmartReader.ParseNvme
+msgid "Spare capacity below the threshold"
+msgstr "Rezervná kapacita pod prahom"
+
+#: SmartReader.ParseNvme
+msgid "Number of times in its whole life that the disk could not read data back correctly: "
+msgstr "Počet prípadov za celý čas prevádzky, keď disk nedokázal správne prečítať údaje: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors are growing: "
+msgstr "Chyby integrity údajov pribúdajú: "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors: "
+msgstr "Chyby integrity údajov: "
+
+#: SmartReader.ParseNvme
+msgid "Isolated data integrity errors: "
+msgstr "Ojedinelé chyby integrity údajov: "
+
+#: SpeedJudge.PossibleCauses
+msgid "possible causes: "
+msgstr "možné príčiny: "
+
+#: SpeedJudge.PossibleCauses
+msgid "a write cache that is turned off, "
+msgstr "vypnutá vyrovnávacia pamäť zápisu, "
+
+#: SpeedJudge.PossibleCauses
+msgid "shingled recording (SMR) or another program working with the disk"
+msgstr "šindľový zápis (SMR) alebo iný program pracujúci s diskom"
+
+#: SpeedJudge.UsbLimit
+msgid " is slow"
+msgstr " je pomalé"
+
+#: SpeedJudge.UsbLimit
+msgid " carries only around "
+msgstr " prenesie len okolo "
+
+#: SpeedJudge.Judge
+msgid "the connection through "
+msgstr "pripojenie cez "
+
+#: SpeedJudge.Judge
+msgid "in the same enclosure "
+msgstr "v tom istom externom boxe práve pracuje aj "
+
+#: SpeedJudge.Judge
+msgid " is working at the same time and both disks share one chip"
+msgstr " a oba disky zdieľajú jeden čip"
+
+#: SpeedJudge.Judge
+msgid "writing runs at "
+msgstr "zápis dosahuje "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place"
+msgstr " % rýchlosti čítania na tomto mieste"
+
+#: SpeedJudge.Judge
+msgid "the disk has its write cache turned off"
+msgstr "disk má vypnutú vyrovnávaciu pamäť zápisu"
+
+#: SpeedJudge.Judge
+msgid "The speed is most likely limited by the connection: "
+msgstr "Rýchlosť pravdepodobne obmedzuje pripojenie: "
+
+#: SpeedJudge.Judge
+msgid "Slower than the disk can go: "
+msgstr "Pomalšie, než disk dokáže: "
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing runs at "
+msgstr "Rýchlosť je v poriadku: zápis dosahuje "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place."
+msgstr " % rýchlosti čítania na tomto mieste."
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing is as fast as reading here."
+msgstr "Rýchlosť je v poriadku: zápis je tu rovnako rýchly ako čítanie."
+
+#: TestResult.get_SpeedText
+msgid "On average, writing ran at "
+msgstr "Zápis v priemere dosahoval "
+
+#: TestResult.get_SpeedText
+msgid " % of the read speed in the same places on the disk."
+msgstr " % rýchlosti čítania na rovnakých miestach disku."
+
+#: TestResult.get_SpeedText
+msgid "Writing was as fast as reading in the same places on the disk."
+msgstr "Zápis bol rovnako rýchly ako čítanie na rovnakých miestach disku."
+
+#: TestResult.get_SpeedText
+msgid "The test speed was most likely limited by the slow USB port (in "
+msgstr "Rýchlosť testu pravdepodobne obmedzovalo pripojenie cez pomalý port USB (pri "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested)."
+msgstr " % testovaných blokov)."
+
+#: TestResult.get_SpeedText
+msgid "The test ran slower than the disk can go in "
+msgstr "Test bežal pomalšie, než disk dokáže, pri "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested."
+msgstr " % testovaných blokov."
+
+#: TestResult.get_SpeedText
+msgid "The disk was connected through a slow USB port."
+msgstr "Disk bol pripojený cez pomalý port USB."
+
+#: TestResult.get_SpeedText
+msgid "In the same enclosure, "
+msgstr "V tom istom externom boxe zároveň pracoval aj "
+
+#: TestResult.get_SpeedText
+msgid "another disk"
+msgstr "ďalší disk"
+
+#: TestResult.get_SpeedText
+msgid " was working at the same time; both disks share one chip."
+msgstr " – oba disky zdieľajú jeden čip."
+
+#: TestResult.get_SpeedText
+msgid "The disk has its write cache turned off."
+msgstr "Disk má vypnutú vyrovnávaciu pamäť zápisu."
+
+#: TestResult.get_EmptyText
+msgid "of the data read was all zeros. "
+msgstr "prečítaných údajov tvorili samé nuly. "
+
+#: TestResult.get_EmptyText
+msgid "A disk that supports TRIM normally returns such places without reading them, so the test did not check them."
+msgstr "Disk, ktorý podporuje TRIM, takéto miesta spravidla vracia bez toho, aby ich čítal, test ich teda nepreveril."
+
+#: TestResult.get_EmptyText
+msgid "Whether the disk really read them could not be measured."
+msgstr "Či ich disk naozaj čítal, sa nepodarilo zmerať."
+
+#: TestResult.get_EmptyText
+msgid "Response of the disk in these places: "
+msgstr "Odozva disku na týchto miestach: "
+
+#: TestResult.get_EmptyText
+msgid ", in places with data: "
+msgstr ", na miestach s údajmi: "
+
+#: TestResult.get_EmptyText
+msgid "The disk really read them."
+msgstr "Disk ich naozaj čítal."
+
+#: TestResult.get_EmptyText
+msgid "The disk returned them without reading its platters, so the test did not check them."
+msgstr "Disk ich vrátil bez čítania platní, test ich teda nepreveril."
+
+#: TestResult.get_DropoutPlaces
+msgid " and "
+msgstr " a "
+
+#: TestResult.get_Title
+msgid "Write retest"
+msgstr "Opakovaný test zápisu"
+
+#: TestResult.get_Title
+msgid "Read retest"
+msgstr "Opakovaný test čítania"
+
+#: TestResult.get_Title
+msgid "Quick write test"
+msgstr "Rýchly test zápisu"
+
+#: TestResult.get_Title
+msgid "Quick read test"
+msgstr "Rýchly test čítania"
+
+#: TestResult.get_Title
+msgid "Full write test"
+msgstr "Úplný test zápisu"
+
+#: TestResult.get_Title
+msgid "Full read test"
+msgstr "Úplný test čítania"
+
+#: SurfaceTester.Run
+msgid "The disk is no longer where the program last saw it: it was disconnected, or Windows gave it a different number. The test did not start and nothing was written to any disk."
+msgstr "Disk už nie je tam, kde ho program naposledy videl: odpojil sa alebo mu systém Windows pridelil iné číslo. Test sa nespustil a na žiadny disk sa nič nezapísalo."
+
+#: SurfaceTester.Run
+msgid "dismounting volumes and preparing the disk…"
+msgstr "odpájajú sa zväzky a pripravuje sa disk…"
+
+#: SurfaceTester.Run
+msgid "The disk could not be opened: "
+msgstr "Disk sa nepodarilo otvoriť: "
+
+#: SurfaceTester.Run
+msgid "Access to the disk was denied. The program must run as administrator."
+msgstr "Prístup k disku bol odmietnutý. Program musí byť spustený ako správca."
+
+#: SurfaceTester.Run
+msgid "Out of memory."
+msgstr "Nedostatok pamäte."
+
+#: SurfaceTester.Run
+msgid "A disk this old may not manage a write for which it has to move its heads. Before each write the program therefore briefly reads the start of the track it writes to, so that the heads move during the read."
+msgstr "Takýto starý disk nemusí zvládnuť zápis, pri ktorom musí presunúť hlavy. Program preto pred každým zápisom krátko prečíta začiatok stopy, na ktorú zapisuje, aby sa hlavy presunuli už pri čítaní."
+
+#: SurfaceTester.Run
+msgid " Windows does not give the track size, so the place of the write itself is read."
+msgstr " Systém Windows neuvádza veľkosť stopy, preto sa číta priamo miesto zápisu."
+
+#: SurfaceTester.Run
+msgid " Disk geometry according to Windows (cylinders/heads/sectors per track): "
+msgstr " Geometria disku podľa systému Windows (cylindre/hlavy/sektory na stopu): "
+
+#: SurfaceTester.Run
+msgid "waiting for Windows to finish working with the disk after preparing it…"
+msgstr "čaká sa, kým systém Windows po príprave disku prestane s diskom pracovať…"
+
+#: SurfaceTester.Run
+msgid "preparing random data…"
+msgstr "pripravujú sa náhodné údaje…"
+
+#: SurfaceTester.Run
+msgid "verifying the written data by reading it back…"
+msgstr "overujú sa zapísané údaje spätným čítaním…"
+
+#: SurfaceTester.Run
+msgid "At some places the write did not succeed at first and the program repeated it after a short pause (repeats: "
+msgstr "Na niektorých miestach sa zápis nepodaril na prvý raz a program ho po krátkej prestávke zopakoval (počet opakovaní: "
+
+#: SurfaceTester.Run
+msgid "; most attempts for one place that was written: "
+msgstr "; najviac pokusov na jedno miesto, ktoré sa zapísalo: "
+
+#: SurfaceTester.Run
+msgid "finishing the write…"
+msgstr "dokončuje sa zápis…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk predates LBA addressing. Disks this old may not handle large requests, so the test works in pieces of "
+msgstr "Disk pochádza z obdobia pred adresovaním LBA. Také staré disky nemusia zvládnuť veľké požiadavky, preto test pracuje po častiach s veľkosťou "
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk cannot handle requests of "
+msgstr "Disk nezvláda požiadavky s veľkosťou "
+
+#: SurfaceTester.CheckRequestSize
+msgid " (found during the previous test). The test therefore works in pieces of "
+msgstr " (zistené pri predchádzajúcom teste). Test preto pracuje po častiach s veľkosťou "
+
+#: SurfaceTester.CheckRequestSize
+msgid "checking how large requests the disk can handle (this can take several minutes on a very old disk)…"
+msgstr "zisťuje sa, aké veľké požiadavky disk zvláda (pri veľmi starom disku to môže trvať aj niekoľko minút)…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "A stretch of "
+msgstr "Úsek s veľkosťou "
+
+#: SurfaceTester.CheckRequestSize
+msgid " at the start of the disk could not be read in one request ("
+msgstr " na začiatku disku sa nepodarilo prečítať naraz ("
+
+#: SurfaceTester.CheckRequestSize
+msgid "), but in pieces of "
+msgstr "), ale po častiach s veľkosťou "
+
+#: SurfaceTester.CheckRequestSize
+msgid " all of it was read. Some very old disks behave this way. The test therefore works in smaller pieces."
+msgstr " sa prečítal celý. Takto sa správajú niektoré veľmi staré disky. Test preto pracuje po menších častiach."
+
+#: SurfaceTester.WarmUp
+msgid "waking the disk…"
+msgstr "prebúdza sa disk…"
+
+#: SurfaceTester.MeasureReference
+msgid "measuring the read speed for comparison…"
+msgstr "meria sa rýchlosť čítania na porovnanie…"
+
+#: SurfaceTester.MeasureReference
+msgid "Read speed for comparison with writing: "
+msgstr "Rýchlosť čítania na porovnanie so zápisom: "
+
+#: SurfaceTester.MeasureReference
+msgid " at the start of the disk, "
+msgstr " na začiatku disku, "
+
+#: SurfaceTester.MeasureReference
+msgid " at the end."
+msgstr " na konci."
+
+#: SurfaceTester.FinishSsd
+msgid "The disk does not report TRIM support, so its blocks were not released after the test."
+msgstr "Disk nehlási podporu príkazu TRIM, jeho bloky sa preto po teste neuvoľnili."
+
+#: SurfaceTester.FinishSsd
+msgid "zeroing the start and end of the disk…"
+msgstr "nuluje sa začiatok a koniec disku…"
+
+#: SurfaceTester.TrimAll
+msgid "releasing SSD blocks with TRIM – "
+msgstr "uvoľňujú sa bloky SSD príkazom TRIM – "
+
+#: SurfaceTester.TrimAll
+msgid "The TRIM command failed after the test ("
+msgstr "Príkaz TRIM po teste zlyhal ("
+
+#: SurfaceTester.TrimAll
+msgid "). The disk is usable; the blocks will be released when it is formatted."
+msgstr "). Disk je použiteľný, bloky sa uvoľnia pri jeho formátovaní."
+
+#: SurfaceTester.TrimAll
+msgid "After the test the whole disk was released with the TRIM command."
+msgstr "Po teste sa celý disk uvoľnil príkazom TRIM."
+
+#: SurfaceTester.DoChunk
+msgid "The disk stopped responding (a long run of instant errors) at position "
+msgstr "Disk prestal odpovedať (dlhý rad okamžitých chýb) na pozícii "
+
+#: SurfaceTester.DoChunk
+msgid ". Last error: "
+msgstr ". Posledná chyba: "
+
+#: SurfaceTester.JudgeEmpty
+msgid "checking whether the disk really read the empty areas…"
+msgstr "zisťuje sa, či disk prázdne miesta naozaj čítal…"
+
+#: SurfaceTester.VerifyChunk
+msgid "verifying the written data by reading it back – "
+msgstr "overujú sa zapísané údaje spätným čítaním – "
+
+#: SurfaceTester.WriteWithSeek
+msgid "  the write at position "
+msgstr "  zápis na pozícii "
+
+#: SurfaceTester.WriteWithSeek
+msgid " succeeded only on attempt "
+msgstr " sa podaril až na "
+
+#: SurfaceTester.WriteWithSeek
+msgid "."
+msgstr ". pokus."
+
+#: SurfaceTester.Transfer
+msgid "The place where the disk was disconnected ("
+msgstr "Miesto, na ktorom sa disk odpojil ("
+
+#: SurfaceTester.Transfer
+msgid ") was read successfully after the disk returned."
+msgstr "), sa po jeho návrate podarilo prečítať."
+
+#: SurfaceTester.Transfer
+msgid ") was written successfully after the disk returned."
+msgstr "), sa po jeho návrate podarilo zapísať."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected "
+msgstr "Disk sa počas testu odpojil už "
+
+#: SurfaceTester.Reconnect
+msgid " times during the test, most recently at position "
+msgstr " ×, naposledy na pozícii "
+
+#: SurfaceTester.Reconnect
+msgid ". The test therefore ended."
+msgstr ". Test sa preto skončil."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected at position "
+msgstr "Disk sa odpojil na pozícii "
+
+#: SurfaceTester.Reconnect
+msgid ". Waiting for it to return, at most "
+msgstr ". Čaká sa na jeho návrat, najviac "
+
+#: SurfaceTester.Reconnect
+msgid " and did not return within "
+msgstr " a do "
+
+#: SurfaceTester.Reconnect
+msgid " s ("
+msgstr " s sa nevrátil ("
+
+#: SurfaceTester.Reconnect
+msgid "the disk was disconnected, waiting for it to return ("
+msgstr "disk sa odpojil, čaká sa na jeho návrat (ešte"
+
+#: SurfaceTester.Reconnect
+msgid " s left)…"
+msgstr " s)…"
+
+#: SurfaceTester.Reconnect
+msgid " (now as Disk "
+msgstr " (teraz ako Disk "
+
+#: SurfaceTester.Reconnect
+msgid "The disk returned after "
+msgstr "Disk sa po "
+
+#: SurfaceTester.Reconnect
+msgid " s"
+msgstr " s vrátil"
+
+#: SurfaceTester.Reconnect
+msgid "; the test continues."
+msgstr "; test pokračuje."
+
+#: SurfaceTester.TryReattach
+msgid "Several disks with the same identification are connected now, so the tested one cannot be told apart safely. The test therefore does not continue."
+msgstr "Teraz je pripojených viac diskov s rovnakým označením, takže sa nedá bezpečne rozoznať, ktorý z nich je testovaný. Test preto nepokračuje."
+
+#: SurfaceTester.TryReattach
+msgid "The disk reports no serial number by which it could be recognised safely after it returns. The write test therefore does not continue."
+msgstr "Disk nehlási sériové číslo, podľa ktorého by sa dal po návrate bezpečne rozpoznať. Test zápisu preto nepokračuje."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, the program did not find the data that was on it before the disconnection, so it cannot be sure this is the same disk. The test therefore does not continue."
+msgstr "Po návrate na ňom program nenašiel údaje, ktoré tam boli pred odpojením, takže nie je isté, či ide o ten istý disk. Test preto nepokračuje."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, it could not be prepared for writing again: "
+msgstr "Po návrate sa ho nepodarilo znova pripraviť na zápis: "
+
+#: SurfaceTester.FatalText
+msgid "Windows did not allow writing to the disk (access denied). A volume on the disk could not be dismounted."
+msgstr "Systém Windows nepovolil zápis na disk (prístup odmietnutý). Niektorý zväzok na disku sa nepodarilo odpojiť."
+
+#: SurfaceTester.FatalText
+msgid "The disk is write-protected."
+msgstr "Disk je chránený proti zápisu."
+
+#: SurfaceTester.FatalText
+msgid "The disk was disconnected or stopped responding during the test: "
+msgstr "Disk sa počas testu odpojil alebo prestal odpovedať: "
+
+#: SurfaceTester.FatalText
+msgid "The test cannot continue: "
+msgstr "Test nemôže pokračovať: "
+
+#: UsbLink.get_Name
+msgid "USB 1.x (1.5 Mb/s)"
+msgstr "USB 1.x (1,5 Mb/s)"
+
+#: UsbLink.get_Name
+msgid "USB 3.1/3.2 (10 Gb/s or more)"
+msgstr "USB 3.1/3.2 (10 Gb/s a viac)"
+
+#: MainForm.StartAutomation
+msgid "Automatic writing to a real disk requires the --erase-serial parameter."
+msgstr "Automatický zápis na skutočný disk vyžaduje parameter --erase-serial."
+
+#: MainForm.StartAutomation
+msgid "The disk's SMART data could not be read, so the serial number cannot be verified."
+msgstr "Údaje SMART disku sa nepodarilo načítať, sériové číslo nemožno overiť."
+
+#: MainForm.StartAutomation
+msgid "The serial number of the selected disk ("
+msgstr "Sériové číslo vybraného disku ("
+
+#: MainForm.StartAutomation
+msgid ") does not match the one given ("
+msgstr ") sa nezhoduje so zadaným ("
+
+#: MainForm.StartAutomation
+msgid "). Nothing was written."
+msgstr "). Nič sa nezapísalo."
+
+#: MainForm.StartAutomation
+msgid "The test could not be started."
+msgstr "Test sa nepodarilo spustiť."
+
+#: DiskInfo.get_Title
+msgid "Disk "
+msgstr "Disk "
+
+#: MainForm.BuildUi
+msgid "Disk:"
+msgstr "Disk:"
+
+#: MainForm.ShowDisk
+msgid "firmware: "
+msgstr "firmvér: "
+
+#: SmartHelp.Realloc
+msgid "Places the disk could no longer use and has replaced with spare ones. A healthy disk has 0. A number that keeps growing means the disk is wearing out: back up your data and plan a replacement."
+msgstr "Miesta, ktoré disk už nedokázal používať a nahradil ich rezervnými. Zdravý disk má 0. Ak číslo stále rastie, disk dosluhuje: zálohujte údaje a počítajte s výmenou disku."
+
+#: SmartHelp.Pending
+msgid "Places the disk could not read and has set aside. The next write to them either repairs them or replaces them with spare ones. Anything above 0 means that some data may be unreadable; a full write test shows whether the places recover."
+msgstr "Miesta, ktoré disk nedokázal prečítať a ktoré si poznačil. Najbližší zápis ich buď opraví, alebo nahradí rezervnými. Čokoľvek nad 0 znamená, že časť údajov môže byť nečitateľná; úplný test zápisu ukáže, či sa miesta zotavia."
+
+#: SmartHelp.OfflineBad
+msgid "Unreadable places the disk found during its own background check. They may mean lost data; a full write test shows whether they recover."
+msgstr "Nečitateľné miesta, ktoré disk našiel pri vlastnej kontrole na pozadí. Môžu znamenať stratené údaje; úplný test zápisu ukáže, či sa zotavia."
+
+#: SmartHelp.Uncorrectable
+msgid "How many times the disk failed to read or write data even with its own error correction. The counter never goes back down, so a small number may be years old. A number that grows is a bad sign."
+msgstr "Koľkokrát sa disku nepodarilo prečítať alebo zapísať údaje ani s vlastnou opravou chýb. Počítadlo nikdy neklesá, takže malé číslo môže byť roky staré. Ak číslo rastie, je to zlé znamenie."
+
+#: SmartHelp.Crc
+msgid "Errors on the way between the disk and the computer, not on the disk itself. The usual cause is a poor or loose cable, enclosure or port. The counter never resets; if it keeps growing, replace the cable."
+msgstr "Chyby na ceste medzi diskom a počítačom, nie na samotnom disku. Obvyklou príčinou je zlý alebo uvoľnený kábel, externý box či port. Počítadlo sa nikdy nenuluje; ak stále rastie, vymeňte kábel."
+
+#: SmartHelp.MakerFigure
+msgid "Every maker counts this figure in its own way and a large raw number is often normal, on Seagate disks for example. Only the Value and Threshold columns matter here."
+msgstr "Tento údaj počíta každý výrobca po svojom a veľký nameraný údaj býva normálny, napríklad pri diskoch Seagate. Tu sú dôležité iba stĺpce Hodnota a Prah."
+
+#: SmartHelp.Unknown
+msgid "The maker does not publish what this number means. Only the Value and Threshold columns matter here."
+msgstr "Výrobca nezverejňuje, čo toto číslo znamená. Tu sú dôležité iba stĺpce Hodnota a Prah."
+
+#: SmartHelp.Hours
+msgid "How long the disk has been switched on in its whole life. It tells you how old the disk is, not how healthy."
+msgstr "Ako dlho bol disk za celý život zapnutý. Hovorí o tom, aký je disk starý, nie aký je zdravý."
+
+#: SmartHelp.Cycles
+msgid "How many times the disk has been switched on or started spinning."
+msgstr "Koľkokrát bol disk zapnutý alebo roztočený."
+
+#: SmartHelp.SpinRetry
+msgid "How many times the disk needed more than one attempt to get its platters up to speed. Anything above 0 points to a worn motor or a weak power supply."
+msgstr "Koľkokrát disk potreboval viac ako jeden pokus, aby roztočil platne na potrebné otáčky. Čokoľvek nad 0 ukazuje na opotrebovaný motor alebo slabý napájací zdroj."
+
+#: SmartHelp.Parking
+msgid "How many times the heads have parked. Disks are built for hundreds of thousands of such cycles, so a high number alone is not a fault."
+msgstr "Koľkokrát disk zaparkoval hlavy. Disky sú stavané na státisíce takýchto cyklov, takže vysoké číslo samo osebe nie je porucha."
+
+#: SmartHelp.PowerLoss
+msgid "How many times the disk lost power without being shut down properly. It is not a fault of the disk, but data being written at that moment can be lost."
+msgstr "Koľkokrát disk prišiel o napájanie bez riadneho vypnutia. Nie je to porucha disku, ale údaje, ktoré sa v tej chvíli zapisujú, sa môžu stratiť."
+
+#: SmartHelp.Temperature
+msgid "The temperature of the disk now. Long-term heat shortens a disk's life; good airflow around the disk helps."
+msgstr "Aktuálna teplota disku. Dlhodobé teplo skracuje životnosť disku; pomáha dobré prúdenie vzduchu okolo neho."
+
+#: SmartHelp.Life
+msgid "How much of the life in writes that the SSD was designed for is used up or left. An SSD usually keeps working past the end of it, but then it should be replaced."
+msgstr "Koľko zo životnosti, na ktorú je SSD navrhnutý z hľadiska zápisov, je spotrebované alebo zostáva. SSD zvyčajne funguje aj potom, ale vtedy by sa mal vymeniť."
+
+#: SmartHelp.Cells
+msgid "Memory cells that have failed, or the spare ones that stand in for them. A few failures over the years are normal. A number that grows quickly, or a reserve that is running out, means the SSD is wearing out."
+msgstr "Pamäťové bunky, ktoré zlyhali, alebo rezervné bunky, ktoré ich zastupujú. Niekoľko zlyhaní za roky je normálnych. Rýchlo rastúce číslo alebo dochádzajúca rezerva znamená, že SSD dosluhuje."
+
+#: SmartHelp.Totals
+msgid "How much the disk has read or written in its whole life. It is a measure of use, not of health."
+msgstr "Koľko toho disk za celý život prečítal alebo zapísal. Je to miera používania, nie zdravia."
+
+#: SmartHelp.Timeout
+msgid "Commands the disk did not finish in time. The cause is often a cable or the power supply; together with other errors it points to the disk itself."
+msgstr "Príkazy, ktoré disk nestihol dokončiť včas. Príčinou býva kábel alebo napájanie; spolu s ďalšími chybami to ukazuje na samotný disk."
+
+#: SmartHelp.EndToEnd
+msgid "Data that got damaged inside the disk on its way to or from the platters. Anything above 0 is a serious fault of the disk."
+msgstr "Údaje, ktoré sa poškodili vnútri disku cestou na platne alebo z nich. Čokoľvek nad 0 je vážna porucha disku."
+
+#: SmartHelp.Shocks
+msgid "Shocks or falls the disk registered while it was running."
+msgstr "Otrasy alebo pády, ktoré disk zaznamenal počas chodu."
+
+#: SmartHelp.CriticalWarning
+msgid "Warnings the SSD raises about itself: little spare capacity, overheating, lost reliability, read-only mode or a failed backup of its memory. Any warning is a reason to back up at once."
+msgstr "Varovania, ktoré SSD hlási sám o sebe: málo rezervnej kapacity, prehriatie, znížená spoľahlivosť, režim iba na čítanie alebo zlyhanie zálohy pamäte. Každé varovanie je dôvodom na okamžité zálohovanie."
+
+#: SmartHelp.ErrorLog
+msgid "How many entries the SSD has in its error log. Many of them are harmless, such as a command the SSD does not support, so the number alone says little."
+msgstr "Koľko záznamov má SSD v protokole chýb. Mnohé z nich sú neškodné, napríklad príkaz, ktorý SSD nepodporuje, takže samotné číslo hovorí málo."
+
+#: MainForm.BuildSmartTab
+msgid "Click a row to see what it means."
+msgstr "Kliknutím na riadok zobrazíte vysvetlenie údaja."
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "Vzhľad okna: svetlý, tmavý alebo podľa systému"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "Podľa systému"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "Svetlý"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "Tmavý"
+
+#: SelfTest
+msgid "Stop"
+msgstr "Zastaviť"
+
+#: SelfTest
+msgid "Stops the self-test that is running on the disk."
+msgstr "Zastaví vlastný test, ktorý na disku práve beží."
+
+#: SelfTest
+msgid "Disk self-test: "
+msgstr "Vlastný test disku: "
+
+#: SelfTest
+msgid "Disk self-test"
+msgstr "Vlastný test disku"
+
+#: SelfTest
+msgid "Short"
+msgstr "Krátky"
+
+#: SelfTest
+msgid "Short (about {0})"
+msgstr "Krátky (asi {0})"
+
+#: SelfTest
+msgid "Extended"
+msgstr "Rozšírený"
+
+#: SelfTest
+msgid "Extended (about {0})"
+msgstr "Rozšírený (asi {0})"
+
+#: SelfTest
+msgid "electronics"
+msgstr "elektronika"
+
+#: SelfTest
+msgid "the disk's mechanics"
+msgstr "mechanika disku"
+
+#: SelfTest
+msgid "reading data"
+msgstr "čítanie dát"
+
+#: SelfTest
+msgid "the disk shows signs of a knock or a fall"
+msgstr "disk nesie známky nárazu alebo pádu"
+
+#: SelfTest
+msgid "controller memory"
+msgstr "pamäť radiča"
+
+#: SelfTest
+msgid "SMART data"
+msgstr "údaje SMART"
+
+#: SelfTest
+msgid "memory backup"
+msgstr "zálohovanie pamäte"
+
+#: SelfTest
+msgid "the disk's internal records"
+msgstr "vnútorné záznamy disku"
+
+#: SelfTest
+msgid "remaining life"
+msgstr "životnosť"
+
+#: SelfTest
+msgid "the disk did not say which part"
+msgstr "disk neuviedol, ktorá časť"
+
+#: SelfTest
+msgid "This disk or its adapter offers no self-test."
+msgstr "Tento disk alebo jeho adaptér vlastný test neponúka."
+
+#: SelfTest
+msgid "Test running: {0} % done."
+msgstr "Beží test: hotovo {0} %."
+
+#: SelfTest
+msgid "Extended test running: {0} % done."
+msgstr "Beží rozšírený test: hotovo {0} %."
+
+#: SelfTest
+msgid "Short test running: {0} % done."
+msgstr "Beží krátky test: hotovo {0} %."
+
+#: SelfTest
+msgid "The disk has no test on record."
+msgstr "Disk nemá zaznamenaný žiadny test."
+
+#: SelfTest
+msgid "Results of earlier tests cannot be read from this disk."
+msgstr "Výsledky predchádzajúcich testov sa z tohto disku nedajú prečítať."
+
+#: SelfTest
+msgid "Last test: "
+msgstr "Posledný test: "
+
+#: SelfTest
+msgid "Last extended test: "
+msgstr "Posledný rozšírený test: "
+
+#: SelfTest
+msgid "Last short test: "
+msgstr "Posledný krátky test: "
+
+#: SelfTest
+msgid "no errors"
+msgstr "bez chýb"
+
+#: SelfTest
+msgid "stopped before it finished"
+msgstr "zastavený pred dokončením"
+
+#: SelfTest
+msgid "interrupted by a power-off or a reset"
+msgstr "prerušený vypnutím alebo reštartom"
+
+#: SelfTest
+msgid "the disk could not finish it"
+msgstr "disk ho nedokázal dokončiť"
+
+#: SelfTest
+msgid "FAILED – {0}"
+msgstr "ZLYHAL – {0}"
+
+#: SelfTest
+msgid "within the last power-on hour"
+msgstr "v poslednej hodine prevádzky"
+
+#: SelfTest
+msgid "{0} power-on hours ago"
+msgstr "pred {0} h prevádzky"
+
+#: SelfTest
+msgid "First unreadable place: sector {0}."
+msgstr "Prvé nečitateľné miesto: sektor {0}."
+
+#: SelfTest
+msgid "The disk runs the self-test itself, with its own electronics, and stores the result in its own memory. The short test checks the electronics, the mechanics and a small part of the surface. The extended test reads the whole surface. The data on the disk is not changed. The test runs inside the disk: you can close the program, but switching the computer off interrupts the test. Do not run it together with a surface test, they would only slow each other down."
+msgstr "Vlastný test (self-test) vykonáva disk sám svojou elektronikou a výsledok si zapíše do vlastnej pamäte. Krátky preverí elektroniku, mechaniku a malú časť povrchu. Rozšírený prečíta celý povrch. Dáta na disku sa nemenia. Test beží vnútri disku: program môžete zavrieť, ale vypnutie počítača test preruší. Nespúšťajte ho súčasne s testom povrchu, len by sa navzájom zdržiavali."
+
+#: SelfTest
+msgid "The disk or its adapter refused the command."
+msgstr "Disk alebo jeho adaptér príkaz odmietol."
+
+#: SelfTest
+msgid "The disk refused the command. For NVMe disks Windows allows it only from version 10 1903."
+msgstr "Disk príkaz odmietol. Pri diskoch NVMe ho Windows dovoľuje až od verzie 10 1903."
+
+#: SelfTest
+msgid "The test could not be started. "
+msgstr "Test sa nepodarilo spustiť. "
+
+#: SelfTest
+msgid "The test could not be stopped. "
+msgstr "Test sa nepodarilo zastaviť. "
+
+#: SelfTest
+msgid "test stopped."
+msgstr "test zastavený."
+
+#: SelfTest
+msgid "extended test started. It runs inside the disk, the data is not changed."
+msgstr "spustený rozšírený test. Beží vnútri disku, dáta sa nemenia."
+
+#: SelfTest
+msgid "short test started. It runs inside the disk, the data is not changed."
+msgstr "spustený krátky test. Beží vnútri disku, dáta sa nemenia."
+
+#: SelfTest
+msgid "Windows allows the next self-test of an NVMe disk only about ten minutes after the previous one. Try again in a while."
+msgstr "Windows dovolí ďalší vlastný test disku NVMe až asi desať minút po predchádzajúcom. Skúste to o chvíľu."
+
+#: SurfaceTest
+msgid " Geometry according to the disk itself (cylinders/heads/sectors per track): "
+msgstr " Geometria podľa údajov samotného disku (cylindre/hlavy/sektory na stopu): "

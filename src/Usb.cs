@@ -10,6 +10,7 @@ namespace TotalDiskTest
         public int Speed = -1;              // 0 = low, 1 = full, 2 = high (USB 2.0), 3 = SuperSpeed, 4 = SuperSpeed+
         public bool CapabilityKnown;
         public bool SuperSpeedCapable;      // zařízení umí USB 3, i když teď běží pomaleji
+        public string DeviceId;             // identifikátor zařízení USB (čipu rámečku); dva disky se stejným sdílejí jeden rámeček. Nezobrazuje se, obsahuje sériové číslo.
 
         public bool IsSlow { get { return Speed >= 0 && Speed < 3; } }
 
@@ -29,7 +30,11 @@ namespace TotalDiskTest
             }
         }
 
-        /// <summary>Přibližná nejvyšší přenosová rychlost dosažitelná v praxi (bajty za sekundu).</summary>
+        /// <summary>
+        /// Přibližná přenosová rychlost dosažitelná v praxi (bajty za sekundu). U USB 2.0 je to odhad, ne strop:
+        /// teoreticky se vejde asi 53 MB/s, běžné můstky dávají 30 až 45 MB/s (změřeno 42 MB/s při zápisu na pevný
+        /// disk přes adaptér IDE na USB 2.0). Texty proto říkají „kolem“, ne „nejvýš“.
+        /// </summary>
         public double PracticalSpeed
         {
             get
@@ -38,7 +43,7 @@ namespace TotalDiskTest
                 {
                     case 0: return 0.15e6;
                     case 1: return 1e6;
-                    case 2: return 35e6;
+                    case 2: return 40e6;
                     default: return 0;
                 }
             }
@@ -114,7 +119,9 @@ namespace TotalDiskTest
                 {
                     int port = Address(dn);
                     if (port <= 0) return null;
-                    return QueryHub(hub, port);
+                    UsbLink link = QueryHub(hub, port);
+                    if (link != null) link.DeviceId = DeviceId(dn);
+                    return link;
                 }
                 dn = parent;
             }
@@ -159,11 +166,15 @@ namespace TotalDiskTest
             key.pid = 256;                                   // DEVPKEY_Device_InstanceId
             byte[] buf = new byte[1024];
             int size = buf.Length, type;
-            if (CM_Get_Device_Interface_Property(iface, ref key, out type, buf, ref size, 0) == 0 && size >= 4)
+            try
             {
-                string s = System.Text.Encoding.Unicode.GetString(buf, 0, size).TrimEnd('\0');
-                if (s.Length > 0) return s;
+                if (CM_Get_Device_Interface_Property(iface, ref key, out type, buf, ref size, 0) == 0 && size >= 4)
+                {
+                    string s = System.Text.Encoding.Unicode.GetString(buf, 0, size).TrimEnd('\0');
+                    if (s.Length > 0) return s;
+                }
             }
+            catch (EntryPointNotFoundException) { }      // Windows 7 tuto funkci nemají; poslouží záložní postup níže
             // Záložní postup: identifikátor zařízení se dá odvodit z cesty rozhraní.
             string p = iface;
             if (p.StartsWith(@"\\?\")) p = p.Substring(4);

@@ -1,0 +1,2541 @@
+# Français translation of Total Disk Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: fr\n"
+"X-Native-Name: Français\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: LegendControl.OnPaint
+msgid "not tested"
+msgstr "non testé"
+
+#: LegendControl.OnPaint
+msgid "OK"
+msgstr "OK"
+
+#: LegendControl.OnPaint
+msgid "slow response"
+msgstr "réponse lente"
+
+#: LegendControl.OnPaint
+msgid "error"
+msgstr "erreur"
+
+#: LegendControl.OnPaint
+msgid "being tested now"
+msgstr "en cours de test"
+
+#: WriteConfirmDialog..ctor
+msgid "Write test – confirmation"
+msgstr "Test d'écriture – confirmation"
+
+#: WriteConfirmDialog..ctor
+msgid "The write test erases all data on the disk"
+msgstr "Le test d'écriture efface toutes les données du disque"
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nCapacity: "
+msgstr "\r\nCapacité : "
+
+#: WriteConfirmDialog..ctor
+msgid "   ·   serial number: "
+msgstr "   ·   numéro de série : "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nVolumes on the disk: "
+msgstr "\r\nVolumes sur le disque : "
+
+#: WriteConfirmDialog..ctor
+msgid "File: "
+msgstr "Fichier : "
+
+#: WriteConfirmDialog..ctor
+msgid "\r\nSize: "
+msgstr "\r\nTaille : "
+
+#: WriteConfirmDialog..ctor
+msgid "The quick test overwrites only samples spread across the whole disk, but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "Le test rapide n'écrase que des échantillons répartis sur tout le disque, mais il supprime tout de même toutes les partitions et le système de fichiers. Les données du disque seront perdues."
+
+#: WriteConfirmDialog..ctor
+msgid "The retest overwrites only the blocks that were slow or bad in the previous test ("
+msgstr "Le nouveau test n'écrase que les blocs qui étaient lents ou défectueux lors du test précédent ("
+
+#: WriteConfirmDialog..ctor
+msgid "), but it still removes all partitions and the file system. The data on the disk will be lost."
+msgstr "), mais il supprime tout de même toutes les partitions et le système de fichiers. Les données du disque seront perdues."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles the memory can take."
+msgstr "Toutes les partitions seront supprimées et tout le disque sera écrasé. Les données ne pourront pas être récupérées. Une écriture complète consomme un des quelques centaines à quelques milliers de cycles de réécriture que la mémoire peut supporter."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and, once the whole disk has been written, read back and compared. This also reveals a disk that reports more capacity than it has."
+msgstr "\r\n\r\nDes données aléatoires sont écrites puis, une fois tout le disque écrit, relues et comparées. Cela révèle aussi un disque qui annonce une capacité supérieure à sa capacité réelle."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nRandom data is written and then read back and compared. Only the full test reliably checks that the disk really has the capacity it reports."
+msgstr "\r\n\r\nDes données aléatoires sont écrites, puis relues et comparées. Seul le test complet vérifie de façon fiable que le disque a vraiment la capacité qu'il annonce."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the whole disk will be overwritten. The data cannot be recovered. A full write uses up one of the several hundred to several thousand rewrite cycles an SSD can take."
+msgstr "Toutes les partitions seront supprimées et tout le disque sera écrasé. Les données ne pourront pas être récupérées. Une écriture complète consomme un des quelques centaines à quelques milliers de cycles de réécriture qu'un SSD peut supporter."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nOn an SSD, random data is written and then immediately read back and compared. Finally the whole disk is released with the TRIM command."
+msgstr "\r\n\r\nSur un SSD, des données aléatoires sont écrites, puis immédiatement relues et comparées. À la fin, tout le disque est libéré avec la commande TRIM."
+
+#: WriteConfirmDialog..ctor
+msgid "All partitions will be removed and the entire disk surface will be overwritten with zeros. The data cannot be recovered."
+msgstr "Toutes les partitions seront supprimées et toute la surface du disque sera écrasée par des zéros. Les données ne pourront pas être récupérées."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the test the disk will be empty. Before using it again, initialize and format it in Disk Management."
+msgstr "\r\n\r\nAprès le test, le disque sera vide. Avant de le réutiliser, initialisez-le et formatez-le dans la Gestion des disques."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nThe read test runs first; the write test starts automatically after it."
+msgstr "\r\n\r\nLe test de lecture s'exécute en premier ; le test d'écriture démarre automatiquement ensuite."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the whole written disk."
+msgstr "\r\n\r\nAprès l'écriture, le test de lecture démarre automatiquement et lit tout le disque écrit."
+
+#: WriteConfirmDialog..ctor
+msgid "\r\n\r\nAfter the write, the read test starts on its own and reads the written samples."
+msgstr "\r\n\r\nAprès l'écriture, le test de lecture démarre automatiquement et lit les échantillons écrits."
+
+#: WriteConfirmDialog..ctor
+msgid "I understand that all data on this disk will be permanently erased."
+msgstr "Je comprends que toutes les données de ce disque seront définitivement effacées."
+
+#: WriteConfirmDialog..ctor
+msgid "Erase the disk and start the test"
+msgstr "Effacer le disque et démarrer le test"
+
+#: WriteConfirmDialog..ctor
+msgid "Cancel"
+msgstr "Annuler"
+
+#: VolumeInfo.get_Label
+msgid "(no letter)"
+msgstr "(sans lettre)"
+
+#: DiskInfo.get_InterfaceName
+msgid "unknown"
+msgstr "inconnue"
+
+#: DiskInfo.get_BusName
+msgid "virtual"
+msgstr "virtuel"
+
+#: DiskInfo.get_BusName
+msgid "Storage Spaces"
+msgstr "Espaces de stockage"
+
+#: DiskInfo.get_KindName
+msgid "file"
+msgstr "fichier"
+
+#: DiskInfo.get_KindName
+msgid "flash drive or card"
+msgstr "clé USB ou carte"
+
+#: DiskInfo.get_KindName
+msgid "memory card"
+msgstr "carte mémoire"
+
+#: DiskInfo.get_KindName
+msgid "USB storage of unknown kind"
+msgstr "stockage USB de type inconnu"
+
+#: DiskInfo.get_KindName
+msgid " rpm"
+msgstr " tr/min"
+
+#: DiskInfo.get_VolumeList
+msgid "none"
+msgstr "aucun"
+
+#: DiskInfo.get_VolumeList
+msgid " without a letter"
+msgstr " sans lettre"
+
+#: DiskInfo.get_Title
+msgid "  (system)"
+msgstr "  (système)"
+
+#: DiskInfo.get_Title
+msgid "  (the computer's boot partition)"
+msgstr "  (partition de démarrage de l'ordinateur)"
+
+#: DiskEnumerator.Probe
+msgid "Unknown disk"
+msgstr "Disque inconnu"
+
+#: DiskPrep.PrepareForWrite
+msgid "This disk holds Windows – a write test cannot be run on it."
+msgstr "Ce disque contient Windows – un test d'écriture ne peut pas y être effectué."
+
+#: DiskPrep.PrepareForWrite
+msgid "The computer starts from this disk (it holds the boot partition) – a write test cannot be run on it."
+msgstr "L'ordinateur démarre à partir de ce disque (il contient la partition de démarrage) – un test d'écriture ne peut pas y être effectué."
+
+#: DiskPrep.PrepareForWrite
+msgid "This program runs from this disk – a write test cannot be run on it."
+msgstr "Ce programme s'exécute à partir de ce disque – un test d'écriture ne peut pas y être effectué."
+
+#: DiskPrep.PrepareForWrite
+msgid "Volume "
+msgstr "Le volume "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be opened: "
+msgstr " n'a pas pu être ouvert : "
+
+#: DiskPrep.PrepareForWrite
+msgid " could not be dismounted (it is probably in use by the system): "
+msgstr " n'a pas pu être démonté (il est probablement utilisé par le système) : "
+
+#: DiskPrep.PrepareForWrite
+msgid "The disk could not be opened for writing: "
+msgstr "Impossible d'ouvrir le disque en écriture : "
+
+#: App.get_Title
+msgid " – HDD and SSD health check"
+msgstr " – contrôle de l'état des disques HDD et SSD"
+
+#: MainForm.BuildUi
+msgid "Reload disks"
+msgstr "Actualiser les disques"
+
+#: MainForm.BuildUi
+msgid "Save report…"
+msgstr "Enregistrer le rapport…"
+
+#: MainForm.BuildUi
+msgid "temperature not available"
+msgstr "température non disponible"
+
+#: MainForm.BuildUi
+msgid "Surface test"
+msgstr "Test de surface"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "Journal"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "logiciel libre (licence MIT), sans garantie"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "Télécharger les mises à jour"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "Page du projet (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "Soutenir l'auteur"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nL'adresse a été copiée dans le Presse-papiers."
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "Impossible d'ouvrir le lien :\n"
+
+#: MainForm.BuildTestTab
+msgid "Quick – samples spread across the whole disk (minutes)"
+msgstr "Rapide – échantillons répartis sur tout le disque (minutes)"
+
+#: MainForm.BuildTestTab
+msgid "Full – entire surface (hours)"
+msgstr "Complet – toute la surface (heures)"
+
+#: MainForm.BuildTestTab
+msgid "Test scope:"
+msgstr "Étendue du test :"
+
+#: MainForm.BuildTestTab
+msgid "▶  Read test"
+msgstr "▶  Test de lecture"
+
+#: MainForm.BuildTestTab
+msgid "▶  Write test"
+msgstr "▶  Test d'écriture"
+
+#: MainForm.BuildTestTab
+msgid "▶  Both tests in sequence (read, then write)"
+msgstr "▶  Les deux tests à la suite (lecture, puis écriture)"
+
+#: MainForm.BuildTestTab
+msgid "■  Stop"
+msgstr "■  Arrêter"
+
+#: MainForm.BuildTestTab
+msgid "Tests again only the blocks that the test shown in the map marked as slow or bad.\r\nEach block is tried three times and the worst result counts."
+msgstr "Teste à nouveau uniquement les blocs que le test affiché dans la carte a signalés comme lents ou défectueux.\r\nChaque bloc est essayé trois fois et le plus mauvais résultat compte."
+
+#: MainForm.BuildTestTab
+msgid "Show map:"
+msgstr "Afficher la carte :"
+
+#: MainForm.BuildTestTab
+msgid "read"
+msgstr "lecture"
+
+#: MainForm.BuildTestTab
+msgid "write"
+msgstr "écriture"
+
+#: MainForm.BuildTestTab
+msgid "the chart is drawn during the test"
+msgstr "le graphique se dessine pendant le test"
+
+#: MainForm.BuildSmartTab
+msgid "Attribute"
+msgstr "Attribut"
+
+#: MainForm.BuildSmartTab
+msgid "Value"
+msgstr "Valeur"
+
+#: MainForm.BuildSmartTab
+msgid "Worst"
+msgstr "Pire"
+
+#: MainForm.BuildSmartTab
+msgid "Thresh."
+msgstr "Seuil"
+
+#: MainForm.BuildSmartTab
+msgid "Raw value"
+msgstr "Valeur brute"
+
+#: MainForm.BuildSmartTab
+msgid "Status"
+msgstr "État"
+
+#: MainForm.BuildSmartTab
+msgid "Value and Worst are the manufacturer's normalized scores – the higher, the better. When Value drops to Threshold, the disk itself reports a failure. "
+msgstr "Valeur et Pire sont les scores normalisés du fabricant – plus ils sont élevés, mieux c'est. Quand Valeur descend jusqu'à Seuil, le disque lui-même signale une défaillance. "
+
+#: MainForm.BuildSmartTab
+msgid "For hard disks the most important attributes are 05, C5 and C6: their raw value should be 0."
+msgstr "Pour les disques durs, les attributs les plus importants sont 05, C5 et C6 : leur valeur brute doit être 0."
+
+#: MainForm.DisksScanned
+msgid "Disk disconnected: "
+msgstr "Disque déconnecté : "
+
+#: MainForm.DisksScanned
+msgid "New disk connected: "
+msgstr "Nouveau disque connecté : "
+
+#: MainForm.SelectDisk
+msgid "Disk temperature"
+msgstr "Température du disque"
+
+#: MainForm.SelectDisk
+msgid "Disk load"
+msgstr "Charge du disque"
+
+#: MainForm.SelectDisk
+msgid "Choose the scope and start a test."
+msgstr "Choisissez l'étendue et démarrez un test."
+
+#: MainForm.SelectDisk
+msgid "No disk was found."
+msgstr "Aucun disque n'a été trouvé."
+
+#: MainForm.UpdateInfo
+msgid "Test file: "
+msgstr "Fichier de test : "
+
+#: MainForm.UpdateInfo
+msgid "size "
+msgstr "taille "
+
+#: MainForm.UpdateInfo
+msgid "Type: "
+msgstr "Type : "
+
+#: MainForm.UpdateInfo
+msgid "interface: "
+msgstr "interface : "
+
+#: MainForm.UpdateInfo
+msgid "capacity: "
+msgstr "capacité : "
+
+#: MainForm.UpdateInfo
+msgid "serial number: "
+msgstr "numéro de série : "
+
+#: MainForm.UpdateInfo
+msgid "sector: "
+msgstr "secteur : "
+
+#: MainForm.UpdateInfo
+msgid " (physical "
+msgstr " (physique "
+
+#: MainForm.UpdateInfo
+msgid "no"
+msgstr "non"
+
+#: MainForm.UpdateInfo
+msgid "yes"
+msgstr "oui"
+
+#: MainForm.UpdateInfo
+msgid "volumes: "
+msgstr "volumes : "
+
+#: MainForm.UpdateInfo
+msgid "shares its enclosure with: "
+msgstr "partage son boîtier avec : "
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program could not be started as administrator ("
+msgstr "⚠  Le programme n'a pas pu être démarré en tant qu'administrateur ("
+
+#: MainForm.UpdateInfo
+msgid "), so it cannot run surface tests or, for most disks, read SMART data. Copy it to a local disk and start it from there."
+msgstr "), il ne peut donc pas effectuer de tests de surface ni, pour la plupart des disques, lire les données SMART. Copiez-le sur un disque local et démarrez-le à partir de là."
+
+#: MainForm.UpdateInfo
+msgid "⚠  The program is not running as administrator, so it cannot run surface tests or, for most disks, read SMART data. "
+msgstr "⚠  Le programme ne s'exécute pas en tant qu'administrateur, il ne peut donc pas effectuer de tests de surface ni, pour la plupart des disques, lire les données SMART. "
+
+#: MainForm.UpdateInfo
+msgid "Close it, start it again and confirm the Windows permission prompt."
+msgstr "Fermez-le, redémarrez-le et acceptez la demande d'autorisation de Windows."
+
+#: MainForm.HoursText
+msgid " days)"
+msgstr " jours)"
+
+#: MainForm.WriteCacheWarning
+msgid "The disk has its write cache turned off, so it writes much more slowly than it reads and write tests will take longer. "
+msgstr "Le cache en écriture du disque est désactivé : le disque écrit donc beaucoup plus lentement qu'il ne lit et les tests d'écriture dureront plus longtemps. "
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault: on USB it can be turned off by the default Windows policy \"Quick removal\". To turn it on, open Device Manager → the disk → Properties → Policies and choose \"Better performance\" with \"Enable write caching on the device\"; after that always remove the disk safely before unplugging it."
+msgstr "Il s'agit d'un réglage, pas d'une panne : en USB, il peut être désactivé par la stratégie par défaut de Windows « Suppression rapide ». Pour l'activer, ouvrez Gestionnaire de périphériques → le disque → Propriétés → Stratégies et choisissez « Meilleures performances » avec « Activer le cache en écriture sur le périphérique » ; ensuite, retirez toujours le disque en toute sécurité avant de le débrancher."
+
+#: MainForm.WriteCacheWarning
+msgid "This is a setting, not a fault. To turn it on, open Device Manager → the disk → Properties → Policies and tick \"Enable write caching on the device\"."
+msgstr "Il s'agit d'un réglage, pas d'une panne. Pour l'activer, ouvrez Gestionnaire de périphériques → le disque → Propriétés → Stratégies et cochez « Activer le cache en écriture sur le périphérique »."
+
+#: MainForm.UsbWarning
+msgid "The flash drive or card reader supports USB 3, but it is connected through the slower "
+msgstr "La clé USB ou le lecteur de cartes prend en charge USB 3, mais la connexion passe par une liaison plus lente : "
+
+#: MainForm.UsbWarning
+msgid ". Plug it into a USB 3 port (usually blue) and the tests will run faster."
+msgstr ". Branchez l'appareil sur un port USB 3 (généralement bleu) et les tests seront plus rapides."
+
+#: MainForm.UsbWarning
+msgid "The disk is connected through the slow interface "
+msgstr "Le disque est connecté par une interface lente, "
+
+#: MainForm.UsbWarning
+msgid ", which in practice transfers only around "
+msgstr ", qui en pratique ne transfère qu'environ "
+
+#: MainForm.UsbWarning
+msgid ". The disk itself is usually faster, often several times, so the tests will take needlessly long"
+msgstr ". Le disque lui-même est généralement plus rapide, souvent plusieurs fois, les tests seront donc inutilement longs"
+
+#: MainForm.UsbWarning
+msgid " – a full read test about "
+msgstr " – un test de lecture complet prendrait environ "
+
+#: MainForm.UsbWarning
+msgid "The enclosure or adapter does support USB 3: plug it into a USB 3 port (usually blue) with a USB 3 cable."
+msgstr "Le boîtier ou l'adaptateur prend pourtant en charge USB 3 : branchez-le sur un port USB 3 (généralement bleu) avec un câble USB 3."
+
+#: MainForm.UsbWarning
+msgid "We recommend connecting through USB 3 (blue port, USB 3 enclosure and cable) or directly through SATA."
+msgstr "Nous recommandons une connexion en USB 3 (port bleu, boîtier et câble USB 3) ou directement en SATA."
+
+#: MainForm.NeighbourName
+msgid "disk "
+msgstr "disque "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: "
+msgstr "Température du disque : "
+
+#: MainForm.OnSmart
+msgid " °C over "
+msgstr " °C sur "
+
+#: MainForm.OnSmart
+msgid "Disk temperature: not available"
+msgstr "Température du disque : non disponible"
+
+#: MainForm.OnLoad
+msgid "Disk load: the disk is not connected right now"
+msgstr "Charge du disque : le disque n'est pas connecté actuellement"
+
+#: MainForm.OnLoad
+msgid "Disk load: measuring…"
+msgstr "Charge du disque : mesure en cours…"
+
+#: MainForm.OnLoad
+msgid "Disk load: not measured for a file"
+msgstr "Charge du disque : non mesurée pour un fichier"
+
+#: MainForm.OnLoad
+msgid "Disk load: "
+msgstr "Charge du disque : "
+
+#: MainForm.OnLoad
+msgid " %   (read "
+msgstr " %   (lecture "
+
+#: MainForm.OnLoad
+msgid ", write "
+msgstr ", écriture "
+
+#: MainForm.UpdateLifeTile
+msgid "SSD life remaining"
+msgstr "Vie restante du SSD"
+
+#: MainForm.UpdateLifeTile
+msgid "loading…"
+msgstr "chargement…"
+
+#: MainForm.UpdateLifeTile
+msgid "not known for this disk model"
+msgstr "inconnue pour ce modèle de disque"
+
+#: MainForm.UpdateLifeTile
+msgid "SMART is not available"
+msgstr "SMART n'est pas disponible"
+
+#: MainForm.UpdateLifeTile
+msgid "as reported by the disk"
+msgstr "selon les données du disque"
+
+#: MainForm.UpdateLifeTile
+msgid "total written "
+msgstr "total écrit "
+
+#: MainForm.UpdateTiles
+msgid "Disk status (SMART)"
+msgstr "État du disque (SMART)"
+
+#: MainForm.UpdateTiles
+msgid "Temperature"
+msgstr "Température"
+
+#: MainForm.UpdateTiles
+msgid "Power-on count"
+msgstr "Mises sous tension"
+
+#: MainForm.UpdateTiles
+msgid "Power-on hours"
+msgstr "Durée sous tension"
+
+#: MainForm.UpdateTiles
+msgid " more)"
+msgstr " de plus)"
+
+#: MainForm.UpdateTiles
+msgid "SMART reports no problem"
+msgstr "SMART ne signale aucun problème"
+
+#: MainForm.UpdateTiles
+msgid "normal"
+msgstr "normale"
+
+#: MainForm.UpdateTiles
+msgid "elevated"
+msgstr "élevée"
+
+#: MainForm.UpdateTiles
+msgid "too high – provide cooling"
+msgstr "trop élevée – refroidissez le disque"
+
+#: MainForm.UpdateTiles
+msgid "not available"
+msgstr "non disponible"
+
+#: MainForm.UpdateTiles
+msgid "number of power-ups"
+msgstr "nombre d'allumages du disque"
+
+#: MainForm.UpdateTiles
+msgid " days of continuous use"
+msgstr " jours d'utilisation continue"
+
+#: MainForm.UpdateTiles
+msgid " years of continuous use"
+msgstr " ans d'utilisation continue"
+
+#: MainForm.UpdateSmartList
+msgid "bad"
+msgstr "mauvais"
+
+#: MainForm.UpdateSmartList
+msgid "caution"
+msgstr "attention"
+
+#: MainForm.UpdateSmartList
+msgid "Loading SMART data…"
+msgstr "Chargement des données SMART…"
+
+#: MainForm.UpdateSmartList
+msgid "SMART data is not available: "
+msgstr "Les données SMART ne sont pas disponibles : "
+
+#: MainForm.UpdateSmartList
+msgid "unknown reason"
+msgstr "raison inconnue"
+
+#: MainForm.UpdateSmartList
+msgid "Overall status: "
+msgstr "État général : "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   data source: "
+msgstr "   ·   source des données : "
+
+#: MainForm.UpdateSmartList
+msgid "   ·   refreshed every 5 s"
+msgstr "   ·   actualisation toutes les 5 s"
+
+#: MainForm.UpdateButtons
+msgid "This disk holds Windows – it can only be tested by reading."
+msgstr "Ce disque contient Windows – il ne peut être testé qu'en lecture."
+
+#: MainForm.UpdateButtons
+msgid "The computer starts from this disk (it holds the boot partition) – it can only be tested by reading."
+msgstr "L'ordinateur démarre à partir de ce disque (il contient la partition de démarrage) – il ne peut être testé qu'en lecture."
+
+#: MainForm.UpdateButtons
+msgid "The program runs from this disk – it can only be tested by reading."
+msgstr "Le programme s'exécute à partir de ce disque – il ne peut être testé qu'en lecture."
+
+#: MainForm.RetestText
+msgid "↻  Retest slow and bad blocks"
+msgstr "↻  Retester les blocs lents et défectueux"
+
+#: MainForm.JudgeSpeed
+msgid "disk 9 (demo)"
+msgstr "disque 9 (démo)"
+
+#: MainForm.SmartSummary
+msgid "status "
+msgstr "état "
+
+#: MainForm.SmartSummary
+msgid "temperature "
+msgstr "température "
+
+#: MainForm.SmartSummary
+msgid "reallocated sectors"
+msgstr "secteurs réalloués"
+
+#: MainForm.SmartSummary
+msgid "pending sectors"
+msgstr "secteurs en attente"
+
+#: MainForm.SmartSummary
+msgid "uncorrectable sectors"
+msgstr "secteurs non corrigibles"
+
+#: MainForm.CounterName
+msgid "uncorrectable errors"
+msgstr "erreurs non corrigibles"
+
+#: MainForm.CounterName
+msgid "data integrity errors"
+msgstr "erreurs d'intégrité des données"
+
+#: MainForm.LogRunHeader
+msgid "The program is running with development switches ("
+msgstr "Le programme s'exécute avec des options de développement ("
+
+#: MainForm.LogRunHeader
+msgid "); the result may differ from a normal test."
+msgstr ") ; le résultat peut différer de celui d'un test normal."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "The selected disk is no longer where the program last saw it. It was probably disconnected and reconnected, and Windows gave it a different number. The test was therefore not started."
+msgstr "Le disque sélectionné n'est plus là où le programme l'a vu pour la dernière fois. Il a probablement été déconnecté puis reconnecté, et Windows lui a attribué un autre numéro. Le test n'a donc pas été démarré."
+
+#: MainForm.ConfirmDiskInPlace
+msgid "\r\n\r\nThe list of disks will now be loaded again. Check that the right disk is selected and start the test once more."
+msgstr "\r\n\r\nLa liste des disques va maintenant être rechargée. Vérifiez que le bon disque est sélectionné et démarrez à nouveau le test."
+
+#: MainForm.StartRetest
+msgid "SMART before the test: "
+msgstr "SMART avant le test : "
+
+#: MainForm.StartRetest
+msgid "There were more slow and bad blocks than the program remembers. The first "
+msgstr "Il y avait plus de blocs lents et défectueux que le programme ne peut en mémoriser. Seuls les "
+
+#: MainForm.StartRetest
+msgid " are tested again."
+msgstr " premiers sont testés à nouveau."
+
+#: MainForm.StartRetest
+msgid "Started "
+msgstr "Démarrage : "
+
+#: MainForm.StartRetest
+msgid "blocks: "
+msgstr "blocs : "
+
+#: MainForm.StartRetest
+msgid " (in the previous test slow: "
+msgstr " (lors du test précédent, lents : "
+
+#: MainForm.StartRetest
+msgid ", bad: "
+msgstr ", défectueux : "
+
+#: MainForm.StartRetest
+msgid "), "
+msgstr "), "
+
+#: MainForm.StartRetest
+msgid " in total; each is tried "
+msgstr " au total ; chacun est essayé "
+
+#: MainForm.StartRetest
+msgid " times"
+msgstr " fois"
+
+#: MainForm.StartRetest
+msgid "; random data is written, then read back and compared"
+msgstr " ; des données aléatoires sont écrites, puis relues et comparées"
+
+#: MainForm.BothText
+msgid "▶  Both tests in sequence (write, then read)"
+msgstr "▶  Les deux tests à la suite (écriture, puis lecture)"
+
+#: MainForm.StartTest
+msgid "\r\n\r\nDo you want to start the full test anyway?"
+msgstr "\r\n\r\nVoulez-vous quand même démarrer le test complet ?"
+
+#: MainForm.StartTest
+msgid "Slow disk connection"
+msgstr "Connexion lente du disque"
+
+#: MainForm.StartTest
+msgid "The disk has its write cache turned off, so writing will be much slower than reading."
+msgstr "Le cache en écriture du disque est désactivé, l'écriture sera donc beaucoup plus lente que la lecture."
+
+#: MainForm.BeginPhase
+msgid " – entire surface, "
+msgstr " – toute la surface, "
+
+#: MainForm.BeginPhase
+msgid " samples of "
+msgstr " échantillons de "
+
+#: MainForm.BeginPhase
+msgid " (total "
+msgstr " (total "
+
+#: MainForm.BeginPhase
+msgid "The disk is so small that a quick test would not be faster than a full one. The whole surface is tested instead."
+msgstr "Le disque est si petit qu'un test rapide ne serait pas plus rapide qu'un test complet. Toute la surface est donc testée."
+
+#: MainForm.StopTest
+msgid "Stopping the test…"
+msgstr "Arrêt du test…"
+
+#: MainForm.StatusLine
+msgid ":  block "
+msgstr " :  bloc "
+
+#: MainForm.StatusLine
+msgid " of "
+msgstr " sur "
+
+#: MainForm.StatusLine
+msgid ", attempt "
+msgstr ", essai "
+
+#: MainForm.StatusLine
+msgid "   ·   position "
+msgstr "   ·   position "
+
+#: MainForm.StatusLine
+msgid "   ·   elapsed "
+msgstr "   ·   écoulé "
+
+#: MainForm.StatusLine
+msgid "   ·   bad: "
+msgstr "   ·   défectueux : "
+
+#: MainForm.StatusLine
+msgid "   ·   slow: "
+msgstr "   ·   lents : "
+
+#: MainForm.StatusLine
+msgid "   ·   disconnections: "
+msgstr "   ·   déconnexions : "
+
+#: MainForm.StatusLine
+msgid "   ·   remaining about "
+msgstr "   ·   reste environ "
+
+#: MainForm.StatusLine
+msgid " + read-back check"
+msgstr " + contrôle par relecture"
+
+#: MainForm.StatusLine
+msgid "   ·   bad blocks: "
+msgstr "   ·   blocs défectueux : "
+
+#: MainForm.StatusLine
+msgid "   ·   ⚠ the disk is clearly damaged, you can stop the test"
+msgstr "   ·   ⚠ le disque est manifestement endommagé, vous pouvez arrêter le test"
+
+#: MainForm.OnUiTick
+msgid "The disk is clearly damaged (many slow or bad blocks). The full test keeps running, but you can stop it – the result is already clear."
+msgstr "Le disque est manifestement endommagé (nombreux blocs lents ou défectueux). Le test complet continue, mais vous pouvez l'arrêter – le résultat est déjà clair."
+
+#: MainForm.UpdateSpeedChart
+msgid "Speed along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr "Vitesse le long du disque (MB/s) – début du disque à gauche, fin à droite"
+
+#: MainForm.UpdateSpeedChart
+msgid "Write speed"
+msgstr "Vitesse d'écriture"
+
+#: MainForm.UpdateSpeedChart
+msgid "Read speed"
+msgstr "Vitesse de lecture"
+
+#: MainForm.UpdateSpeedChart
+msgid " along the disk (MB/s) – start of the disk on the left, end on the right"
+msgstr " le long du disque (MB/s) – début du disque à gauche, fin à droite"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   average "
+msgstr "   ·   moyenne "
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   dashed: reading, for comparison"
+msgstr "   ·   en tirets : lecture, pour comparaison"
+
+#: MainForm.UpdateSpeedChart
+msgid "   ·   orange: slower than the disk can go"
+msgstr "   ·   orange : plus lent que ce que le disque permet"
+
+#: MainForm.OnMapHover
+msgid "Blocks "
+msgstr "Blocs "
+
+#: MainForm.OnMapHover
+msgid "Block "
+msgstr "Bloc "
+
+#: MainForm.OnMapHover
+msgid ", OK"
+msgstr ", OK"
+
+#: MainForm.OnMapHover
+msgid ", slow response"
+msgstr ", réponse lente"
+
+#: MainForm.OnMapHover
+msgid ", ERROR"
+msgstr ", ERREUR"
+
+#: MainForm.OnMapHover
+msgid ", not tested"
+msgstr ", non testé"
+
+#: MainForm.OnMapHover
+msgid " (partly not tested)"
+msgstr " (en partie non testé)"
+
+#: MainForm.DropNote
+msgid " In addition, the disk was disconnected and reconnected "
+msgstr " De plus, le disque s'est déconnecté puis reconnecté "
+
+#: MainForm.DropNote
+msgid " times during the test."
+msgstr " fois pendant le test."
+
+#: MainForm.DropNote
+msgid " time during the test."
+msgstr " fois pendant le test."
+
+#: MainForm.PhaseFinished
+msgid "  write error"
+msgstr "  erreur d'écriture"
+
+#: MainForm.PhaseFinished
+msgid "  read error"
+msgstr "  erreur de lecture"
+
+#: MainForm.PhaseFinished
+msgid " at position "
+msgstr " à la position "
+
+#: MainForm.PhaseFinished
+msgid ", length "
+msgstr ", longueur "
+
+#: MainForm.PhaseFinished
+msgid "  verification error"
+msgstr "  erreur de vérification"
+
+#: MainForm.PhaseFinished
+msgid "the data read back does not match the data written"
+msgstr "les données relues ne correspondent pas aux données écrites"
+
+#: MainForm.PhaseFinished
+msgid "the written data cannot be read – "
+msgstr "impossible de lire les données écrites – "
+
+#: MainForm.PhaseFinished
+msgid "  … and "
+msgstr "  … et "
+
+#: MainForm.PhaseFinished
+msgid " more errors"
+msgstr " autres erreurs"
+
+#: MainForm.PhaseFinished
+msgid " failed: "
+msgstr " a échoué : "
+
+#: MainForm.PhaseFinished
+msgid " ended early at "
+msgstr " arrêté prématurément à "
+
+#: MainForm.PhaseFinished
+msgid " because the disk is clearly faulty"
+msgstr ", car le disque est manifestement défaillant"
+
+#: MainForm.PhaseFinished
+msgid " aborted at "
+msgstr " interrompu à "
+
+#: MainForm.PhaseFinished
+msgid " finished"
+msgstr " terminé"
+
+#: MainForm.PhaseFinished
+msgid ", disconnections: "
+msgstr ", déconnexions : "
+
+#: MainForm.PhaseFinished
+msgid " (positions: "
+msgstr " (positions : "
+
+#: MainForm.PhaseFinished
+msgid ", time "
+msgstr ", durée "
+
+#: MainForm.PhaseFinished
+msgid " – bad blocks: "
+msgstr " – blocs défectueux : "
+
+#: MainForm.PhaseFinished
+msgid ", slow blocks: "
+msgstr ", blocs lents : "
+
+#: MainForm.PhaseFinished
+msgid ", average speed "
+msgstr ", vitesse moyenne "
+
+#: MainForm.PhaseFinished
+msgid "Read-back check: compared "
+msgstr "Contrôle par relecture : comparaison de "
+
+#: MainForm.PhaseFinished
+msgid ", mismatches and read errors: "
+msgstr ", différences et erreurs de lecture : "
+
+#: MainForm.PhaseFinished
+msgid "Speed: "
+msgstr "Vitesse : "
+
+#: MainForm.PhaseFinished
+msgid "Empty space: "
+msgstr "Espace vide : "
+
+#: MainForm.PhaseFinished
+msgid "SMART after the test: "
+msgstr "SMART après le test : "
+
+#: MainForm.PhaseFinished
+msgid "CAUTION: SMART data got worse during the test – "
+msgstr "ATTENTION : les données SMART se sont dégradées pendant le test – "
+
+#: MainForm.PhaseFinished
+msgid "The read test was therefore not started."
+msgstr "Le test de lecture n'a donc pas été démarré."
+
+#: MainForm.PhaseFinished
+msgid "The write test was therefore not started."
+msgstr "Le test d'écriture n'a donc pas été démarré."
+
+#: MainForm.PhaseFinished
+msgid "The read test was not started: the disk is no longer where the program last saw it."
+msgstr "Le test de lecture n'a pas été démarré : le disque n'est plus là où le programme l'a vu pour la dernière fois."
+
+#: MainForm.PhaseFinished
+msgid "The write test was not started: the disk is no longer where the program last saw it."
+msgstr "Le test d'écriture n'a pas été démarré : le disque n'est plus là où le programme l'a vu pour la dernière fois."
+
+#: MainForm.RetestCounts
+msgid ", OK "
+msgstr ", OK "
+
+#: MainForm.RetestCounts
+msgid ", slow "
+msgstr ", lents "
+
+#: MainForm.RetestCounts
+msgid ", bad "
+msgstr ", défectueux "
+
+#: MainForm.RetestCounts
+msgid ", not tried "
+msgstr ", non essayés "
+
+#: MainForm.ShowRetestVerdict
+msgid "Retest of slow and bad blocks ("
+msgstr "Nouveau test des blocs lents et défectueux ("
+
+#: MainForm.ShowRetestVerdict
+msgid "The retest was aborted – "
+msgstr "Le nouveau test a été interrompu – "
+
+#: MainForm.ShowRetestVerdict
+msgid "bad "
+msgstr "défectueux "
+
+#: MainForm.ShowRetestVerdict
+msgid ". The error repeats at the same place; the disk is not reliable."
+msgstr ". L'erreur se répète au même endroit ; le disque n'est pas fiable."
+
+#: MainForm.ShowRetestVerdict
+msgid "slow again "
+msgstr "de nouveau lents "
+
+#: MainForm.ShowRetestVerdict
+msgid ", none bad. The slow response repeats at the same place, so the disk probably has a weak spot there. Keep an eye on SMART and keep important data backed up."
+msgstr ", aucun défectueux. La réponse lente se répète au même endroit, le disque y a donc probablement un point faible. Surveillez SMART et gardez une sauvegarde de vos données importantes."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed this time (each "
+msgstr "tous ont réussi cette fois (chacun "
+
+#: MainForm.ShowRetestVerdict
+msgid "), including those that reported an error before ("
+msgstr "), y compris ceux qui avaient signalé une erreur auparavant ("
+
+#: MainForm.ShowRetestVerdict
+msgid "). A block that fails once and passes another time is unstable – do not rely on the disk and keep an eye on SMART."
+msgstr "). Un bloc qui échoue une fois et réussit une autre fois est instable – ne vous fiez pas au disque et surveillez SMART."
+
+#: MainForm.ShowRetestVerdict
+msgid "all passed without delay this time (each "
+msgstr "tous ont réussi sans délai cette fois (chacun "
+
+#: MainForm.ShowRetestVerdict
+msgid "). The slow response in the previous test was most likely a momentary delay, not a faulty spot on the disk."
+msgstr "). La réponse lente lors du test précédent était très probablement un délai passager, et non un emplacement défectueux du disque."
+
+#: MainForm.ShowVerdict
+msgid "bad blocks: "
+msgstr "blocs défectueux : "
+
+#: MainForm.ShowVerdict
+msgid ", slow: "
+msgstr ", lents : "
+
+#: MainForm.ShowVerdict
+msgid " In addition, SMART data got worse during the test: "
+msgstr " De plus, les données SMART se sont dégradées pendant le test : "
+
+#: MainForm.ShowVerdict
+msgid " The disk is faulty or badly connected (cable, enclosure, port)."
+msgstr " Le disque est défaillant ou mal connecté (câble, boîtier, port)."
+
+#: MainForm.ShowVerdict
+msgid " In addition, the disk status according to SMART is "
+msgstr " De plus, l'état du disque selon SMART est "
+
+#: MainForm.ShowVerdict
+msgid " Do not store anything on such a disk."
+msgstr " N'enregistrez rien sur un tel disque."
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk responds extremely slowly"
+msgstr "✖  Le disque répond extrêmement lentement"
+
+#: MainForm.ShowVerdict
+msgid "✖  The disk has too many unreadable places"
+msgstr "✖  Le disque a trop d'emplacements illisibles"
+
+#: MainForm.ShowVerdict
+msgid "), so the test ended early."
+msgstr "), le test s'est donc arrêté prématurément."
+
+#: MainForm.ShowVerdict
+msgid "The test was aborted."
+msgstr "Le test a été interrompu."
+
+#: MainForm.ShowVerdict
+msgid " Until then it found errors ("
+msgstr " Jusque-là, il avait trouvé des erreurs ("
+
+#: MainForm.ShowVerdict
+msgid "). The disk is not reliable."
+msgstr "). Le disque n'est pas fiable."
+
+#: MainForm.ShowVerdict
+msgid " Until then the disk responded very slowly ("
+msgstr " Jusque-là, le disque répondait très lentement ("
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples – to be sure, run the full test as well."
+msgstr " Le test rapide n'a vérifié que des échantillons – pour en être sûr, effectuez aussi le test complet."
+
+#: MainForm.ShowVerdict
+msgid " The quick test only checked samples. Only the full write test makes sure the disk really has the capacity it reports."
+msgstr " Le test rapide n'a vérifié que des échantillons. Seul le test d'écriture complet garantit que le disque a vraiment la capacité qu'il annonce."
+
+#: MainForm.ShowVerdict
+msgid " Both tests in sequence (write, then read) check the whole surface, but the write erases the disk."
+msgstr " Les deux tests à la suite (écriture, puis lecture) vérifient toute la surface, mais l'écriture efface le disque."
+
+#: MainForm.ShowVerdict
+msgid " The write test checks the whole disk, but it erases it."
+msgstr " Le test d'écriture vérifie tout le disque, mais il l'efface."
+
+#: MainForm.ShowVerdict
+msgid "✖  The test found errors – "
+msgstr "✖  Le test a trouvé des erreurs – "
+
+#: MainForm.ShowVerdict
+msgid ". The disk is not reliable."
+msgstr ". Le disque n'est pas fiable."
+
+#: MainForm.ShowVerdict
+msgid "✖  No errors, but the disk responds very slowly (slow blocks: "
+msgstr "✖  Aucune erreur, mais le disque répond très lentement (blocs lents : "
+
+#: MainForm.ShowVerdict
+msgid "⚠  The disk was disconnected and reconnected "
+msgstr "⚠  Le disque s'est déconnecté puis reconnecté "
+
+#: MainForm.ShowVerdict
+msgid " times during the test. Every place passed without an error in the end"
+msgstr " fois pendant le test. Tous les emplacements ont finalement été testés sans erreur"
+
+#: MainForm.ShowVerdict
+msgid " time during the test. Every place passed without an error in the end"
+msgstr " fois pendant le test. Tous les emplacements ont finalement été testés sans erreur"
+
+#: MainForm.ShowVerdict
+msgid " (slow blocks: "
+msgstr " (blocs lents : "
+
+#: MainForm.ShowVerdict
+msgid ", but such a test cannot be taken as clean. The cause may be the disk, but also its connection: the cable, enclosure, port or another disk in the same enclosure. Repeat the test with a different connection."
+msgstr ", mais un tel test ne peut pas être considéré comme réussi sans réserve. La cause peut être le disque, mais aussi sa connexion : le câble, le boîtier, le port ou un autre disque dans le même boîtier. Refaites le test avec une autre connexion."
+
+#: MainForm.ShowVerdict
+msgid "⚠  No errors, but slow response (slow blocks: "
+msgstr "⚠  Aucune erreur, mais réponse lente (blocs lents : "
+
+#: MainForm.ShowVerdict
+msgid "). Keep an eye on SMART and repeat the test."
+msgstr "). Surveillez SMART et refaites le test."
+
+#: MainForm.ShowVerdict
+msgid "). On flash drives and cards an occasional delay need not be a fault. Retest the slow blocks: if the same ones stay slow, the medium is weakening there."
+msgstr "). Sur les clés USB et les cartes, un délai occasionnel n'est pas forcément un défaut. Retestez les blocs lents : si les mêmes restent lents, le support s'affaiblit à ces endroits."
+
+#: MainForm.ShowVerdict
+msgid "; the test did not check it."
+msgstr " ; le test ne l'a pas vérifié."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but SMART data got worse during it: "
+msgstr "⚠  Le test n'a trouvé aucune erreur, mais les données SMART se sont dégradées pendant son déroulement : "
+
+#: MainForm.ShowVerdict
+msgid ". Keep an eye on the disk and repeat the test."
+msgstr ". Surveillez le disque et refaites le test."
+
+#: MainForm.ShowVerdict
+msgid "⚠  The test found no errors, but it did not check most "
+msgstr "⚠  Le test n'a trouvé aucune erreur, mais il n'a pas vérifié la plus grande partie "
+
+#: MainForm.ShowVerdict
+msgid "of the disk"
+msgstr "du disque"
+
+#: MainForm.ShowVerdict
+msgid "of the sampled area"
+msgstr "de la zone échantillonnée"
+
+#: MainForm.ShowVerdict
+msgid ": "
+msgstr " : "
+
+#: MainForm.ShowVerdict
+msgid ": the whole disk was written and then read."
+msgstr " : tout le disque a été écrit, puis lu."
+
+#: MainForm.ShowVerdict
+msgid ": the samples were written and then read."
+msgstr " : les échantillons ont été écrits, puis lus."
+
+#: MainForm.ShowVerdict
+msgid ", the written data was read back correctly."
+msgstr ", les données écrites ont été relues correctement."
+
+#: MainForm.ShowVerdict
+msgid " However, something held the test speed back; the log says what."
+msgstr " Cependant, quelque chose a ralenti le test ; le journal indique quoi."
+
+#: MainForm.ShowVerdict
+msgid " However, the disk status according to SMART is "
+msgstr " Cependant, l'état du disque selon SMART est "
+
+#: MainForm.ShowVerdict
+msgid ". A clean test does not change that: do not rely on the disk and keep important data backed up."
+msgstr ". Un test sans erreur n'y change rien : ne vous fiez pas au disque et gardez une sauvegarde de vos données importantes."
+
+#: MainForm.ShowVerdict
+msgid "Test finished without errors"
+msgstr "Test terminé sans erreur"
+
+#: MainForm.ShowVerdict
+msgid " However, "
+msgstr " Cependant, "
+
+#: MainForm.ShowVerdict
+msgid " In addition, "
+msgstr " De plus, "
+
+#: MainForm.FakeText
+msgid "The disk reports a false capacity: it claims "
+msgstr "Le disque annonce une fausse capacité : il prétend avoir "
+
+#: MainForm.FakeText
+msgid ", but written data does not stay where it belongs."
+msgstr ", mais les données écrites ne restent pas là où elles devraient être."
+
+#: MainForm.FakeText
+msgid ", but it keeps data on only about "
+msgstr ", mais il ne conserve les données que sur environ "
+
+#: MainForm.FakeText
+msgid " At position "
+msgstr " À la position "
+
+#: MainForm.FakeText
+msgid " it returned the data the program had written at position "
+msgstr ", il a renvoyé les données que le programme avait écrites à la position "
+
+#: MainForm.FakeText
+msgid " (such places: "
+msgstr " (emplacements de ce type : "
+
+#: MainForm.FakeText
+msgid " From position "
+msgstr " De la position "
+
+#: MainForm.FakeText
+msgid " to the end of the disk the written data did not come back."
+msgstr " jusqu'à la fin du disque, les données écrites n'ont pas été restituées."
+
+#: MainForm.SmartBadReason
+msgid " and more"
+msgstr " et autres"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk normally returns without reading it"
+msgstr "que le disque renvoie normalement sans le lire"
+
+#: MainForm.EmptyPhrase
+msgid "that an SSD normally returns without reading its memory cells"
+msgstr "qu'un SSD renvoie normalement sans lire ses cellules mémoire"
+
+#: MainForm.EmptyPhrase
+msgid "that the disk answered for without reading its platters"
+msgstr "pour lequel le disque a répondu sans lire ses plateaux"
+
+#: MainForm.EmptyPhrase
+msgid " is empty space "
+msgstr " sont de l'espace vide "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "Fichier texte (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "Impossible d'enregistrer le rapport : "
+
+#: MainForm.OnClosing
+msgid "A disk test is running. Do you really want to stop it and close the program?"
+msgstr "Un test de disque est en cours. Voulez-vous vraiment l'arrêter et fermer le programme ?"
+
+#: MainForm.AutomationFailed
+msgid "AUTOMATIC START CANCELLED: "
+msgstr "DÉMARRAGE AUTOMATIQUE ANNULÉ : "
+
+#: Native.ErrorText
+msgid " (code "
+msgstr " (code "
+
+#: Program.ReportCrash
+msgid "unknown error"
+msgstr "erreur inconnue"
+
+#: Program.ReportCrash
+msgid "An unexpected error occurred in the program:"
+msgstr "Une erreur inattendue s'est produite dans le programme :"
+
+#: Program.ReportCrash
+msgid "The program keeps running. If it behaves oddly, close it and start it again."
+msgstr "Le programme continue de fonctionner. S'il se comporte bizarrement, fermez-le et redémarrez-le."
+
+#: Program.ReportCrash
+msgid "The program will now close. A running test ends with it; nothing more will be written to the disk."
+msgstr "Le programme va maintenant se fermer. Un test en cours s'arrête avec lui ; plus rien ne sera écrit sur le disque."
+
+#: Program.ReportCrash
+msgid "Please report the error on the project page (the link is at the bottom of the program window)."
+msgstr "Veuillez signaler l'erreur sur la page du projet (le lien se trouve en bas de la fenêtre du programme)."
+
+#: Report.get_NotReported
+msgid "the program cannot tell for this disk model"
+msgstr "le programme ne peut pas le déterminer pour ce modèle de disque"
+
+#: Report.BuildAll
+msgid " – overview of all disks"
+msgstr " – vue d'ensemble de tous les disques"
+
+#: Report.BuildAll
+msgid "Created: "
+msgstr "Créé le : "
+
+#: Report.BuildAll
+msgid "Administrator rights: "
+msgstr "Droits d'administrateur : "
+
+#: Report.BuildAll
+msgid "Load"
+msgstr "Charge"
+
+#: Report.BuildAll
+msgid "could not be measured"
+msgstr "n'a pas pu être mesurée"
+
+#: Report.BuildOne
+msgid " – report"
+msgstr " – rapport"
+
+#: Report.AppendDisk
+msgid "Model"
+msgstr "Modèle"
+
+#: Report.AppendDisk
+msgid "Serial number"
+msgstr "Numéro de série"
+
+#: Report.AppendDisk
+msgid "Firmware"
+msgstr "Firmware"
+
+#: Report.AppendDisk
+msgid "Type"
+msgstr "Type"
+
+#: Report.AppendDisk
+msgid "Interface"
+msgstr "Interface"
+
+#: Report.AppendDisk
+msgid "  (SLOW – tests will take needlessly long)"
+msgstr "  (LENTE – les tests seront inutilement longs)"
+
+#: Report.AppendDisk
+msgid "Capacity"
+msgstr "Capacité"
+
+#: Report.AppendDisk
+msgid " bytes)"
+msgstr " octets)"
+
+#: Report.AppendDisk
+msgid "Sector"
+msgstr "Secteur"
+
+#: Report.AppendDisk
+msgid " B logical, "
+msgstr " B logique, "
+
+#: Report.AppendDisk
+msgid " B physical"
+msgstr " B physique"
+
+#: Report.AppendDisk
+msgid "Write cache"
+msgstr "Cache en écriture"
+
+#: Report.AppendDisk
+msgid "off – so the disk writes more slowly than it reads"
+msgstr "désactivé – le disque écrit donc plus lentement qu'il ne lit"
+
+#: Report.AppendDisk
+msgid "on"
+msgstr "activé"
+
+#: Report.AppendDisk
+msgid "Volumes"
+msgstr "Volumes"
+
+#: Report.AppendDisk
+msgid "  (disk with the computer's boot partition)"
+msgstr "  (disque contenant la partition de démarrage de l'ordinateur)"
+
+#: Report.AppendDisk
+msgid "  (system disk)"
+msgstr "  (disque système)"
+
+#: Report.AppendDisk
+msgid "Status (SMART)"
+msgstr "État (SMART)"
+
+#: Report.AppendDisk
+msgid "SMART source"
+msgstr "Source SMART"
+
+#: Report.AppendDisk
+msgid "unavailable – "
+msgstr "indisponible – "
+
+#: Report.AppendDisk
+msgid "Life remaining"
+msgstr "Vie restante"
+
+#: Report.AppendDisk
+msgid "Total written"
+msgstr "Total écrit"
+
+#: Report.AppendDisk
+msgid "TRIM"
+msgstr "TRIM"
+
+#: Report.AppendDisk
+msgid "Value Worst   Thr  "
+msgstr "Val.   Pire Seuil  "
+
+#: Report.AppendDisk
+msgid "  Status"
+msgstr "  État"
+
+#: Report.AppendDisk
+msgid "BAD"
+msgstr "MAUVAIS"
+
+#: Report.AppendDisk
+msgid "CAUTION"
+msgstr "ATTENTION"
+
+#: Report.AppendTest
+msgid "finished"
+msgstr "terminé"
+
+#: Report.AppendTest
+msgid "aborted"
+msgstr "interrompu"
+
+#: Report.AppendTest
+msgid "ended early – the disk is clearly faulty ("
+msgstr "arrêté prématurément – le disque est manifestement défaillant ("
+
+#: Report.AppendTest
+msgid " tested blocks slow or bad)"
+msgstr " blocs testés sont lents ou défectueux)"
+
+#: Report.AppendTest
+msgid "failed: "
+msgstr "échec : "
+
+#: Report.AppendTest
+msgid "running"
+msgstr "en cours"
+
+#: Report.AppendTest
+msgid "Started"
+msgstr "Début"
+
+#: Report.AppendTest
+msgid "Duration"
+msgstr "Durée"
+
+#: Report.AppendTest
+msgid "Processed"
+msgstr "Traité"
+
+#: Report.AppendTest
+msgid "  (samples of "
+msgstr "  (échantillons de "
+
+#: Report.AppendTest
+msgid " at "
+msgstr " en "
+
+#: Report.AppendTest
+msgid " places on the disk)"
+msgstr " emplacements du disque)"
+
+#: Report.AppendTest
+msgid "; skipped "
+msgstr " ; ignoré : "
+
+#: Report.AppendTest
+msgid " after slow or bad places"
+msgstr " après des emplacements lents ou défectueux"
+
+#: Report.AppendTest
+msgid "Average speed"
+msgstr "Vitesse moyenne"
+
+#: Report.AppendTest
+msgid "Bad blocks"
+msgstr "Blocs défectueux"
+
+#: Report.AppendTest
+msgid "Slow blocks"
+msgstr "Blocs lents"
+
+#: Report.AppendTest
+msgid "Disconnections"
+msgstr "Déconnexions"
+
+#: Report.AppendTest
+msgid "Read-back check"
+msgstr "Relecture"
+
+#: Report.AppendTest
+msgid "compared "
+msgstr "comparaison de "
+
+#: Report.AppendTest
+msgid ", average "
+msgstr ", moyenne "
+
+#: Report.AppendTest
+msgid "False capacity"
+msgstr "Fausse capacité"
+
+#: Report.AppendTest
+msgid "Note"
+msgstr "Remarque"
+
+#: Report.AppendTest
+msgid "Speed"
+msgstr "Vitesse"
+
+#: Report.AppendTest
+msgid "Empty space"
+msgstr "Espace vide"
+
+#: Report.AppendRetest
+msgid " (slow and bad blocks only)"
+msgstr " (blocs lents et défectueux uniquement)"
+
+#: Report.AppendRetest
+msgid "Blocks retested"
+msgstr "Blocs retestés"
+
+#: Report.AppendRetest
+msgid "), each tried up to "
+msgstr "), chacun essayé jusqu'à "
+
+#: Report.AppendRetest
+msgid "Result"
+msgstr "Résultat"
+
+#: Report.AppendRetest
+msgid "OK "
+msgstr "OK "
+
+#: Report.AppendRetest
+msgid "mismatches and read errors: "
+msgstr "différences et erreurs de lecture : "
+
+#: SmartData.HealthText
+msgid "Good"
+msgstr "Bon"
+
+#: SmartData.HealthText
+msgid "Caution"
+msgstr "Attention"
+
+#: SmartData.HealthText
+msgid "Bad"
+msgstr "Mauvais"
+
+#: SmartData.HealthText
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: SmartReader.Read
+msgid "A file has no SMART data."
+msgstr "Un fichier n'a pas de données SMART."
+
+#: SmartReader.ReadCore
+msgid "The NVMe disk did not provide health data."
+msgstr "Le disque NVMe n'a pas fourni de données sur son état."
+
+#: SmartReader.ReadCore
+msgid "Reading SMART requires running as administrator."
+msgstr "La lecture de SMART nécessite une exécution en tant qu'administrateur."
+
+#: SmartReader.ReadCore
+msgid "SMART data could not be read right now."
+msgstr "Impossible de lire les données SMART pour le moment."
+
+#: SmartReader.NoSmartText
+msgid "The disk has no SMART function. Only a surface test can show its condition."
+msgstr "Le disque n'a pas de fonction SMART. Seul un test de surface peut révéler son état."
+
+#: SmartReader.NoSmartText
+msgid "SMART is switched off on this disk. It is usually switched on in the BIOS setup."
+msgstr "SMART est désactivé sur ce disque. Il s'active généralement dans la configuration du BIOS."
+
+#: SmartReader.NoSmartText
+msgid "The disk or its USB adapter does not allow reading SMART."
+msgstr "Le disque ou son adaptateur USB ne permet pas la lecture de SMART."
+
+#: SmartReader.NoSmartText
+msgid "The disk is connected through a RAID controller (for example Intel RST) and its driver does not pass SMART data on to the program. The controller maker's tool shows the disk's condition."
+msgstr "Le disque est connecté via un contrôleur RAID (par exemple Intel RST) dont le pilote ne transmet pas les données SMART au programme. L'outil du fabricant du contrôleur indique l'état du disque."
+
+#: SmartReader.NoSmartText
+msgid "SAS disks have their own counterpart of SMART, which this program does not read."
+msgstr "Les disques SAS ont leur propre équivalent de SMART, que ce programme ne lit pas."
+
+#: SmartReader.NoSmartText
+msgid "A virtual disk has no SMART data."
+msgstr "Un disque virtuel n'a pas de données SMART."
+
+#: SmartReader.NoSmartText
+msgid "The disk does not provide SMART data."
+msgstr "Le disque ne fournit pas de données SMART."
+
+#: SmartReader.FlashNoSmart
+msgid "Flash drives and memory cards do not provide SMART data. Only a surface test can show their condition."
+msgstr "Les clés USB et les cartes mémoire ne fournissent pas de données SMART. Seul un test de surface peut révéler leur état."
+
+#: SmartReader.MethodName
+msgid "ATA (legacy interface)"
+msgstr "ATA (ancienne interface)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 16)"
+msgstr "ATA via USB (SAT 16)"
+
+#: SmartReader.MethodName
+msgid "ATA over USB (SAT 12)"
+msgstr "ATA via USB (SAT 12)"
+
+#: SmartReader.ParseForTest
+msgid "test data"
+msgstr "données de test"
+
+#: SmartReader.ParseAta
+msgid " below the manufacturer's threshold"
+msgstr " sous le seuil du fabricant"
+
+#: SmartReader.ParseAta
+msgid "Number of times in its whole life that the disk reported a read error it could not correct: "
+msgstr "Nombre de fois, depuis sa mise en service, où le disque a signalé une erreur de lecture qu'il n'a pas pu corriger : "
+
+#: SmartReader.ParseAta
+msgid "The disk stores two numbers side by side here (the whole value is "
+msgstr "Le disque enregistre ici deux nombres côte à côte (la valeur complète est "
+
+#: SmartReader.ParseAta
+msgid "). The program takes the first of them as the number of errors, because the disk itself rates this attribute at "
+msgstr "). Le programme prend le premier comme nombre d'erreurs, car le disque lui-même note cet attribut "
+
+#: SmartReader.ParseAta
+msgid " points out of 100, which does not fit so large a number of errors. "
+msgstr " points sur 100, ce qui ne correspond pas à un si grand nombre d'erreurs. "
+
+#: SmartReader.ParseAta
+msgid "Uncorrectable errors are growing: "
+msgstr "Erreurs non corrigibles en hausse : "
+
+#: SmartReader.ParseAta
+msgid "More have been added since the program started watching the disk. That is a sign of damage: back up your data and plan a replacement."
+msgstr "De nouvelles erreurs sont apparues depuis que le programme surveille le disque. C'est un signe de détérioration : sauvegardez vos données et prévoyez un remplacement."
+
+#: SmartReader.ParseAta
+msgid "Repeated errors are a sign of damage: back up your data and plan a replacement."
+msgstr "Des erreurs répétées sont un signe de détérioration : sauvegardez vos données et prévoyez un remplacement."
+
+#: SmartReader.ParseAta
+msgid "Isolated uncorrectable errors: "
+msgstr "Erreurs non corrigibles isolées : "
+
+#: SmartReader.ParseAta
+msgid "The counter never resets, so this may be an old event. An isolated error is no reason to replace the disk; what matters is whether the number grows. Keep a backup and run a full read test."
+msgstr "Ce compteur n'est jamais remis à zéro, il peut donc s'agir d'un événement ancien. Une erreur isolée n'est pas une raison de remplacer le disque ; l'important est de savoir si le nombre augmente. Gardez une sauvegarde et effectuez un test de lecture complet."
+
+#: SmartReader.ParseAta
+msgid "sectors read: "
+msgstr "secteurs lus : "
+
+#: SmartReader.ParseAta
+msgid "whole value: "
+msgstr "valeur complète : "
+
+#: SmartReader.LifeNote
+msgid "Life remaining: "
+msgstr "Vie restante : "
+
+#: SmartReader.LifeNote
+msgid "Only "
+msgstr "Seulement "
+
+#: SmartReader.LifeNote
+msgid " % of life left"
+msgstr " % de vie restante"
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9"
+msgstr "attribut A9"
+
+#: SmartReader.InterpretSsd
+msgid "attribute "
+msgstr "attribut "
+
+#: SmartReader.InterpretSsd
+msgid "attribute A9, agrees with the erase counts"
+msgstr "attribut A9, concorde avec les compteurs d'effacement"
+
+#: SmartReader.ParseNvme
+msgid "Percentage Used value"
+msgstr "valeur Percentage Used"
+
+#: SmartReader.ParseNvme
+msgid "spare capacity is running out"
+msgstr "blocs de réserve bientôt épuisés"
+
+#: SmartReader.ParseNvme
+msgid "temperature out of limits"
+msgstr "température hors limites"
+
+#: SmartReader.ParseNvme
+msgid "reduced reliability"
+msgstr "fiabilité réduite"
+
+#: SmartReader.ParseNvme
+msgid "disk is read-only"
+msgstr "disque en lecture seule"
+
+#: SmartReader.ParseNvme
+msgid "memory backup failed"
+msgstr "échec de la sauvegarde de la mémoire"
+
+#: SmartReader.ParseNvme
+msgid "Critical warning: "
+msgstr "Avertissement critique : "
+
+#: SmartReader.ParseNvme
+msgid "Spare capacity below the threshold"
+msgstr "Blocs de réserve sous le seuil"
+
+#: SmartReader.ParseNvme
+msgid "Number of times in its whole life that the disk could not read data back correctly: "
+msgstr "Nombre de fois, depuis sa mise en service, où le disque n'a pas pu relire correctement des données : "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors are growing: "
+msgstr "Erreurs d'intégrité des données en hausse : "
+
+#: SmartReader.ParseNvme
+msgid "Data integrity errors: "
+msgstr "Erreurs d'intégrité des données : "
+
+#: SmartReader.ParseNvme
+msgid "Isolated data integrity errors: "
+msgstr "Erreurs d'intégrité des données isolées : "
+
+#: SpeedJudge.PossibleCauses
+msgid "possible causes: "
+msgstr "causes possibles : "
+
+#: SpeedJudge.PossibleCauses
+msgid "a write cache that is turned off, "
+msgstr "un cache en écriture désactivé, "
+
+#: SpeedJudge.PossibleCauses
+msgid "shingled recording (SMR) or another program working with the disk"
+msgstr "un enregistrement à bardeaux (SMR) ou un autre programme utilisant le disque"
+
+#: SpeedJudge.UsbLimit
+msgid " is slow"
+msgstr " ne permet qu'une faible vitesse"
+
+#: SpeedJudge.UsbLimit
+msgid " carries only around "
+msgstr " ne transfère qu'environ "
+
+#: SpeedJudge.Judge
+msgid "the connection through "
+msgstr "la connexion via "
+
+#: SpeedJudge.Judge
+msgid "in the same enclosure "
+msgstr "dans le même boîtier, "
+
+#: SpeedJudge.Judge
+msgid " is working at the same time and both disks share one chip"
+msgstr " fonctionne en même temps et les deux disques partagent une seule puce"
+
+#: SpeedJudge.Judge
+msgid "writing runs at "
+msgstr "l'écriture atteint "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place"
+msgstr " % de la vitesse de lecture à cet endroit"
+
+#: SpeedJudge.Judge
+msgid "the disk has its write cache turned off"
+msgstr "le cache en écriture du disque est désactivé"
+
+#: SpeedJudge.Judge
+msgid "The speed is most likely limited by the connection: "
+msgstr "La vitesse est très probablement limitée par la connexion : "
+
+#: SpeedJudge.Judge
+msgid "Slower than the disk can go: "
+msgstr "Plus lent que ce que le disque permet : "
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing runs at "
+msgstr "La vitesse est correcte : l'écriture atteint "
+
+#: SpeedJudge.Judge
+msgid " % of the read speed in this place."
+msgstr " % de la vitesse de lecture à cet endroit."
+
+#: SpeedJudge.Judge
+msgid "The speed is fine: writing is as fast as reading here."
+msgstr "La vitesse est correcte : l'écriture est ici aussi rapide que la lecture."
+
+#: TestResult.get_SpeedText
+msgid "On average, writing ran at "
+msgstr "En moyenne, l'écriture a atteint "
+
+#: TestResult.get_SpeedText
+msgid " % of the read speed in the same places on the disk."
+msgstr " % de la vitesse de lecture aux mêmes endroits du disque."
+
+#: TestResult.get_SpeedText
+msgid "Writing was as fast as reading in the same places on the disk."
+msgstr "L'écriture a été aussi rapide que la lecture aux mêmes endroits du disque."
+
+#: TestResult.get_SpeedText
+msgid "The test speed was most likely limited by the slow USB port (in "
+msgstr "La vitesse du test a très probablement été limitée par le port USB lent (sur "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested)."
+msgstr " % des blocs testés)."
+
+#: TestResult.get_SpeedText
+msgid "The test ran slower than the disk can go in "
+msgstr "Le test a été plus lent que ce que le disque permet sur "
+
+#: TestResult.get_SpeedText
+msgid " % of the blocks tested."
+msgstr " % des blocs testés."
+
+#: TestResult.get_SpeedText
+msgid "The disk was connected through a slow USB port."
+msgstr "Le disque était connecté à un port USB lent."
+
+#: TestResult.get_SpeedText
+msgid "In the same enclosure, "
+msgstr "Dans le même boîtier, "
+
+#: TestResult.get_SpeedText
+msgid "another disk"
+msgstr "un autre disque"
+
+#: TestResult.get_SpeedText
+msgid " was working at the same time; both disks share one chip."
+msgstr " fonctionnait en même temps ; les deux disques partagent une seule puce."
+
+#: TestResult.get_SpeedText
+msgid "The disk has its write cache turned off."
+msgstr "Le cache en écriture du disque est désactivé."
+
+#: TestResult.get_EmptyText
+msgid "of the data read was all zeros. "
+msgstr "des données lues ne contenaient que des zéros. "
+
+#: TestResult.get_EmptyText
+msgid "A disk that supports TRIM normally returns such places without reading them, so the test did not check them."
+msgstr "Un disque prenant en charge TRIM renvoie normalement ces emplacements sans les lire, le test ne les a donc pas vérifiés."
+
+#: TestResult.get_EmptyText
+msgid "Whether the disk really read them could not be measured."
+msgstr "Il n'a pas été possible de mesurer si le disque les a réellement lus."
+
+#: TestResult.get_EmptyText
+msgid "Response of the disk in these places: "
+msgstr "Temps de réponse du disque à ces emplacements : "
+
+#: TestResult.get_EmptyText
+msgid ", in places with data: "
+msgstr ", aux emplacements contenant des données : "
+
+#: TestResult.get_EmptyText
+msgid "The disk really read them."
+msgstr "Le disque les a réellement lus."
+
+#: TestResult.get_EmptyText
+msgid "The disk returned them without reading its platters, so the test did not check them."
+msgstr "Le disque les a renvoyés sans lire ses plateaux, le test ne les a donc pas vérifiés."
+
+#: TestResult.get_DropoutPlaces
+msgid " and "
+msgstr " et "
+
+#: TestResult.get_Title
+msgid "Write retest"
+msgstr "Nouveau test d'écriture"
+
+#: TestResult.get_Title
+msgid "Read retest"
+msgstr "Nouveau test de lecture"
+
+#: TestResult.get_Title
+msgid "Quick write test"
+msgstr "Test d'écriture rapide"
+
+#: TestResult.get_Title
+msgid "Quick read test"
+msgstr "Test de lecture rapide"
+
+#: TestResult.get_Title
+msgid "Full write test"
+msgstr "Test d'écriture complet"
+
+#: TestResult.get_Title
+msgid "Full read test"
+msgstr "Test de lecture complet"
+
+#: SurfaceTester.Run
+msgid "The disk is no longer where the program last saw it: it was disconnected, or Windows gave it a different number. The test did not start and nothing was written to any disk."
+msgstr "Le disque n'est plus là où le programme l'a vu pour la dernière fois : il a été déconnecté, ou Windows lui a attribué un autre numéro. Le test n'a pas démarré et rien n'a été écrit sur aucun disque."
+
+#: SurfaceTester.Run
+msgid "dismounting volumes and preparing the disk…"
+msgstr "démontage des volumes et préparation du disque…"
+
+#: SurfaceTester.Run
+msgid "The disk could not be opened: "
+msgstr "Impossible d'ouvrir le disque : "
+
+#: SurfaceTester.Run
+msgid "Access to the disk was denied. The program must run as administrator."
+msgstr "L'accès au disque a été refusé. Le programme doit être exécuté en tant qu'administrateur."
+
+#: SurfaceTester.Run
+msgid "Out of memory."
+msgstr "Mémoire insuffisante."
+
+#: SurfaceTester.Run
+msgid "A disk this old may not manage a write for which it has to move its heads. Before each write the program therefore briefly reads the start of the track it writes to, so that the heads move during the read."
+msgstr "Un disque aussi ancien peut ne pas réussir une écriture qui l'oblige à déplacer ses têtes. Avant chaque écriture, le programme lit donc brièvement le début de la piste concernée, afin que les têtes se déplacent pendant la lecture."
+
+#: SurfaceTester.Run
+msgid " Windows does not give the track size, so the place of the write itself is read."
+msgstr " Windows n'indique pas la taille des pistes, c'est donc l'emplacement même de l'écriture qui est lu."
+
+#: SurfaceTester.Run
+msgid " Disk geometry according to Windows (cylinders/heads/sectors per track): "
+msgstr " Géométrie du disque selon Windows (cylindres/têtes/secteurs par piste) : "
+
+#: SurfaceTester.Run
+msgid "waiting for Windows to finish working with the disk after preparing it…"
+msgstr "attente que Windows ait fini d'utiliser le disque après sa préparation…"
+
+#: SurfaceTester.Run
+msgid "preparing random data…"
+msgstr "préparation des données aléatoires…"
+
+#: SurfaceTester.Run
+msgid "verifying the written data by reading it back…"
+msgstr "vérification des données écrites par relecture…"
+
+#: SurfaceTester.Run
+msgid "At some places the write did not succeed at first and the program repeated it after a short pause (repeats: "
+msgstr "À certains emplacements, l'écriture n'a pas réussi du premier coup et le programme l'a répétée après une courte pause (répétitions : "
+
+#: SurfaceTester.Run
+msgid "; most attempts for one place that was written: "
+msgstr " ; nombre maximal d'essais pour un emplacement finalement écrit : "
+
+#: SurfaceTester.Run
+msgid "finishing the write…"
+msgstr "finalisation de l'écriture…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk predates LBA addressing. Disks this old may not handle large requests, so the test works in pieces of "
+msgstr "Le disque est antérieur à l'adressage LBA. Des disques aussi anciens peuvent ne pas gérer les requêtes volumineuses, le test procède donc par morceaux de "
+
+#: SurfaceTester.CheckRequestSize
+msgid "The disk cannot handle requests of "
+msgstr "Le disque ne peut pas gérer des requêtes de "
+
+#: SurfaceTester.CheckRequestSize
+msgid " (found during the previous test). The test therefore works in pieces of "
+msgstr " (constaté lors du test précédent). Le test procède donc par morceaux de "
+
+#: SurfaceTester.CheckRequestSize
+msgid "checking how large requests the disk can handle (this can take several minutes on a very old disk)…"
+msgstr "recherche de la taille de requête que le disque peut gérer (cela peut prendre plusieurs minutes sur un disque très ancien)…"
+
+#: SurfaceTester.CheckRequestSize
+msgid "A stretch of "
+msgstr "Une zone de "
+
+#: SurfaceTester.CheckRequestSize
+msgid " at the start of the disk could not be read in one request ("
+msgstr " au début du disque n'a pas pu être lue en une seule requête ("
+
+#: SurfaceTester.CheckRequestSize
+msgid "), but in pieces of "
+msgstr "), mais par morceaux de "
+
+#: SurfaceTester.CheckRequestSize
+msgid " all of it was read. Some very old disks behave this way. The test therefore works in smaller pieces."
+msgstr ", elle a été lue en entier. Certains disques très anciens se comportent ainsi. Le test procède donc par morceaux plus petits."
+
+#: SurfaceTester.WarmUp
+msgid "waking the disk…"
+msgstr "réveil du disque…"
+
+#: SurfaceTester.MeasureReference
+msgid "measuring the read speed for comparison…"
+msgstr "mesure de la vitesse de lecture pour comparaison…"
+
+#: SurfaceTester.MeasureReference
+msgid "Read speed for comparison with writing: "
+msgstr "Vitesse de lecture pour comparaison avec l'écriture : "
+
+#: SurfaceTester.MeasureReference
+msgid " at the start of the disk, "
+msgstr " au début du disque, "
+
+#: SurfaceTester.MeasureReference
+msgid " at the end."
+msgstr " à la fin."
+
+#: SurfaceTester.FinishSsd
+msgid "The disk does not report TRIM support, so its blocks were not released after the test."
+msgstr "Le disque ne signale pas la prise en charge de TRIM, ses blocs n'ont donc pas été libérés après le test."
+
+#: SurfaceTester.FinishSsd
+msgid "zeroing the start and end of the disk…"
+msgstr "mise à zéro du début et de la fin du disque…"
+
+#: SurfaceTester.TrimAll
+msgid "releasing SSD blocks with TRIM – "
+msgstr "libération des blocs du SSD avec TRIM – "
+
+#: SurfaceTester.TrimAll
+msgid "The TRIM command failed after the test ("
+msgstr "La commande TRIM a échoué après le test ("
+
+#: SurfaceTester.TrimAll
+msgid "). The disk is usable; the blocks will be released when it is formatted."
+msgstr "). Le disque est utilisable ; les blocs seront libérés lors de son formatage."
+
+#: SurfaceTester.TrimAll
+msgid "After the test the whole disk was released with the TRIM command."
+msgstr "Après le test, tout le disque a été libéré avec la commande TRIM."
+
+#: SurfaceTester.DoChunk
+msgid "The disk stopped responding (a long run of instant errors) at position "
+msgstr "Le disque a cessé de répondre (longue série d'erreurs instantanées) à la position "
+
+#: SurfaceTester.DoChunk
+msgid ". Last error: "
+msgstr ". Dernière erreur : "
+
+#: SurfaceTester.JudgeEmpty
+msgid "checking whether the disk really read the empty areas…"
+msgstr "contrôle de la lecture réelle des zones vides par le disque…"
+
+#: SurfaceTester.VerifyChunk
+msgid "verifying the written data by reading it back – "
+msgstr "vérification des données écrites par relecture – "
+
+#: SurfaceTester.WriteWithSeek
+msgid "  the write at position "
+msgstr "  l'écriture à la position "
+
+#: SurfaceTester.WriteWithSeek
+msgid " succeeded only on attempt "
+msgstr " n'a réussi qu'à l'essai "
+
+#: SurfaceTester.WriteWithSeek
+msgid "."
+msgstr "."
+
+#: SurfaceTester.Transfer
+msgid "The place where the disk was disconnected ("
+msgstr "L'emplacement où le disque s'est déconnecté ("
+
+#: SurfaceTester.Transfer
+msgid ") was read successfully after the disk returned."
+msgstr ") a été lu avec succès après le retour du disque."
+
+#: SurfaceTester.Transfer
+msgid ") was written successfully after the disk returned."
+msgstr ") a été écrit avec succès après le retour du disque."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected "
+msgstr "Le disque s'est déconnecté "
+
+#: SurfaceTester.Reconnect
+msgid " times during the test, most recently at position "
+msgstr " fois pendant le test, la dernière fois à la position "
+
+#: SurfaceTester.Reconnect
+msgid ". The test therefore ended."
+msgstr ". Le test s'est donc arrêté."
+
+#: SurfaceTester.Reconnect
+msgid "The disk was disconnected at position "
+msgstr "Le disque s'est déconnecté à la position "
+
+#: SurfaceTester.Reconnect
+msgid ". Waiting for it to return, at most "
+msgstr ". Attente de son retour, au maximum "
+
+#: SurfaceTester.Reconnect
+msgid " and did not return within "
+msgstr " et n'est pas revenu dans les "
+
+#: SurfaceTester.Reconnect
+msgid " s ("
+msgstr " s ("
+
+#: SurfaceTester.Reconnect
+msgid "the disk was disconnected, waiting for it to return ("
+msgstr "le disque s'est déconnecté, attente de son retour ("
+
+#: SurfaceTester.Reconnect
+msgid " s left)…"
+msgstr " s restantes)…"
+
+#: SurfaceTester.Reconnect
+msgid " (now as Disk "
+msgstr " (maintenant Disque "
+
+#: SurfaceTester.Reconnect
+msgid "The disk returned after "
+msgstr "Le disque est revenu après "
+
+#: SurfaceTester.Reconnect
+msgid " s"
+msgstr " s"
+
+#: SurfaceTester.Reconnect
+msgid "; the test continues."
+msgstr " ; le test continue."
+
+#: SurfaceTester.TryReattach
+msgid "Several disks with the same identification are connected now, so the tested one cannot be told apart safely. The test therefore does not continue."
+msgstr "Plusieurs disques portant la même identification sont maintenant connectés, il est donc impossible de reconnaître avec certitude celui qui était testé. Le test ne continue donc pas."
+
+#: SurfaceTester.TryReattach
+msgid "The disk reports no serial number by which it could be recognised safely after it returns. The write test therefore does not continue."
+msgstr "Le disque ne communique aucun numéro de série permettant de le reconnaître avec certitude après son retour. Le test d'écriture ne continue donc pas."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, the program did not find the data that was on it before the disconnection, so it cannot be sure this is the same disk. The test therefore does not continue."
+msgstr "Après le retour du disque, le programme n'y a pas retrouvé les données présentes avant la déconnexion ; il ne peut donc pas être certain qu'il s'agit du même disque. Le test ne continue donc pas."
+
+#: SurfaceTester.TryReattach
+msgid "After it returned, it could not be prepared for writing again: "
+msgstr "Après son retour, il n'a pas pu être préparé à nouveau pour l'écriture : "
+
+#: SurfaceTester.FatalText
+msgid "Windows did not allow writing to the disk (access denied). A volume on the disk could not be dismounted."
+msgstr "Windows n'a pas autorisé l'écriture sur le disque (accès refusé). Un volume du disque n'a pas pu être démonté."
+
+#: SurfaceTester.FatalText
+msgid "The disk is write-protected."
+msgstr "Le disque est protégé en écriture."
+
+#: SurfaceTester.FatalText
+msgid "The disk was disconnected or stopped responding during the test: "
+msgstr "Le disque s'est déconnecté ou a cessé de répondre pendant le test : "
+
+#: SurfaceTester.FatalText
+msgid "The test cannot continue: "
+msgstr "Le test ne peut pas continuer : "
+
+#: UsbLink.get_Name
+msgid "USB 1.x (1.5 Mb/s)"
+msgstr "USB 1.x (1,5 Mb/s)"
+
+#: UsbLink.get_Name
+msgid "USB 3.1/3.2 (10 Gb/s or more)"
+msgstr "USB 3.1/3.2 (10 Gb/s ou plus)"
+
+#: MainForm.StartAutomation
+msgid "Automatic writing to a real disk requires the --erase-serial parameter."
+msgstr "L'écriture automatique sur un disque réel nécessite le paramètre --erase-serial."
+
+#: MainForm.StartAutomation
+msgid "The disk's SMART data could not be read, so the serial number cannot be verified."
+msgstr "Impossible de lire les données SMART du disque, le numéro de série ne peut donc pas être vérifié."
+
+#: MainForm.StartAutomation
+msgid "The serial number of the selected disk ("
+msgstr "Le numéro de série du disque sélectionné ("
+
+#: MainForm.StartAutomation
+msgid ") does not match the one given ("
+msgstr ") ne correspond pas à celui indiqué ("
+
+#: MainForm.StartAutomation
+msgid "). Nothing was written."
+msgstr "). Rien n'a été écrit."
+
+#: MainForm.StartAutomation
+msgid "The test could not be started."
+msgstr "Le test n'a pas pu être démarré."
+
+#: DiskInfo.get_Title
+msgid "Disk "
+msgstr "Disque "
+
+#: MainForm.BuildUi
+msgid "Disk:"
+msgstr "Disque :"
+
+#: MainForm.ShowDisk
+msgid "firmware: "
+msgstr "firmware : "
+
+#: SmartHelp.Realloc
+msgid "Places the disk could no longer use and has replaced with spare ones. A healthy disk has 0. A number that keeps growing means the disk is wearing out: back up your data and plan a replacement."
+msgstr "Emplacements que le disque ne pouvait plus utiliser et qu'il a remplacés par des emplacements de réserve. Un disque sain affiche 0. Un nombre qui continue d'augmenter signifie que le disque s'use : sauvegardez vos données et prévoyez un remplacement."
+
+#: SmartHelp.Pending
+msgid "Places the disk could not read and has set aside. The next write to them either repairs them or replaces them with spare ones. Anything above 0 means that some data may be unreadable; a full write test shows whether the places recover."
+msgstr "Emplacements que le disque n'a pas pu lire et qu'il a mis de côté. La prochaine écriture les répare ou les remplace par des emplacements de réserve. Toute valeur supérieure à 0 signifie que certaines données peuvent être illisibles ; un test d'écriture complet montre si ces emplacements redeviennent utilisables."
+
+#: SmartHelp.OfflineBad
+msgid "Unreadable places the disk found during its own background check. They may mean lost data; a full write test shows whether they recover."
+msgstr "Emplacements illisibles que le disque a trouvés lors de son propre contrôle en arrière-plan. Ils peuvent signifier des données perdues ; un test d'écriture complet montre s'ils redeviennent utilisables."
+
+#: SmartHelp.Uncorrectable
+msgid "How many times the disk failed to read or write data even with its own error correction. The counter never goes back down, so a small number may be years old. A number that grows is a bad sign."
+msgstr "Nombre de fois où le disque n'a pas réussi à lire ou à écrire des données, même avec sa propre correction d'erreurs. Le compteur ne redescend jamais, un petit nombre peut donc dater de plusieurs années. Un nombre qui augmente est mauvais signe."
+
+#: SmartHelp.Crc
+msgid "Errors on the way between the disk and the computer, not on the disk itself. The usual cause is a poor or loose cable, enclosure or port. The counter never resets; if it keeps growing, replace the cable."
+msgstr "Erreurs sur le trajet entre le disque et l'ordinateur, pas sur le disque lui-même. La cause habituelle est un câble, un boîtier ou un port défectueux ou mal connecté. Le compteur n'est jamais remis à zéro ; s'il continue d'augmenter, remplacez le câble."
+
+#: SmartHelp.MakerFigure
+msgid "Every maker counts this figure in its own way and a large raw number is often normal, on Seagate disks for example. Only the Value and Threshold columns matter here."
+msgstr "Chaque fabricant calcule ce chiffre à sa façon et une valeur brute élevée est souvent normale, par exemple sur les disques Seagate. Seules les colonnes Valeur et Seuil comptent ici."
+
+#: SmartHelp.Unknown
+msgid "The maker does not publish what this number means. Only the Value and Threshold columns matter here."
+msgstr "Le fabricant ne publie pas la signification de ce nombre. Seules les colonnes Valeur et Seuil comptent ici."
+
+#: SmartHelp.Hours
+msgid "How long the disk has been switched on in its whole life. It tells you how old the disk is, not how healthy."
+msgstr "Durée pendant laquelle le disque a été sous tension au cours de toute sa vie. Elle indique l'âge du disque, pas son état de santé."
+
+#: SmartHelp.Cycles
+msgid "How many times the disk has been switched on or started spinning."
+msgstr "Nombre de fois où le disque a été mis sous tension ou a commencé à tourner."
+
+#: SmartHelp.SpinRetry
+msgid "How many times the disk needed more than one attempt to get its platters up to speed. Anything above 0 points to a worn motor or a weak power supply."
+msgstr "Nombre de fois où le disque a eu besoin de plus d'une tentative pour amener ses plateaux à la bonne vitesse. Toute valeur supérieure à 0 évoque un moteur usé ou une alimentation trop faible."
+
+#: SmartHelp.Parking
+msgid "How many times the heads have parked. Disks are built for hundreds of thousands of such cycles, so a high number alone is not a fault."
+msgstr "Nombre de fois où les têtes ont été parquées. Les disques sont conçus pour des centaines de milliers de cycles de ce type, un nombre élevé n'est donc pas un défaut à lui seul."
+
+#: SmartHelp.PowerLoss
+msgid "How many times the disk lost power without being shut down properly. It is not a fault of the disk, but data being written at that moment can be lost."
+msgstr "Nombre de fois où le disque a perdu l'alimentation sans avoir été arrêté correctement. Ce n'est pas un défaut du disque, mais les données en cours d'écriture à ce moment-là peuvent être perdues."
+
+#: SmartHelp.Temperature
+msgid "The temperature of the disk now. Long-term heat shortens a disk's life; good airflow around the disk helps."
+msgstr "Température actuelle du disque. Une chaleur prolongée réduit la durée de vie du disque ; une bonne circulation d'air autour de lui est utile."
+
+#: SmartHelp.Life
+msgid "How much of the life in writes that the SSD was designed for is used up or left. An SSD usually keeps working past the end of it, but then it should be replaced."
+msgstr "Part de la durée de vie en écriture prévue pour le SSD qui est déjà consommée ou qui reste. Un SSD continue généralement de fonctionner au-delà, mais il faut alors le remplacer."
+
+#: SmartHelp.Cells
+msgid "Memory cells that have failed, or the spare ones that stand in for them. A few failures over the years are normal. A number that grows quickly, or a reserve that is running out, means the SSD is wearing out."
+msgstr "Cellules de mémoire défaillantes, ou cellules de réserve qui les remplacent. Quelques défaillances au fil des ans sont normales. Un nombre qui augmente vite, ou une réserve qui s'épuise, signifie que le SSD s'use."
+
+#: SmartHelp.Totals
+msgid "How much the disk has read or written in its whole life. It is a measure of use, not of health."
+msgstr "Quantité de données que le disque a lues ou écrites au cours de toute sa vie. C'est une mesure de l'utilisation, pas de l'état de santé."
+
+#: SmartHelp.Timeout
+msgid "Commands the disk did not finish in time. The cause is often a cable or the power supply; together with other errors it points to the disk itself."
+msgstr "Commandes que le disque n'a pas terminées à temps. La cause est souvent un câble ou l'alimentation ; avec d'autres erreurs, cela met en cause le disque lui-même."
+
+#: SmartHelp.EndToEnd
+msgid "Data that got damaged inside the disk on its way to or from the platters. Anything above 0 is a serious fault of the disk."
+msgstr "Données endommagées à l'intérieur du disque sur leur trajet vers les plateaux ou depuis ceux-ci. Toute valeur supérieure à 0 est un défaut grave du disque."
+
+#: SmartHelp.Shocks
+msgid "Shocks or falls the disk registered while it was running."
+msgstr "Chocs ou chutes que le disque a enregistrés pendant son fonctionnement."
+
+#: SmartHelp.CriticalWarning
+msgid "Warnings the SSD raises about itself: little spare capacity, overheating, lost reliability, read-only mode or a failed backup of its memory. Any warning is a reason to back up at once."
+msgstr "Avertissements que le SSD émet sur lui-même : peu de capacité de réserve, surchauffe, fiabilité réduite, mode lecture seule ou échec de la sauvegarde de sa mémoire. Tout avertissement est une raison de faire une sauvegarde immédiatement."
+
+#: SmartHelp.ErrorLog
+msgid "How many entries the SSD has in its error log. Many of them are harmless, such as a command the SSD does not support, so the number alone says little."
+msgstr "Nombre d'entrées dans le journal d'erreurs du SSD. Beaucoup sont sans gravité, comme une commande que le SSD ne prend pas en charge, le nombre seul ne dit donc pas grand-chose."
+
+#: MainForm.BuildSmartTab
+msgid "Click a row to see what it means."
+msgstr "Cliquez sur une ligne pour voir ce que la valeur signifie."
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "Apparence de la fenêtre : claire, sombre ou comme le système"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "Comme le système"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "Clair"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "Sombre"
+
+#: SelfTest
+msgid "Stop"
+msgstr "Arrêter"
+
+#: SelfTest
+msgid "Stops the self-test that is running on the disk."
+msgstr "Arrête l'autotest en cours sur le disque."
+
+#: SelfTest
+msgid "Disk self-test: "
+msgstr "Autotest du disque : "
+
+#: SelfTest
+msgid "Disk self-test"
+msgstr "Autotest du disque"
+
+#: SelfTest
+msgid "Short"
+msgstr "Court"
+
+#: SelfTest
+msgid "Short (about {0})"
+msgstr "Court (environ {0})"
+
+#: SelfTest
+msgid "Extended"
+msgstr "Étendu"
+
+#: SelfTest
+msgid "Extended (about {0})"
+msgstr "Étendu (environ {0})"
+
+#: SelfTest
+msgid "electronics"
+msgstr "électronique"
+
+#: SelfTest
+msgid "the disk's mechanics"
+msgstr "mécanique du disque"
+
+#: SelfTest
+msgid "reading data"
+msgstr "lecture des données"
+
+#: SelfTest
+msgid "the disk shows signs of a knock or a fall"
+msgstr "le disque présente des traces d'un choc ou d'une chute"
+
+#: SelfTest
+msgid "controller memory"
+msgstr "mémoire du contrôleur"
+
+#: SelfTest
+msgid "SMART data"
+msgstr "données SMART"
+
+#: SelfTest
+msgid "memory backup"
+msgstr "sauvegarde de la mémoire"
+
+#: SelfTest
+msgid "the disk's internal records"
+msgstr "enregistrements internes du disque"
+
+#: SelfTest
+msgid "remaining life"
+msgstr "durée de vie restante"
+
+#: SelfTest
+msgid "the disk did not say which part"
+msgstr "le disque n'a pas précisé quelle partie"
+
+#: SelfTest
+msgid "This disk or its adapter offers no self-test."
+msgstr "Ce disque ou son adaptateur ne propose pas d'autotest."
+
+#: SelfTest
+msgid "Test running: {0} % done."
+msgstr "Test en cours : {0} % effectués."
+
+#: SelfTest
+msgid "Extended test running: {0} % done."
+msgstr "Test étendu en cours : {0} % effectués."
+
+#: SelfTest
+msgid "Short test running: {0} % done."
+msgstr "Test court en cours : {0} % effectués."
+
+#: SelfTest
+msgid "The disk has no test on record."
+msgstr "Le disque n'a aucun test enregistré."
+
+#: SelfTest
+msgid "Results of earlier tests cannot be read from this disk."
+msgstr "Les résultats des tests précédents ne peuvent pas être lus sur ce disque."
+
+#: SelfTest
+msgid "Last test: "
+msgstr "Dernier test : "
+
+#: SelfTest
+msgid "Last extended test: "
+msgstr "Dernier test étendu : "
+
+#: SelfTest
+msgid "Last short test: "
+msgstr "Dernier test court : "
+
+#: SelfTest
+msgid "no errors"
+msgstr "aucune erreur"
+
+#: SelfTest
+msgid "stopped before it finished"
+msgstr "arrêté avant la fin"
+
+#: SelfTest
+msgid "interrupted by a power-off or a reset"
+msgstr "interrompu par une mise hors tension ou une réinitialisation"
+
+#: SelfTest
+msgid "the disk could not finish it"
+msgstr "le disque n'a pas pu le terminer"
+
+#: SelfTest
+msgid "FAILED – {0}"
+msgstr "ÉCHEC – {0}"
+
+#: SelfTest
+msgid "within the last power-on hour"
+msgstr "au cours de la dernière heure sous tension"
+
+#: SelfTest
+msgid "{0} power-on hours ago"
+msgstr "il y a {0} heures sous tension"
+
+#: SelfTest
+msgid "First unreadable place: sector {0}."
+msgstr "Premier emplacement illisible : secteur {0}."
+
+#: SelfTest
+msgid "The disk runs the self-test itself, with its own electronics, and stores the result in its own memory. The short test checks the electronics, the mechanics and a small part of the surface. The extended test reads the whole surface. The data on the disk is not changed. The test runs inside the disk: you can close the program, but switching the computer off interrupts the test. Do not run it together with a surface test, they would only slow each other down."
+msgstr "Le disque exécute lui-même l'autotest, avec sa propre électronique, et enregistre le résultat dans sa propre mémoire. Le test court vérifie l'électronique, la mécanique et une petite partie de la surface. Le test étendu lit toute la surface. Les données du disque ne sont pas modifiées. Le test se déroule à l'intérieur du disque : vous pouvez fermer le programme, mais l'arrêt de l'ordinateur interrompt le test. Ne le lancez pas en même temps qu'un test de surface, ils ne feraient que se ralentir mutuellement."
+
+#: SelfTest
+msgid "The disk or its adapter refused the command."
+msgstr "Le disque ou son adaptateur a refusé la commande."
+
+#: SelfTest
+msgid "The disk refused the command. For NVMe disks Windows allows it only from version 10 1903."
+msgstr "Le disque a refusé la commande. Pour les disques NVMe, Windows ne l'autorise qu'à partir de la version 10 1903."
+
+#: SelfTest
+msgid "The test could not be started. "
+msgstr "Le test n'a pas pu être démarré. "
+
+#: SelfTest
+msgid "The test could not be stopped. "
+msgstr "le test n'a pas pu être arrêté. "
+
+#: SelfTest
+msgid "test stopped."
+msgstr "test arrêté."
+
+#: SelfTest
+msgid "extended test started. It runs inside the disk, the data is not changed."
+msgstr "test étendu démarré. Il se déroule à l'intérieur du disque, les données ne sont pas modifiées."
+
+#: SelfTest
+msgid "short test started. It runs inside the disk, the data is not changed."
+msgstr "test court démarré. Il se déroule à l'intérieur du disque, les données ne sont pas modifiées."
+
+#: SelfTest
+msgid "Windows allows the next self-test of an NVMe disk only about ten minutes after the previous one. Try again in a while."
+msgstr "Windows n'autorise l'autotest suivant d'un disque NVMe qu'environ dix minutes après le précédent. Réessayez dans un instant."
+
+#: SurfaceTest
+msgid " Geometry according to the disk itself (cylinders/heads/sectors per track): "
+msgstr " Géométrie selon le disque lui-même (cylindres/têtes/secteurs par piste) : "

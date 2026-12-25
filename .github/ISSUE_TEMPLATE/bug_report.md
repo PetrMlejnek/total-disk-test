@@ -16,7 +16,7 @@ labels: bug
 ```
 ```
 
-**Windows version**
-<!-- For example Windows 11 24H2. -->
+**Program version, file and Windows version**
+<!-- For example 1.1.1, TotalDiskTest.exe (or TotalDiskTest-Win7.exe), Windows 11 24H2. The version is in the bottom line of the window. -->
 
 **Screenshot** (optional)
